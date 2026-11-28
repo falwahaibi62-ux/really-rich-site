@@ -408,7 +408,9 @@ html[lang=ar] .inf-hd h1{font-family:'Tajawal';font-weight:300}
 .inf-mid{text-align:center;margin-top:24px}
 .fabs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .fab{border-radius:var(--rc);overflow:hidden;border:1px solid var(--line);background:#111}
-.fab .sw{height:120px}
+.fab .sw{height:150px;position:relative;overflow:hidden}
+.fab .sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.fab:hover .sw img{transform:scale(1.04)}
 .fab div.t{padding:16px 16px 18px}
 .fab b{font-weight:400;font-size:16px;display:block}
 .fab small{color:var(--muted);font-family:Jost,sans-serif;letter-spacing:.2em;font-size:10px;text-transform:uppercase}
@@ -679,6 +681,7 @@ function vProduct(id){
     sync();};
   const sync=()=>{app.querySelectorAll('.pthumbs button').forEach((b,k)=>b.classList.toggle('on',k===cur));
     app.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===cur)); $('cnt').textContent=`${String(cur+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;};
+  if(!FABS) loadFabs().then(()=>{const g=$('fabs'); if(g&&FABS.length) g.innerHTML=fabsHTML();});
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
   app.querySelectorAll('[data-step]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(cur+(+b.dataset.step)*(document.dir==='rtl'?-1:1));});
   track.addEventListener('scroll',()=>{ if(!mob())return; const k=Math.round(Math.abs(track.scrollLeft)/track.clientWidth); if(k!==cur){cur=k;sync();} },{passive:true});
@@ -805,6 +808,20 @@ en:{t:'Good to know',eb:'The Really Rich guide',intro:'Everything you need to ch
  s5:['Caring for your abaya','Simple care keeps the colour and the cut for years.'],
  care:[['wash','Gentle wash','Cold water, by hand or on a delicate cycle.'],['iron','Low iron','Low heat, on the reverse side.'],['hang','Hang it','On a wide hanger, away from the sun.'],['store','Storing','In a breathable fabric bag.']],
  endH:'Ready to choose your abaya?',endP:'With every order, we call you to confirm your measurements.',endB:'Browse abayas'}};
+let FABS=null;
+const MEDIA_RX=/^https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/media\/fabrics\/[\w.-]+$/;
+async function loadFabs(){
+  if(FABS) return FABS;
+  try{const r=await fetch(`${SB_URL}/rest/v1/site_settings?select=value&key=eq.fabrics`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});
+    const d=await r.json(); const it=d?.[0]?.value?.items; FABS=Array.isArray(it)&&it.length?it:[];}catch(e){FABS=[];}
+  return FABS;
+}
+function fabsHTML(){
+  const I=INFO[L], list=FABS&&FABS.length?FABS.map((f,i)=>{const d=INFO.ar.fabs[i%4][3];
+      return [L==='ar'?f.name_ar:f.name_en, L==='ar'?f.name_en:f.name_ar, L==='ar'?f.desc_ar:f.desc_en, d, MEDIA_RX.test(f.img||'')?f.img:''];})
+    :I.fabs.map(x=>[...x,'']);
+  return list.map(([n,o,p,bg,img])=>`<div class="fab"><div class="sw" style="background:${bg}">${img?`<img src="${esc(img)}" alt="${esc(n)}" loading="lazy">`:''}</div><div class="t"><b>${esc(n)}</b><small>${esc(o)}</small><p>${esc(p)}</p></div></div>`).join('');
+}
 function vInfo(){
   const I=INFO[L], B=I.bodies, ids=['cuts','shape','measure','fabrics','care'];
   const head=(i,[h,p])=>`<div class="inf-sh"><span class="n">0${i}</span><h2>${h}</h2><p>${p}</p><span class="rule"></span></div>`;
@@ -814,7 +831,7 @@ function vInfo(){
    <section class="inf-sec" id="i-cuts">${head(1,I.s1)}<div class="cuts">${I.cuts.map(([k,ar,en,d,fs])=>`<article class="cut"><div class="fig">${ART.cut[k]}</div><h3>${L==='ar'?ar:en}</h3><span class="en">${L==='ar'?en:ar}</span><p>${d}</p><div class="for"><small>${I.for}</small><div class="chips">${fs.map(f=>`<span>${ART.fig(f)}${B[f][0]}</span>`).join('')}</div></div></article>`).join('')}</div></section>
    <section class="inf-sec" id="i-shape">${head(2,I.s2)}<div class="bodies">${Object.entries(B).map(([k,[h,p]])=>`<div class="body">${ART.fig(k)}<h4>${h}</h4><p>${p}</p></div>`).join('')}</div></section>
    <section class="inf-sec" id="i-measure">${head(3,I.s3)}<div class="steps">${I.steps.map(([k,h,p])=>`<div class="step">${ART.measure(k)}<div><b>${h}</b><span>${p}</span></div></div>`).join('')}</div><div class="inf-mid"><button class="btn ghost" onclick="sizeGuide()">${I.guide}</button></div></section>
-   <section class="inf-sec" id="i-fabrics">${head(4,I.s4)}<div class="fabs">${I.fabs.map(([n,o,p,bg])=>`<div class="fab"><div class="sw" style="background:${bg}"></div><div class="t"><b>${n}</b><small>${o}</small><p>${p}</p></div></div>`).join('')}</div></section>
+   <section class="inf-sec" id="i-fabrics">${head(4,I.s4)}<div class="fabs" id="fabs">${fabsHTML()}</div></section>
    <section class="inf-sec" id="i-care">${head(5,I.s5)}<div class="care">${I.care.map(([k,h,p])=>`<div>${ART.care[k]}<b>${h}</b><span>${p}</span></div>`).join('')}</div></section>
    <div class="inf-end"><h3>${I.endH}</h3><p>${I.endP}</p><a class="btn" href="#/c/abaya">${I.endB}</a></div>
   </div></div>`;
