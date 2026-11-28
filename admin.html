@@ -136,7 +136,7 @@ const T={
   detail_ar:'التفصيلة (عربي)',detail_en:'التفصيلة (إنجليزي)',color_ar:'اللون (عربي)',color_en:'اللون (إنجليزي)',price:'السعر بالريال (شامل الضريبة)',sort:'الترتيب',
   hidden:'مخفية عن الموقع',visible:'ظاهرة',hiddenS:'مخفية',images:'الصور',imgHint:'3 صور على الأقل. الأولى هي صورة البطاقة، والثانية تظهر عند المرور.',addImg:'+ إضافة صور',
   need3:'يلزم 3 صور على الأقل',uploading:'جاري الرفع…',saved:'تم الحفظ',err:'حدث خطأ',soon:'بدون سعر',idBad:'المعرّف: حروف إنجليزية صغيرة وأرقام و - فقط',idTaken:'المعرّف مستخدم',
-  first:'الأولى',del:'حذف',cancel:'إلغاء'},
+  first:'الأولى',del:'حذف',cancel:'إلغاء',showTab:'عرض الأزياء',showT:'فيديو عرض الأزياء',showP:'يظهر بملء الشاشة في صفحة عرض الأزياء، بدون صوت في البداية مع زر لتشغيل الصوت. إذا ما فيه فيديو تظهر المنصة المتحركة.',noVid:'لا يوجد فيديو حالياً — الصفحة تعرض المنصة المتحركة.',upVid:'رفع فيديو',replVid:'استبدال الفيديو',rmVid:'إزالة الفيديو',vidHint:'MP4 أو WebM، الحد الأقصى 50 ميغابايت. الأفضل عمودي للجوال أو أفقي 16:9.',tooBig:'الملف أكبر من 50 ميغابايت',badType:'الصيغة غير مدعومة — استخدم MP4 أو WebM',view:'عرض الصفحة',removed:'تمت الإزالة',confirmRm:'إزالة الفيديو من صفحة العرض؟'},
  en:{admin:'Admin',login:'Sign in',loginP:'Admin only.',email:'Email',pass:'Password',enter:'Sign in',signup:'First time? Create the admin account',signupBtn:'Create account',haveAcc:'I have an account — sign in',
   checkMail:'We sent a confirmation link to your email. Open it, then come back and sign in.',notAdmin:'This account is not an admin.',logout:'Sign out',orders:'Orders',products:'Products',site:'Site',
   all:'All',pending:'New',paid:'Paid',in_tailoring:'Tailoring',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled',refunded:'Refunded',
@@ -147,7 +147,7 @@ const T={
   detail_ar:'Detail (Arabic)',detail_en:'Detail (English)',color_ar:'Colour (Arabic)',color_en:'Colour (English)',price:'Price OMR (VAT incl.)',sort:'Order',
   hidden:'Hidden from site',visible:'Visible',hiddenS:'Hidden',images:'Images',imgHint:'At least 3. The first is the card image, the second shows on hover.',addImg:'+ Add images',
   need3:'At least 3 images required',uploading:'Uploading…',saved:'Saved',err:'Something went wrong',soon:'No price',idBad:'ID: lowercase letters, digits and - only',idTaken:'ID already used',
-  first:'1st',del:'Delete',cancel:'Cancel'}};
+  first:'1st',del:'Delete',cancel:'Cancel',showTab:'Show',showT:'Fashion show video',showP:'Plays full screen on the show page, muted at first with a sound button. With no video, the animated runway is shown.',noVid:'No video yet — the page shows the animated runway.',upVid:'Upload video',replVid:'Replace video',rmVid:'Remove video',vidHint:'MP4 or WebM, up to 50 MB. Vertical for phones or 16:9 landscape.',tooBig:'File is larger than 50 MB',badType:'Unsupported format — use MP4 or WebM',view:'View page',removed:'Removed',confirmRm:'Remove the video from the show page?'}};
 const t=k=>T[L][k]??k;
 const omr=v=>v==null?t('soon'):`${(+v).toFixed(3)} OMR`;
 const SAFE=/^(img\/[\w.-]+|https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/products\/[\w.\/-]+)$/;
@@ -192,12 +192,12 @@ sb.auth.onAuthStateChange((ev)=>{ if(ev==='SIGNED_OUT') authView(); });
 /* ═════ shell ═════ */
 function shell(){
   root.innerHTML=`<header class="top"><div class="brand"><img src="img/rr-mono.png" alt="RR"><span>${t('admin').toUpperCase()}</span></div>
-    <div class="tabs"><button data-t="orders" class="${tab==='orders'?'on':''}">${t('orders')}</button><button data-t="products" class="${tab==='products'?'on':''}">${t('products')}</button></div>
+    <div class="tabs"><button data-t="orders" class="${tab==='orders'?'on':''}">${t('orders')}</button><button data-t="products" class="${tab==='products'?'on':''}">${t('products')}</button><button data-t="show" class="${tab==='show'?'on':''}">${t('showTab')}</button></div>
     <div style="display:flex;gap:6px"><a class="pill site" href="index.html" target="_blank">${t('site')}</a><button class="pill" id="lng">${L==='ar'?'EN':'ع'}</button><button class="pill" id="out">${t('logout')}</button></div></header><main id="main"></main>`;
   root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;shell();});
   $('out').onclick=()=>sb.auth.signOut();
   $('lng').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('rr_admin_lang',L)}catch(e){};setDir();shell();};
-  tab==='orders'?ordersView():productsView();
+  tab==='orders'?ordersView():tab==='products'?productsView():showView();
 }
 
 /* ═════ orders ═════ */
@@ -336,6 +336,41 @@ function wire(row,p){
     btn.disabled=false;
     if(r.error) return toast(r.error.message);
     toast(t('saved')); renderProducts(r.data.id);
+  };
+}
+
+/* ═════ show video ═════ */
+const MEDIA_PUB=`${SB_URL}/storage/v1/object/public/media/`;
+async function showView(){
+  const m=$('main'); m.innerHTML=`<div class="empty">…</div>`;
+  const {data,error}=await sb.from('site_settings').select('value').eq('key','show_video').maybeSingle();
+  if(error) return m.innerHTML=`<div class="empty">${esc(error.message)}</div>`;
+  const v=data?.value||{}; const url=(v.url||'').startsWith(MEDIA_PUB)?v.url:'';
+  m.innerHTML=`<h1>${t('showT')}<a class="pill" href="show.html" target="_blank">${t('view')}</a></h1>
+   <p class="hint" style="font-size:13.5px;line-height:1.8;margin:-4px 0 16px">${t('showP')}</p>
+   <div class="row open"><div class="rb" style="border:0;padding-top:16px">
+     ${url?`<video src="${esc(url)}" controls muted playsinline style="width:100%;max-height:60vh;border-radius:14px;background:#000"></video>`:`<div class="empty" style="padding:40px 0">${t('noVid')}</div>`}
+     <div class="acts"><label class="btn sm" style="cursor:pointer">${url?t('replVid'):t('upVid')}<input id="vf" type="file" accept="video/mp4,video/webm,video/quicktime" hidden></label>
+       ${url?`<button class="btn sm ghost" id="vrm">${t('rmVid')}</button>`:''}</div>
+     <p class="hint" id="vh">${t('vidHint')}</p></div></div>`;
+  $('vf').onchange=async e=>{
+    const f=e.target.files[0]; if(!f) return; const vh=$('vh'); vh.classList.remove('bad');
+    if(f.size>50*1024*1024){vh.textContent=t('tooBig');vh.classList.add('bad');return;}
+    const ext=({'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[f.type]; if(!ext){vh.textContent=t('badType');vh.classList.add('bad');return;}
+    vh.textContent=t('uploading')+` (${(f.size/1048576).toFixed(1)} MB)`;
+    const path=`show/${Date.now()}.${ext}`;
+    const up=await sb.storage.from('media').upload(path,f,{contentType:f.type,cacheControl:'31536000',upsert:false});
+    if(up.error){vh.textContent=up.error.message;vh.classList.add('bad');return;}
+    const old=url&&url.slice(MEDIA_PUB.length);
+    const r=await sb.from('site_settings').upsert({key:'show_video',value:{url:MEDIA_PUB+path,type:f.type},updated_at:new Date().toISOString()});
+    if(r.error){vh.textContent=r.error.message;vh.classList.add('bad');return;}
+    if(old) await sb.storage.from('media').remove([old]);
+    toast(t('saved')); showView();
+  };
+  if(url) $('vrm').onclick=async()=>{
+    if(!confirm(t('confirmRm'))) return;
+    const r=await sb.from('site_settings').delete().eq('key','show_video'); if(r.error) return toast(r.error.message);
+    await sb.storage.from('media').remove([url.slice(MEDIA_PUB.length)]); toast(t('removed')); showView();
   };
 }
 /* resize + convert to webp in the browser (max 1600px) */
