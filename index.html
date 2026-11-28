@@ -47,8 +47,8 @@ html[lang=ar] .ann{letter-spacing:0;font-size:12.5px}
 .hb .n:empty{display:none}
 .lg{font-size:11.5px;font-weight:500;letter-spacing:.08em;width:auto;padding:0 10px;border-radius:var(--r)}
 .logo{display:flex;flex-direction:column;align-items:center;gap:6px}
-.logo .m{height:30px;width:auto}
-.logo .w{height:9px;width:auto}
+.logo .m{height:32px;width:auto}
+.logo .w{height:10.5px;width:auto}
 
 /* menu drawer */
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .45s;z-index:60}
@@ -547,7 +547,7 @@ html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
 @media (max-width:600px){
   .hdr{grid-template-columns:auto 1fr auto;padding:0 6px}
   .hdr .wl{display:none}
-  .logo .m{height:24px}.logo .w{height:7px}
+  .logo .m{height:26px}.logo .w{height:8px}
   .hb{width:38px}
 }
 @media (min-width:901px){.vt.m{display:none}}
@@ -555,14 +555,14 @@ html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
 </style>
 </head>
 <body class="booting">
-<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><img class="sp-m" src="img/rr-mono.png" alt=""><img class="sp-w" src="img/rr-word.png" alt=""><span class="sp-line"></span><span class="sp-t">Muscat · مسقط</span></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><img class="sp-m" src="img/rr-mono-light.png" alt=""><img class="sp-w" src="img/rr-word-light.png" alt=""><span class="sp-line"></span><span class="sp-t">Muscat · مسقط</span></div></div>
 <div class="ann" id="ann"></div>
 <header class="hdr solid" id="hdr">
   <div class="side">
     <button class="hb" id="mBtn" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="hb" id="sBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   </div>
-  <a class="logo" href="#/" aria-label="Really Rich"><img class="m" src="img/rr-mono.png" alt="RR"><img class="w" src="img/rr-word.png" alt="REALLY RICH"></a>
+  <a class="logo" href="#/" aria-label="Really Rich"><img class="m" src="img/rr-mono-light.png" alt="RR"><img class="w" src="img/rr-word-light.png" alt="REALLY RICH"></a>
   <div class="side end">
     <button class="hb lg" id="langBtn">EN</button>
     <a class="hb wl" href="#/wish" aria-label="Wishlist"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="wN"></span></a>
@@ -570,7 +570,7 @@ html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
   </div>
 </header>
 
-<main id="app"><div class="boot"><img src="img/rr-mono.png" alt="Really Rich"></div></main>
+<main id="app"><div class="boot"><img src="img/rr-mono-light.png" alt="Really Rich"></div></main>
 
 <footer class="ft wrap" id="ft"></footer>
 
@@ -709,7 +709,7 @@ function vList(f){
   app.innerHTML=`<div class="wrap"><div class="lst-top"><h1>${ttl}${soon?'':`<span class="cnt">${list.length} ${t('pieces')}</span>`}</h1>
     <div class="tools" ${soon?'style="display:none"':''}>${[[2,'M4 4h7v16H4zM13 4h7v16h-7z',''],[3,'M3 4h5v16H3zM9.5 4h5v16h-5zM16 4h5v16h-5z','d'],[4,'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z','d'],[1,'M5 4h14v16H5z','m']].map(([n,d,cl])=>`<button class="vt ${cl} ${n===c?'on':''}" data-cols="${n}" aria-label="${n}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></button>`).join('')}</div></div>
     <div class="chips">${['all','abaya','mukhawar','black','color'].map(x=>`<a class="chip ${x===f||(f==='new'&&x==='all')?'on':''}" href="#/c/${x}">${t(x)}</a>`).join('')}</div>
-    ${soon?`<section class="soon fade"><div class="in"><img class="mono" src="img/rr-mono.png" alt=""><span class="tag cap">${t('soonTag')}</span><h2>${t('soonH')}</h2><p>${t('soonP')}</p>
+    ${soon?`<section class="soon fade"><div class="in"><img class="mono" src="img/rr-mono-light.png" alt=""><span class="tag cap">${t('soonTag')}</span><h2>${t('soonH')}</h2><p>${t('soonP')}</p>
       <div class="acts"><a class="btn" href="#/c/abaya">${t('soonBtn')}</a></div></div></section>`
       :`<div class="grid" style="--cols:${c}">${list.map(card).join('')||`<div class="empty">—</div>`}</div>`}</div>`;
   app.querySelectorAll('[data-cols]').forEach(b=>b.onclick=()=>{cols=+b.dataset.cols;st.set('rr_cols',cols);vList(f);});
@@ -912,7 +912,7 @@ function vInfo(){
   const I=INFO[L], B=I.bodies, ids=['cuts','shape','measure','fabrics','care'];
   const head=(i,[h,p])=>`<div class="inf-sh"><span class="n">0${i}</span><h2>${h}</h2><p>${p}</p><span class="rule"></span></div>`;
   app.innerHTML=`<div class="wrap"><div class="inf fade">
-   <header class="inf-hd"><img class="mono" src="img/rr-mono.png" alt=""><span class="cap eb">${I.eb}</span><h1>${I.t}</h1><p>${I.intro}</p>
+   <header class="inf-hd"><img class="mono" src="img/rr-mono-light.png" alt=""><span class="cap eb">${I.eb}</span><h1>${I.t}</h1><p>${I.intro}</p>
     <nav class="inf-nav">${I.nav.map((n,i)=>`<a href="javascript:void 0" data-go="${ids[i]}">${n}</a>`).join('')}</nav></header>
    <section class="inf-sec" id="i-cuts">${head(1,I.s1)}<div class="cuts">${I.cuts.map(([k,ar,en,d,fs])=>`<article class="cut"><div class="fig">${ART.cut[k]}</div><h3>${L==='ar'?ar:en}</h3><span class="en">${L==='ar'?en:ar}</span><p>${d}</p><div class="for"><small>${I.for}</small><div class="chips">${fs.map(f=>`<span>${ART.fig(f)}${B[f][0]}</span>`).join('')}</div></div></article>`).join('')}</div></section>
    <section class="inf-sec" id="i-shape">${head(2,I.s2)}<div class="bodies">${Object.entries(B).map(([k,[h,p]])=>`<div class="body">${ART.fig(k)}<h4>${h}</h4><p>${p}</p></div>`).join('')}</div></section>
@@ -939,14 +939,14 @@ const colItems=id=>ALL.filter(p=>p.collection_id===id);
 const colCover=c=>MEDIA_ANY.test(c.cover||'')?c.cover:(colItems(c.id)[0]?imgs(colItems(c.id)[0])[0]:'');
 function colCard(c){
   const cv=colCover(c), n=colItems(c.id).length;
-  return `<a class="colcard fade" href="#/col/${esc(c.id)}"><div class="cv">${cv?`<img src="${esc(cv)}" alt="${esc(loc(c,'name'))}" loading="lazy">`:`<img class="mono" src="img/rr-mono.png" alt="">`}</div>
+  return `<a class="colcard fade" href="#/col/${esc(c.id)}"><div class="cv">${cv?`<img src="${esc(cv)}" alt="${esc(loc(c,'name'))}" loading="lazy">`:`<img class="mono" src="img/rr-mono-light.png" alt="">`}</div>
     <div class="ct"><span class="cap">${n} ${t('pieces')}</span><h3>${esc(loc(c,'name'))}</h3>${loc(c,'desc')?`<p>${esc(loc(c,'desc'))}</p>`:''}<span class="more">${TT('اكتشفي المجموعة','Explore')} <svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div></a>`;
 }
 function vCollections(){
   app.innerHTML=`<div class="wrap"><div class="colpg">
     <header class="colhd fade"><span class="cap">Really Rich</span><h1>${TT('المجموعات','Collections')}</h1><p>${TT('كل مجموعة قصة، بقطع مختارة لمناسبتها.','Every collection tells a story, with pieces chosen for its moment.')}</p></header>
     ${COLS.length?`<div class="colgrid">${COLS.map(colCard).join('')}</div>`
-      :`<section class="soon fade"><div class="in"><img class="mono" src="img/rr-mono.png" alt=""><span class="tag cap">${t('soonTag')}</span><h2>${TT('المجموعات قريباً','Collections coming soon')}</h2><div class="acts"><a class="btn" href="#/c/abaya">${t('soonBtn')}</a></div></div></section>`}
+      :`<section class="soon fade"><div class="in"><img class="mono" src="img/rr-mono-light.png" alt=""><span class="tag cap">${t('soonTag')}</span><h2>${TT('المجموعات قريباً','Collections coming soon')}</h2><div class="acts"><a class="btn" href="#/c/abaya">${t('soonBtn')}</a></div></div></section>`}
   </div></div>`;
 }
 function vCollection(id){
@@ -973,7 +973,7 @@ function vAbout(){
             '<svg viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h3v3M17 20h-3v-3"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/></svg>',
             '<svg viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/></svg>'];
   app.innerHTML=`<div class="about">
-    <section class="ab-hd"><div class="wrap fade"><img class="mono" src="img/rr-mono.png" alt=""><h1>${esc(g('title')||t('about'))}</h1>${g('lead')?`<p>${esc(g('lead'))}</p>`:''}<span class="orn"><i></i>◆<i></i></span></div></section>
+    <section class="ab-hd"><div class="wrap fade"><img class="mono" src="img/rr-mono-light.png" alt=""><h1>${esc(g('title')||t('about'))}</h1>${g('lead')?`<p>${esc(g('lead'))}</p>`:''}<span class="orn"><i></i>◆<i></i></span></div></section>
     <section class="wrap ab-story"><div class="ph fade"><img src="${esc(img)}" alt="Really Rich" loading="lazy"></div>
       <div class="tx fade"><span class="cap">${TT('قصتنا','Our story')}</span>${g('story').split(/\n\s*\n/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}
         <p class="motto">${TT('الجودة تميّزنا','Quality sets us apart')}</p></div></section>
@@ -1104,7 +1104,7 @@ function renderChrome(){
   document.documentElement.lang=L; document.documentElement.dir=L==='ar'?'rtl':'ltr';
   $('langBtn').textContent=L==='ar'?'EN':'ع'; $('ann').textContent=t('ann'); $('q').placeholder=t('search');
   $('ft').innerHTML=`<div class="cols">
-    <div class="brand"><img src="img/rr-mono.png" alt="RR"><img class="w" src="img/rr-word.png" alt="REALLY RICH"><p>${t('brandP')}</p></div>
+    <div class="brand"><img src="img/rr-mono-light.png" alt="RR"><img class="w" src="img/rr-word-light.png" alt="REALLY RICH"><p>${t('brandP')}</p></div>
     <div><h6 class="cap">${t('help')}</h6><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}</a><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/returns">${t('returns')}</a><a href="javascript:void 0" onclick="sizeGuide()">${t('sizeP')}</a></div>
     <div><h6 class="cap">${t('company')}</h6><a href="#/page/about">${t('about')}</a><a href="show.html">${t('show')}</a><a href="#/c/all">${t('all')}</a></div>
     <div><h6 class="cap">${t('legal')}</h6><a href="#/page/privacy">${t('privacy')}</a><a href="#/page/terms">${t('terms')}</a><a href="admin.html">${L==='ar'?'الإدارة':'Admin'}</a></div></div>
