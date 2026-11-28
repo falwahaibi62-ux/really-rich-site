@@ -54,11 +54,11 @@ html[lang=ar] .ann{letter-spacing:0;font-size:12.5px}
   background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.08) 44%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.08) 56%,transparent 62%);
   background-size:300% 100%;background-repeat:no-repeat;background-position:120% 0;
   -webkit-mask:var(--lg) center/100% 100% no-repeat;mask:var(--lg) center/100% 100% no-repeat;
-  animation:lgShine 7s cubic-bezier(.45,.05,.25,1) 1.6s infinite}
+  animation:lgShine 10s cubic-bezier(.37,0,.63,1) 2s infinite}
 .lgm{--lg:url(img/rr-mono-graphite.png)}
 .lgw{--lg:url(img/rr-word-graphite.png)}
-.lgw::after{animation-delay:1.85s}
-@keyframes lgShine{0%{background-position:120% 0}22%{background-position:-20% 0}100%{background-position:-20% 0}}
+.lgw::after{animation-delay:2.6s}
+@keyframes lgShine{0%{background-position:120% 0}38%{background-position:-20% 0}100%{background-position:-20% 0}}
 @media (prefers-reduced-motion:reduce){.lgi::after{animation:none;opacity:0}}
 
 .logo .m{height:32px;width:auto}
@@ -202,7 +202,7 @@ html[lang=ar] .lst-top h1{font-family:'Tajawal';font-weight:300}
 .sp-t{font-family:'Jost','Tajawal',sans-serif;font-size:10.5px;letter-spacing:.42em;color:#8d8a85;opacity:0;animation:spIn .45s var(--ease) .45s forwards}
 @keyframes spIn{to{opacity:1;transform:none}}
 @keyframes spLine{to{width:120px}}
-.sp-m{animation:spIn .5s var(--ease) .05s forwards,spSheen .9s ease-in-out .1s forwards}
+.sp-m{animation:spIn .5s var(--ease) .05s forwards,spSheen 1.3s ease-in-out .1s forwards}
 @keyframes spSheen{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 @media (prefers-reduced-motion:reduce){.sp-m,.sp-w,.sp-t{opacity:1;animation:none}.sp-line{width:120px;animation:none}}
 
@@ -1277,11 +1277,11 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
 (async()=>{
   const t0=performance.now();
   renderChrome(); await load(); route(); document.body.classList.remove('booting');
-  // keep the brand splash on screen for at least 1 s, and let the hero image arrive behind it
+  // keep the brand splash on screen for at least 1.5 s, and let the hero image arrive behind it
   const hi=document.querySelector('.hero img');
   const ready=hi&&!hi.complete?new Promise(r=>{hi.addEventListener('load',r);hi.addEventListener('error',r);setTimeout(r,2500);}):Promise.resolve();
   if(hi&&hi.complete&&hi.naturalWidth) hi.closest('.hero').classList.add('ld');
-  await Promise.all([ready,new Promise(r=>setTimeout(r,Math.max(0,1000-(performance.now()-t0))))]);
+  await Promise.all([ready,new Promise(r=>setTimeout(r,Math.max(0,1500-(performance.now()-t0))))]);
   const sp=$('splash'); sp.classList.add('out'); setTimeout(()=>sp.remove(),600);
 })();
 </script>
