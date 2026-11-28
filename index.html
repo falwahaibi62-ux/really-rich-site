@@ -243,11 +243,23 @@ html[lang=ar] .page h1{font-family:'Tajawal';font-weight:300}
 @keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 
+
+/* coming soon */
+.soon{min-height:calc(100vh - 340px);display:grid;place-items:center;text-align:center;padding:60px 0 90px;border-top:1px solid var(--line)}
+.soon .in{max-width:520px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.soon .mono{height:44px;opacity:.85}
+.soon .tag{display:flex;align-items:center;gap:14px;color:var(--muted)}
+.soon .tag::before,.soon .tag::after{content:'';width:38px;height:1px;background:var(--line2)}
+.soon h2{font-family:Cardo,serif;font-weight:400;font-size:clamp(32px,4.4vw,56px);letter-spacing:.05em;line-height:1.1}
+html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacing:0}
+.soon p{color:var(--soft);font-size:15px;line-height:1.9;max-width:42ch}
+.soon .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 /* intro film (first visit per session) */
 .intro{position:fixed;inset:0;z-index:100;background:#0d0d0d;display:grid;place-items:center;transition:opacity .9s var(--ease)}
 .intro video{width:100%;height:100%;object-fit:cover}
 .intro .skip{position:absolute;bottom:clamp(20px,4vh,40px);inset-inline-end:clamp(16px,3vw,40px);height:40px;padding:0 20px;border-radius:var(--r);border:1px solid rgba(236,235,232,.35);color:var(--ink);font-size:13px;background:rgba(13,13,13,.35);backdrop-filter:blur(6px)}
 .intro.out{opacity:0;pointer-events:none}
+.intro[hidden]{display:none}
 @media (max-width:900px){
   .pdp{grid-template-columns:1fr}
   .pg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;margin:0 calc(-1*clamp(16px,3vw,40px));padding:0 clamp(16px,3vw,40px);scrollbar-width:none}
@@ -308,14 +320,12 @@ const FALLBACK=[
  ['kimono','abaya','black','كيمونو كتان','Kimono Linen','كتان','Linen','قصّة كيمونو مع حزام','Kimono cut, tie belt','أسود','Black','قصّة كيمونو مريحة من كتان خفيف، تُربط عند الخصر.','Relaxed kimono cut in breathable linen, tied at the waist.'],
  ['sand','abaya','color','رمل','Sand','كريب','Crepe','قصّة مفتوحة وأكمام واسعة','Open front, wide sleeves','بيج رملي','Sand beige','القصّة الكلاسيكية بلون رملي دافئ للنهار والسفر.','The classic cut in a warm sand tone for daytime and travel.'],
  ['organza','abaya','black','أورجانزا بليسيه','Organza Pleat','كريب وأورجانزا','Crepe & organza','أكمام شفافة بليسيه','Sheer pleated sleeves','أسود','Black','أكمام أورجانزا شفافة ولوح أمامي بليسيه للمناسبات المسائية.','Sheer organza sleeves and a pleated front panel for evenings.'],
- ['mukhawar-noir','mukhawar','black','مخور أسود','Mukhawar Noir','كريب','Crepe','تطريز يدوي ذهبي','Gold hand embroidery','أسود وذهبي','Black / gold','المخور العُماني بالأسود، مع تطريز يدوي ذهبي على الرقبة والأكمام.','The Omani mukhawar in black with gold hand embroidery at the neck and cuffs.'],
- ['mukhawar-burgundy','mukhawar','color','مخور عنّابي','Mukhawar Burgundy','مخمل','Velvet','تطريز يدوي ذهبي','Gold hand embroidery','عنّابي وذهبي','Burgundy / gold','مخمل عنّابي عميق مع تطريز ذهبي غني، للأعياد والمناسبات.','Deep burgundy velvet with rich gold embroidery, for Eid and occasions.']
 ].map((r,i)=>({id:r[0],kind:r[1],color_group:r[2],name_ar:r[3],name_en:r[4],fabric_ar:r[5],fabric_en:r[6],detail_ar:r[7],detail_en:r[8],color_ar:r[9],color_en:r[10],desc_ar:r[11],desc_en:r[12],price_omr:null,sort_order:i}));
 const SWATCH={classic:'#111',embroidered:'#111',goldtrim:'#111',kimono:'#111',sand:'#cdb79a',organza:'#111','mukhawar-noir':'#111','mukhawar-burgundy':'#5c1622'};
 
 /* ═════ i18n ═════ */
 const T={
-ar:{ann:'كل قطعة تُفصَّل على مقاسك — مسقط',menu:'القائمة',bag:'حقيبة التسوق',new:'الجديد',all:'الكل',abaya:'عبايات',mukhawar:'مخاوير',black:'أسود',color:'ملوّن',
+ar:{ann:'كل قطعة تُفصَّل على مقاسك — مسقط',soonTag:'قريباً',soonH:'المخور العُماني',soonP:'نحضّر مجموعة المخاوير بعناية؛ تطريز يدوي وخامات مختارة قطعةً قطعة. تُطلق قريباً.',soonBtn:'تصفّحي العبايات',soonS:'قريباً',menu:'القائمة',bag:'حقيبة التسوق',new:'الجديد',all:'الكل',abaya:'عبايات',mukhawar:'مخاوير',black:'أسود',color:'ملوّن',
  show:'عرض الأزياء',showSub:'شاهدي المجموعة تمشي على المنصة',watch:'ادخلي العرض',
  h1:'المجموعة الأولى',h1s:'الجودة تميّزنا',h2:'عبايات',h2s:'من الكريب الناعم إلى الكتان الخفيف',h3:'المخور العُماني',h3s:'تطريز يدوي ذهبي على أسود وعنّابي',discover:'اكتشفي',
  featured:'مختارات',viewAll:'عرض الكل',story1:'مفصّلة على مقاسك',story1p:'لا مقاسات جاهزة. نأخذ الطول والعرض والكم لكل قطعة، ونفصّلها لك وحدك. أدخلي قياساتك عند الطلب أو نتواصل معك لأخذها.',
@@ -332,7 +342,7 @@ ar:{ann:'كل قطعة تُفصَّل على مقاسك — مسقط',menu:'ال
  help:'المساعدة',company:'الدار',legal:'قانوني',about:'عن Really Rich',deliveryP:'التوصيل والدفع',returns:'الاستبدال والإرجاع',sizeP:'دليل المقاسات',privacy:'سياسة الخصوصية',terms:'الشروط والأحكام',
  brandP:'عبايات ومخاوير من مسقط. فخامة هادئة، وجودة قبل كل شيء.',rights:'جميع الحقوق محفوظة',omr:'ر.ع.',
  gTitle:'دليل المقاسات',gIntro:'قيسي على عباية تناسبك من قبل، والقطعة مفرودة على سطح مستوٍ.',gL:'من أعلى الكتف إلى الحافة السفلية',gW:'عرض الصدر من إبط إلى إبط × 2',gS:'من حافة الكتف إلى نهاية الكم',range:'النطاق'},
-en:{ann:'Every piece tailored to your measurements — Muscat',menu:'Menu',bag:'Shopping bag',new:'New',all:'All',abaya:'Abayas',mukhawar:'Mukhawar',black:'Black',color:'Colour',
+en:{ann:'Every piece tailored to your measurements — Muscat',soonTag:'Coming soon',soonH:'The Omani Mukhawar',soonP:'Our mukhawar collection is being prepared with care: hand embroidery and fabrics chosen piece by piece. Launching soon.',soonBtn:'Browse abayas',soonS:'Soon',menu:'Menu',bag:'Shopping bag',new:'New',all:'All',abaya:'Abayas',mukhawar:'Mukhawar',black:'Black',color:'Colour',
  show:'The Show',showSub:'Watch the collection walk the runway',watch:'Enter the show',
  h1:'The First Collection',h1s:'Quality sets us apart',h2:'Abayas',h2s:'From soft crepe to breathable linen',h3:'The Omani Mukhawar',h3s:'Gold hand embroidery on black and burgundy',discover:'Discover',
  featured:'Selected pieces',viewAll:'View all',story1:'Tailored to you',story1p:'No ready sizes. We take length, width and sleeve for every piece and make it for you alone. Add your measurements at checkout, or we will contact you to take them.',
@@ -419,10 +429,13 @@ function vList(f){
   const list=ALL.filter(p=>match(p,f));
   const mob=innerWidth<=900, c=mob?Math.min(cols,2):cols;
   const ttl=f==='all'||f==='new'?t(f==='new'?'new':'all'):t(f);
-  app.innerHTML=`<div class="wrap"><div class="lst-top"><h1>${ttl}<span class="cnt">${list.length} ${t('pieces')}</span></h1>
-    <div class="tools">${[[2,'M4 4h7v16H4zM13 4h7v16h-7z',''],[3,'M3 4h5v16H3zM9.5 4h5v16h-5zM16 4h5v16h-5z','d'],[4,'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z','d'],[1,'M5 4h14v16H5z','m']].map(([n,d,cl])=>`<button class="vt ${cl} ${n===c?'on':''}" data-cols="${n}" aria-label="${n}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></button>`).join('')}</div></div>
+  const soon=f==='mukhawar'&&!list.length;
+  app.innerHTML=`<div class="wrap"><div class="lst-top"><h1>${ttl}${soon?'':`<span class="cnt">${list.length} ${t('pieces')}</span>`}</h1>
+    <div class="tools" ${soon?'style="display:none"':''}>${[[2,'M4 4h7v16H4zM13 4h7v16h-7z',''],[3,'M3 4h5v16H3zM9.5 4h5v16h-5zM16 4h5v16h-5z','d'],[4,'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z','d'],[1,'M5 4h14v16H5z','m']].map(([n,d,cl])=>`<button class="vt ${cl} ${n===c?'on':''}" data-cols="${n}" aria-label="${n}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></button>`).join('')}</div></div>
     <div class="chips">${['all','abaya','mukhawar','black','color'].map(x=>`<a class="chip ${x===f||(f==='new'&&x==='all')?'on':''}" href="#/c/${x}">${t(x)}</a>`).join('')}</div>
-    <div class="grid" style="--cols:${c}">${list.map(card).join('')||`<div class="empty">—</div>`}</div></div>`;
+    ${soon?`<section class="soon fade"><div class="in"><img class="mono" src="img/rr-mono.png" alt=""><span class="tag cap">${t('soonTag')}</span><h2>${t('soonH')}</h2><p>${t('soonP')}</p>
+      <div class="acts"><a class="btn" href="#/c/abaya">${t('soonBtn')}</a></div></div></section>`
+      :`<div class="grid" style="--cols:${c}">${list.map(card).join('')||`<div class="empty">—</div>`}</div>`}</div>`;
   app.querySelectorAll('[data-cols]').forEach(b=>b.onclick=()=>{cols=+b.dataset.cols;st.set('rr_cols',cols);vList(f);});
 }
 let unit=st.get('rr_unit','in');
@@ -512,7 +525,7 @@ function renderSearch(){
 }
 function renderMenu(){
   $('menuT').textContent=t('menu');
-  $('menuB').innerHTML=['new','abaya','mukhawar','black','color'].map(f=>`<a href="#/c/${f}">${t(f)}<small>${ALL.filter(p=>match(p,f)).length}</small></a>`).join('')
+  $('menuB').innerHTML=['new','abaya','mukhawar','black','color'].map(f=>`<a href="#/c/${f}">${t(f)}<small>${(n=>f==='mukhawar'&&!n?t('soonS'):n)(ALL.filter(p=>match(p,f)).length)}</small></a>`).join('')
    +`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>
      <h6 class="cap">${t('help')}</h6><div class="sub"><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/returns">${t('returns')}</a><a id="mGuide">${t('sizeP')}</a></div>
      <h6 class="cap">${t('company')}</h6><div class="sub"><a href="#/page/about">${t('about')}</a></div>`;
