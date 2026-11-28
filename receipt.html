@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>REALLY RICH — Receipt</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tajawal:wght@300;400;500;700&family=Aref+Ruqaa:wght@400&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Cardo;src:url(fonts/Cardo.woff) format('woff');font-display:swap}
+:root{--ink:#141312;--soft:#4a4744;--muted:#8a857f;--line:#e7e3de;--paper:#fff;--ease:cubic-bezier(.4,.1,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:radial-gradient(ellipse at 50% 0,#1c1b1a 0,#0d0d0d 60%) fixed;min-height:100%;font-family:'Tajawal','Jost',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+html[lang=en]{font-family:'Jost','Tajawal',sans-serif}
+body{min-height:100vh;padding:22px 14px 60px}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.bar{max-width:760px;margin:0 auto 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar .home img{height:30px;display:block}
+.bar .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pill{height:40px;padding:0 18px;border-radius:999px;border:1px solid #333;color:#ecebe8;font-size:13px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.pill.main{background:#ecebe8;color:#0d0d0d;border-color:#ecebe8;font-weight:500}
+.pill svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.paper{max-width:760px;margin:0 auto;background:var(--paper);border-radius:22px;padding:clamp(22px,5vw,48px);box-shadow:0 40px 90px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.brand img.m{height:46px;display:block}
+.brand img.w{height:10px;display:block;margin-top:8px}
+.brand small{display:block;color:var(--muted);font-size:11.5px;margin-top:8px}
+.doc{text-align:end}
+.doc .ty{font-size:clamp(20px,3.2vw,26px);font-weight:500}
+.doc .no{font-family:Jost,sans-serif;font-size:13px;color:var(--soft);margin-top:6px;letter-spacing:.06em}
+.doc .dt{font-size:12.5px;color:var(--muted);margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;padding:5px 12px;border-radius:999px;background:#f3f1ee;color:var(--soft)}
+.badge i{width:7px;height:7px;border-radius:50%;background:#b07d2b}
+.badge.confirmed i{background:#4f86b5}.badge.paid i,.badge.delivered i,.badge.in_tailoring i,.badge.shipped i{background:#3f8a56}.badge.cancelled i,.badge.refunded i{background:#b3463b}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.grid2 h6{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.06em;margin-bottom:6px}
+.grid2 p{font-size:14.5px;line-height:1.7}
+.steps{display:flex;justify-content:space-between;position:relative;margin:26px 4px 8px}
+.steps::before{content:'';position:absolute;top:9px;inset-inline:6%;height:2px;background:var(--line)}
+.steps .s{position:relative;flex:1;text-align:center;font-size:11.5px;color:var(--muted)}
+.steps .s b{display:block;width:20px;height:20px;border-radius:50%;margin:0 auto 8px;background:#fff;border:2px solid var(--line)}
+.steps .s.done b{background:var(--ink);border-color:var(--ink)}
+.steps .s.now b{box-shadow:0 0 0 5px rgba(20,19,18,.1)}
+.steps .s.done,.steps .s.now{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14px}
+th{font-weight:400;font-size:11.5px;color:var(--muted);text-align:start;padding:0 6px 10px;border-bottom:1px solid var(--line)}
+td{padding:14px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td .nm{font-weight:500}
+td .dl{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.7}
+td.n{white-space:nowrap;font-family:Jost,sans-serif;direction:ltr;text-align:end}
+th.n{text-align:end}
+.tot{margin-top:18px;margin-inline-start:auto;width:min(100%,320px)}
+.tot div{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;color:var(--soft)}
+.tot div span:last-child{font-family:Jost,sans-serif;direction:ltr}
+.tot .dep{color:#3f8a56}
+.tot .rem{border-top:1px solid var(--ink);margin-top:6px;padding-top:12px;color:var(--ink);font-size:17px;font-weight:500}
+.ft{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ft .ty{font-family:'Aref Ruqaa',serif;font-size:26px;line-height:1.2}
+html[lang=en] .ft .ty{font-family:Cardo,serif;font-style:italic;font-size:22px}
+.ft p{font-size:12px;color:var(--muted);line-height:1.8;margin-top:6px}
+.ft .ct{font-size:12.5px;color:var(--soft);line-height:1.9;text-align:end}
+.ft .ct a{text-decoration:none}
+.stamp{position:absolute;top:120px;inset-inline-end:-40px;transform:rotate(-18deg);border:3px solid currentColor;border-radius:10px;padding:6px 18px;font-size:18px;font-weight:700;letter-spacing:.1em;opacity:.16;pointer-events:none;color:#3f8a56}
+.stamp.cx{color:#b3463b}
+.msg{max-width:520px;margin:12vh auto 0;text-align:center;color:#c9c6c1}
+.msg img{height:54px;margin:0 auto 18px;display:block}
+.msg h1{font-weight:300;font-size:24px;color:#ecebe8;margin-bottom:10px}
+.msg p{line-height:1.9;font-size:14px}
+.msg .pill{margin-top:22px}
+.ld{display:grid;place-items:center;min-height:60vh}
+.ld img{height:46px;animation:p 1.4s ease-in-out infinite}
+@keyframes p{50%{opacity:.4}}
+@media (max-width:600px){.hd{flex-direction:column}.doc{text-align:start}.grid2{grid-template-columns:1fr}.steps .s{font-size:10px}th.hm,td.hm{display:none}}
+@media print{
+  @page{size:A4;margin:14mm}
+  html{background:#fff}
+  body{padding:0}
+  .bar{display:none}
+  .paper{box-shadow:none;border-radius:0;padding:0;max-width:none}
+  .steps .s.done b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .badge,.badge i,.tot .rem{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="ld"><img src="img/rr-mono-light.png" alt=""></div></div>
+<script>
+const SB_URL='https://oknmwidtmmnsegluvvru.supabase.co', SB_KEY='sb_publishable_08H7h8rrdaif3nJDTA6WCA_-4nKaMpN';
+const q=new URLSearchParams(location.search);
+let L=q.get('lang')||(()=>{try{return JSON.parse(localStorage.getItem('rr_lang'))||'ar'}catch(e){return 'ar'}})();
+if(L!=='en') L='ar';
+const T={
+ ar:{pending:'جديد',confirmed:'مؤكد · عربون',paid:'مدفوع بالكامل',in_tailoring:'قيد التفصيل',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي',refunded:'مسترجع',
+  tDep:'إيصال دفع عربون',tPaid:'إيصال دفع',tSum:'ملخص الطلب',tCx:'طلب ملغي',no:'رقم الإيصال',issued:'تاريخ الإصدار',orderDate:'تاريخ الطلب',
+  client:'العميلة',phone:'الهاتف',city:'المدينة',piece:'القطعة',qty:'الكمية',price:'السعر',total:'إجمالي الطلب',deposit:'العربون المدفوع',remaining:'المبلغ المتبقي',paidAll:'المبلغ المدفوع',
+  s1:'تم الطلب',s2:'تأكيد العربون',s3:'التفصيل',s4:'الشحن',s5:'التسليم',
+  pdf:'تحميل PDF',share:'مشاركة',store:'المتجر',thanks:'شكراً لثقتك',issuedE:'إيصال إلكتروني صادر من Really Rich — مسقط، سلطنة عُمان.',
+  pendingNote:'سيصدر إيصال العربون بعد تأكيد الطلب ودفع العربون.',city0:'مسقط، سلطنة عُمان',
+  nf:'لم نجد هذا الإيصال',nfP:'تأكدي من الرابط كما وصلك، أو تواصلي معنا مع رقم الفاتورة.',meas:'القياسات',later:'القياس لاحقاً',
+  cut:'القصّة',open:'مفتوحة',btn:'بأزرار',note:'ملاحظة',stampDep:'عربون مدفوع',stampPaid:'مدفوع',stampCx:'ملغي',lang:'EN',omr:'ر.ع'},
+ en:{pending:'New',confirmed:'Confirmed · deposit',paid:'Paid in full',in_tailoring:'Tailoring',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled',refunded:'Refunded',
+  tDep:'Deposit receipt',tPaid:'Payment receipt',tSum:'Order summary',tCx:'Cancelled order',no:'Receipt no.',issued:'Issued',orderDate:'Order date',
+  client:'Client',phone:'Phone',city:'City',piece:'Piece',qty:'Qty',price:'Price',total:'Order total',deposit:'Deposit paid',remaining:'Balance due',paidAll:'Amount paid',
+  s1:'Ordered',s2:'Deposit',s3:'Tailoring',s4:'Shipped',s5:'Delivered',
+  pdf:'Download PDF',share:'Share',store:'Store',thanks:'Thank you for your trust',issuedE:'Electronic receipt issued by Really Rich — Muscat, Sultanate of Oman.',
+  pendingNote:'The deposit receipt is issued once the order is confirmed and the deposit is paid.',city0:'Muscat, Sultanate of Oman',
+  nf:'Receipt not found',nfP:'Please check the link you received, or contact us with your invoice number.',meas:'Measurements',later:'Measure later',
+  cut:'Cut',open:'Open',btn:'Buttons',note:'Note',stampDep:'DEPOSIT PAID',stampPaid:'PAID',stampCx:'CANCELLED',lang:'ع',omr:'OMR'}};
+const CUTS={ar:{photo:'كما في الصورة',flare:'كلوش',dflare:'دبل كلوش',aline:'إيه لاين',straight:'مستقيمة',blazer:'بليزر',bisht:'بشت'},en:{photo:'As pictured',flare:'Flare',dflare:'Double flare',aline:'A-line',straight:'Straight',blazer:'Blazer',bisht:'Bisht'}};
+const t=k=>T[L][k]??k, esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>(+v||0).toFixed(3)+' '+t('omr');
+const fd=d=>d?new Date(d).toLocaleDateString(L==='ar'?'ar-OM':'en-GB',{year:'numeric',month:'long',day:'numeric'}):'';
+const app=document.getElementById('app');
+let R=null, CT={};
+const ic={pdf:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',share:'<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>'};
+function setLang(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';}
+function render(){
+  setLang();
+  if(!R){app.innerHTML=`<div class="msg"><img src="img/rr-mono-light.png" alt=""><h1>${t('nf')}</h1><p>${t('nfP')}</p><a class="pill main" href="index.html">${t('store')}</a></div>`;return;}
+  const st=R.status, cx=['cancelled','refunded'].includes(st), full=['paid','in_tailoring','shipped','delivered'].includes(st), dep=R.deposit_omr>0;
+  const type=cx?t('tCx'):full?t('tPaid'):dep?t('tDep'):t('tSum');
+  const issued=full?(R.paid_at||R.deposit_at||R.created_at):dep?(R.deposit_at||R.created_at):R.created_at;
+  const order=['pending','confirmed','in_tailoring','shipped','delivered'], cur=st==='paid'?1:order.indexOf(st);
+  const steps=['s1','s2','s3','s4','s5'].map((k,i)=>`<div class="s ${!cx&&i<=cur?'done':''} ${!cx&&i===cur?'now':''}"><b></b>${t(k)}</div>`).join('');
+  const rows=R.items.map(it=>{const o=it.options||{}, m=[it.length,it.width,it.sleeve].some(v=>v!=null)?`${t('meas')}: <span dir="ltr">L ${it.length??'–'} · W ${it.width??'–'} · S ${it.sleeve??'–'} ${it.unit}</span>`:t('later');
+    const op=o.cut?`${t('cut')}: ${CUTS[L][o.cut]||o.cut} · ${o.closure==='buttons'?`${t('btn')} (${o.buttons})`:t('open')}`:'';
+    return `<tr><td><div class="nm">${esc(L==='ar'?it.name_ar:it.name_en)}</div><div class="dl">${m}${op?'<br>'+op:''}${o.note?`<br>${t('note')}: ${esc(o.note)}`:''}</div></td>
+      <td class="n hm">${it.qty}</td><td class="n">${money(it.unit_price_omr*it.qty)}</td></tr>`;}).join('');
+  const wa=(CT.whatsapp||'').replace(/[^\d]/g,'');
+  document.title=`Really-Rich-${R.invoice_no}`;
+  app.innerHTML=`<div class="bar"><a class="home" href="index.html"><img src="img/rr-mono-light.png" alt="Really Rich"></a>
+    <div class="acts"><button class="pill" id="lg">${t('lang')}</button>${navigator.share?`<button class="pill" id="sh">${ic.share}${t('share')}</button>`:''}<button class="pill main" id="pdf">${ic.pdf}${t('pdf')}</button></div></div>
+   <article class="paper">
+    ${cx?`<div class="stamp cx">${t('stampCx')}</div>`:full?`<div class="stamp">${t('stampPaid')}</div>`:dep?`<div class="stamp">${t('stampDep')}</div>`:''}
+    <header class="hd"><div class="brand"><img class="m" src="img/rr-mono.png" alt="RR"><img class="w" src="img/rr-word.png" alt="REALLY RICH"><small>${t('city0')}</small></div>
+      <div class="doc"><div class="ty">${type}</div><div class="no">${t('no')}: <span dir="ltr">${esc(R.invoice_no)}</span></div><div class="dt">${t('issued')}: ${fd(issued)}</div>
+        <span class="badge ${st}"><i></i>${t(st)}</span></div></header>
+    <section class="grid2"><div><h6>${t('client')}</h6><p>${esc(R.customer.name)}</p></div>
+      <div><h6>${t('phone')} · ${t('city')}</h6><p><span dir="ltr">•••• ${esc(R.customer.phone_tail)}</span>${R.customer.city?` · ${esc(R.customer.city)}`:''}</p></div>
+      <div><h6>${t('orderDate')}</h6><p>${fd(R.created_at)}</p></div></section>
+    ${cx?'':`<div class="steps">${steps}</div>`}
+    <table><thead><tr><th>${t('piece')}</th><th class="n hm">${t('qty')}</th><th class="n">${t('price')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="tot"><div><span>${t('total')}</span><span>${money(R.total_omr)}</span></div>
+      ${full?`<div class="dep"><span>${t('paidAll')}</span><span>${money(R.total_omr)}</span></div>`:dep?`<div class="dep"><span>${t('deposit')}${R.deposit_at?` · ${fd(R.deposit_at)}`:''}</span><span>${money(R.deposit_omr)}</span></div>`:''}
+      ${cx?'':`<div class="rem"><span>${t('remaining')}</span><span>${money(R.remaining_omr)}</span></div>`}</div>
+    ${!dep&&!full&&!cx?`<p style="margin-top:16px;font-size:12.5px;color:var(--muted)">${t('pendingNote')}</p>`:''}
+    <footer class="ft"><div><div class="ty">${t('thanks')}</div><p>${t('issuedE')}</p></div>
+      <div class="ct">${wa?`WhatsApp: <a href="https://wa.me/${wa}" dir="ltr">+${wa}</a><br>`:''}${CT.email?`<a href="mailto:${esc(CT.email)}" dir="ltr">${esc(CT.email)}</a><br>`:''}${CT.instagram?`<span dir="ltr">@${esc(CT.instagram.replace(/^@/,''))}</span>`:''}</div></footer>
+   </article>`;
+  document.getElementById('pdf').onclick=()=>window.print();
+  document.getElementById('lg').onclick=()=>{L=L==='ar'?'en':'ar';render();};
+  const sh=document.getElementById('sh'); if(sh) sh.onclick=()=>navigator.share({title:document.title,url:location.href}).catch(()=>{});
+}
+(async()=>{
+  const i=(q.get('i')||'').trim(), k=(q.get('k')||'').trim();
+  try{
+    const [r,c]=await Promise.all([
+      fetch(`${SB_URL}/functions/v1/receipt`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`},body:JSON.stringify({i,k})}),
+      fetch(`${SB_URL}/rest/v1/site_settings?select=value&key=eq.contact`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}}).then(x=>x.ok?x.json():[]).catch(()=>[])]);
+    R=r.ok?await r.json():null; CT=c?.[0]?.value||{};
+  }catch(e){R=null;}
+  render();
+  if(q.get('print')==='1'&&R) setTimeout(()=>window.print(),600);
+})();
+</script>
+</body>
+</html>

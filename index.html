@@ -528,6 +528,13 @@ html[lang=en] .ab-story .tx p.motto{font-family:Cardo,serif;font-style:italic;fo
 .consent input{width:18px!important;height:18px;margin-top:3px;flex:none;accent-color:#ecebe8}
 .consent a{color:var(--ink);text-decoration:underline}
 .consent.bad span{color:#e3a59d}
+.mo{display:grid;gap:8px;margin-top:10px}
+.mo-r{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--rc);padding:16px 18px;background:#111;transition:border-color .25s}
+.mo-r:hover{border-color:var(--line2)}
+.mo-r b{font-weight:500;font-family:Jost,sans-serif;letter-spacing:.04em;display:block}
+.mo-r small{color:var(--muted);font-size:12px}
+.mo-r span:last-child{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
+html[dir=rtl] .mo-r svg{transform:scaleX(-1)}
 /* footer */
 .ft{border-top:1px solid var(--line);margin-top:20px;padding-top:54px;padding-bottom:30px;color:var(--soft)}
 .ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -1032,6 +1039,13 @@ function vAbout(){
   </div>`;
 }
 
+function vOrders(){
+  const mo=st.get('rr_orders',[]);
+  app.innerHTML=`<div class="wrap"><article class="page fade"><span class="cap" style="color:var(--muted)">Really Rich</span><h1 style="margin-top:8px">${TT('طلباتي','My orders')}</h1>
+    ${mo.length?`<div class="mo">${mo.map(o=>`<a class="mo-r" href="receipt.html?i=${encodeURIComponent(o.i)}&k=${encodeURIComponent(o.k)}"><span><b dir="ltr">${esc(o.i)}</b><small>${new Date(o.at).toLocaleDateString(L==='ar'?'ar-OM':'en-GB')}</small></span><span>${esc(money(o.total))}<svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></a>`).join('')}</div>
+      <p class="note" style="margin-top:16px">${TT('الطلبات المحفوظة على هذا الجهاز فقط. افتحي الطلب لرؤية حالته وإيصال العربون وتحميله PDF.','Orders saved on this device only. Open an order to see its status and deposit receipt, and download it as PDF.')}</p>`
+     :`<p style="color:var(--soft)">${TT('لا توجد طلبات على هذا الجهاز بعد.','No orders on this device yet.')}</p><a class="btn" style="margin-top:20px" href="#/c/all">${t('discover')}</a>`}</article></div>`;
+}
 /* ═════ router ═════ */
 function route(){
   document.body.classList.remove('over'); closeAll();
@@ -1046,6 +1060,7 @@ function route(){
   else if(h[0]==='col') vCollection(decodeURIComponent(h[1]||''));
   else if(h[0]==='page') vPage(h[1]);
   else if(h[0]==='info') vInfo();
+  else if(h[0]==='orders') vOrders();
   else vHome();
   if(h[0]==='page'&&h[1]==='size') {}
   scrollTo({top:0,behavior:'instant'}); onScroll();
@@ -1073,7 +1088,7 @@ function renderSearch(){
 function renderMenu(){
   $('menuT').textContent=t('menu');
   $('menuB').innerHTML=['new','abaya','mukhawar','black','color'].map(f=>`<a href="#/c/${f}">${t(f)}<small>${(n=>f==='mukhawar'&&!n?t('soonS'):n)(ALL.filter(p=>match(p,f)).length)}</small></a>`).join('')
-   +(COLS.length?`<a href="#/collections">${TT('المجموعات','Collections')}<small>${COLS.length}</small></a>`:'')+`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>
+   +(COLS.length?`<a href="#/collections">${TT('المجموعات','Collections')}<small>${COLS.length}</small></a>`:'')+`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>${st.get('rr_orders',[]).length?`<a href="#/orders">${TT('طلباتي','My orders')}<small>${st.get('rr_orders',[]).length}</small></a>`:''}
      <h6 class="cap">${t('help')}</h6><div class="sub"><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/tailoring">${TT('التفصيل والمقاسات','Tailoring & measurements')}</a><a href="#/page/returns">${t('returns')}</a><a id="mGuide">${t('sizeP')}</a></div>
      <h6 class="cap">${t('company')}</h6><div class="sub"><a href="#/about">${t('about')}</a><a href="#/collections">${TT('المجموعات','Collections')}</a></div>`;
   $('mGuide').onclick=()=>{closeAll();sizeGuide();};
@@ -1146,7 +1161,10 @@ async function placeOrder(){
       body:JSON.stringify({lang:L,customer:{name,phone,city:$('fC').value.trim(),address:$('fA').value.trim()},items:bag.map(c=>({id:c.id,qty:c.qty,unit:c.unit,length:c.length,width:c.width,sleeve:c.sleeve,options:c.options||null}))})});
     const d=await r.json(); if(!r.ok||!d.invoice_no) throw 0;
     bag=[]; st.set('rr_bag',bag); badges(); step2=false;
-    $('bagB').innerHTML=`<div class="ok"><div class="cap">${t('done')}</div><div class="num">${esc(d.invoice_no)}</div><p class="note">${t('doneSub')}</p><p style="margin-top:14px">${esc(money(d.total_omr))}</p></div>`; $('bagF').innerHTML='';
+    const rl=d.token?`receipt.html?i=${encodeURIComponent(d.invoice_no)}&k=${encodeURIComponent(d.token)}`:'';
+    if(rl){const mo=st.get('rr_orders',[]); mo.unshift({i:d.invoice_no,k:d.token,at:new Date().toISOString(),total:d.total_omr}); st.set('rr_orders',mo.slice(0,20));}
+    $('bagB').innerHTML=`<div class="ok"><div class="cap">${t('done')}</div><div class="num">${esc(d.invoice_no)}</div><p class="note">${t('doneSub')}</p><p style="margin-top:14px">${esc(money(d.total_omr))}</p>
+      ${rl?`<a class="btn" style="margin-top:22px" href="${rl}">${TT('عرض طلبي','View my order')}</a><p class="note" style="margin-top:10px">${TT('ستجدين طلبك دائماً في «طلباتي» من القائمة، ويظهر فيه إيصال العربون بعد الدفع.','Your order is always in “My orders” in the menu; the deposit receipt appears there once paid.')}</p>`:''}</div>`; $('bagF').innerHTML='';
   }catch(e){toast(t('err')); go.disabled=false;}
 }
 
