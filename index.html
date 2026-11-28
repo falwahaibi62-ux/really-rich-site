@@ -267,12 +267,7 @@ html[lang=ar] .page h1{font-family:'Tajawal';font-weight:300}
 html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacing:0}
 .soon p{color:var(--soft);font-size:15px;line-height:1.9;max-width:42ch}
 .soon .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-/* intro film (first visit per session) */
-.intro{position:fixed;inset:0;z-index:100;background:#0d0d0d;display:grid;place-items:center;transition:opacity .9s var(--ease)}
-.intro video{width:100%;height:100%;object-fit:cover}
-.intro .skip{position:absolute;bottom:clamp(20px,4vh,40px);inset-inline-end:clamp(16px,3vw,40px);height:40px;padding:0 20px;border-radius:var(--r);border:1px solid rgba(236,235,232,.35);color:var(--ink);font-size:13px;background:rgba(13,13,13,.35);backdrop-filter:blur(6px)}
-.intro.out{opacity:0;pointer-events:none}
-.intro[hidden]{display:none}
+
 @media (max-width:900px){
   .pdp{grid-template-columns:1fr}
   .pg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px;margin:0 calc(-1*clamp(16px,3vw,40px));padding:0 clamp(16px,3vw,40px);scrollbar-width:none}
@@ -295,7 +290,6 @@ html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
 </style>
 </head>
 <body>
-<div class="intro" id="intro" hidden><video id="introV" muted playsinline preload="auto"></video><button class="skip" id="skip"></button></div>
 <div class="ann" id="ann"></div>
 <header class="hdr" id="hdr">
   <div class="side">
@@ -602,20 +596,6 @@ function renderChrome(){
 $('langBtn').onclick=()=>{L=L==='ar'?'en':'ar';st.set('rr_lang',L);renderChrome();route();};
 
 
-/* ═════ intro film ═════ */
-(function(){
-  let seen=false; try{seen=sessionStorage.getItem('rr_intro')==='1';}catch(e){}
-  if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches||(location.hash&&location.hash!=='#/')) return;
-  const box=$('intro'), v=$('introV');
-  v.src=innerHeight>innerWidth?'video/intro-m.mp4':'video/intro-d.mp4';
-  $('skip').textContent=L==='ar'?'تخطي':'Skip';
-  box.hidden=false; document.documentElement.style.overflow='hidden';
-  const end=()=>{if(box.classList.contains('out'))return; box.classList.add('out'); document.documentElement.style.overflow='';
-    try{sessionStorage.setItem('rr_intro','1');}catch(e){} setTimeout(()=>box.remove(),950);};
-  v.onended=end; $('skip').onclick=end; v.onerror=end;
-  const pr=v.play(); if(pr&&pr.catch) pr.catch(end);
-  setTimeout(end,12000);
-})();
 (async()=>{renderChrome();await load();route();})();
 </script>
 </body>
