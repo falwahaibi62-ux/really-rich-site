@@ -38,7 +38,7 @@ html[lang=ar] .cap{letter-spacing:.02em;font-size:13.5px}
 html[lang=ar] .ann{letter-spacing:0;font-size:12.5px}
 .hdr{position:sticky;top:0;z-index:40;height:var(--hdr);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(12px,2.4vw,32px);
   background:rgba(13,13,13,.0);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-.hdr.solid{background:rgba(13,13,13,.92);backdrop-filter:blur(14px);border-color:var(--line)}
+.hdr.solid{background:#0d0d0d;border-color:var(--line)}
 body.over .hdr{position:fixed;left:0;right:0;top:34px}
 body.over .hdr.solid{top:0}
 .hdr .side{display:flex;gap:4px;align-items:center}
@@ -398,8 +398,6 @@ html[lang=ar] .inf-hd h1{font-family:'Tajawal';font-weight:300}
 
 
 /* unified brand logo — original theme (gloss silver RR + silver wordmark) */
-img[src$="rr-mono.png"],img[src$="rr-word.png"]{filter:brightness(1.25) contrast(1.05)}
-body.over .hdr:not(.solid) .logo img{filter:brightness(1.25) contrast(1.05) drop-shadow(0 1px 10px rgba(0,0,0,.55))}
 /* footer */
 .ft{border-top:1px solid var(--line);margin-top:20px;padding-top:54px;padding-bottom:30px;color:var(--soft)}
 .ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -447,7 +445,7 @@ html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
 <body class="booting">
 <div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><img class="sp-m" src="img/rr-mono.png" alt=""><img class="sp-w" src="img/rr-word.png" alt=""><span class="sp-line"></span><span class="sp-t">Muscat · مسقط</span></div></div>
 <div class="ann" id="ann"></div>
-<header class="hdr" id="hdr">
+<header class="hdr solid" id="hdr">
   <div class="side">
     <button class="hb" id="mBtn" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="hb" id="sBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
@@ -804,7 +802,7 @@ function route(){
   scrollTo({top:0,behavior:'instant'}); onScroll();
 }
 addEventListener('hashchange',route);
-function onScroll(){$('hdr').classList.toggle('solid',!document.body.classList.contains('over')||scrollY>innerHeight*.6);}
+function onScroll(){$('hdr').classList.add('solid');}
 addEventListener('scroll',onScroll,{passive:true});
 let rz; addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(location.hash.startsWith('#/c/'))route();},200);});
 
