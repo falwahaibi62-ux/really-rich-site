@@ -122,7 +122,7 @@ function setLang(){document.documentElement.lang=L;document.documentElement.dir=
 function render(){
   setLang();
   if(!R){app.innerHTML=`<div class="msg"><img src="img/rr-mono-light.png" alt=""><h1>${t('nf')}</h1><p>${t('nfP')}</p><a class="pill main" href="index.html">${t('store')}</a></div>`;return;}
-  const st=R.status, cx=['cancelled','refunded'].includes(st), full=['paid','in_tailoring','shipped','delivered'].includes(st), dep=R.deposit_omr>0;
+  const st=R.status, cx=['cancelled','refunded'].includes(st), full=['paid','in_tailoring','shipped','delivered'].includes(st)||(R.deposit_omr>0&&R.deposit_omr>=R.total_omr), dep=R.deposit_omr>0;
   const type=cx?t('tCx'):full?t('tPaid'):dep?t('tDep'):t('tSum');
   const issued=full?(R.paid_at||R.deposit_at||R.created_at):dep?(R.deposit_at||R.created_at):R.created_at;
   const order=['pending','confirmed','in_tailoring','shipped','delivered'], cur=st==='paid'?1:order.indexOf(st);
@@ -149,7 +149,7 @@ function render(){
     <table><thead><tr><th>${t('piece')}</th><th class="n hm">${t('qty')}</th><th class="n">${t('price')}</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="tot"><div><span>${t('total')}</span><span>${money(R.total_omr)}</span></div>
       ${full?`<div class="dep"><span>${t('paidAll')}</span><span>${money(R.total_omr)}</span></div>`:dep?`<div class="dep"><span>${t('deposit')}${R.deposit_at?` · ${fdt(R.deposit_at)}`:''}</span><span>${money(R.deposit_omr)}</span></div>`:''}
-      ${cx?'':`<div class="rem"><span>${t('remaining')}</span><span>${money(R.remaining_omr)}</span></div>`}</div>
+      ${cx?'':`<div class="rem"><span>${t('remaining')}</span><span>${money(full?0:R.remaining_omr)}</span></div>`}</div>
     ${!dep&&!full&&!cx?`<p style="margin-top:16px;font-size:12.5px;color:var(--muted)">${t('pendingNote')}</p>`:''}
     <footer class="ft"><div><div class="ty">${t('thanks')}</div><p>${t('issuedE')}</p></div>
       <div class="ct">${wa?`WhatsApp: <a href="https://wa.me/${wa}" dir="ltr">+${wa}</a><br>`:''}${CT.email?`<a href="mailto:${esc(CT.email)}" dir="ltr">${esc(CT.email)}</a><br>`:''}${CT.instagram?`<span dir="ltr">@${esc(CT.instagram.replace(/^@/,''))}</span>`:''}</div></footer>
