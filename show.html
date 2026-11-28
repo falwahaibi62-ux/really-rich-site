@@ -136,12 +136,13 @@ html[dir=rtl] .tot dd{text-align:left}
 
 
 /* ── real show video (set from admin) ── */
-.film{position:fixed;inset:0;z-index:12;background:#0d0d0d;display:none}
-.film video{width:100%;height:100%;object-fit:cover}
-body.has-film .film{display:block}
+.film{position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 45%,#1c1b1a 0,#0d0d0d 62%);display:none;place-items:center;--top:84px;--bot:100px}
+.film video{display:block;width:min(calc(100vw - 32px),calc((100vh - var(--top) - var(--bot)) * var(--fr,.5625)),760px);height:auto;aspect-ratio:var(--far,9/16);object-fit:cover;border-radius:18px;border:1px solid #2a2a2a;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#111;margin-top:calc((var(--top) - var(--bot)) / 2)}
+@media (max-width:600px){.film{--top:112px;--bot:100px}.film video{border-radius:16px}}
+body.has-film .film{display:grid}
 body.has-film.runway .film{display:none}
 body.has-film:not(.runway) .stage,body.has-film:not(.runway) .now,body.has-film:not(.runway) .hint,body.has-film:not(.runway) .mark{visibility:hidden}
-.film::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 18%,transparent 70%,rgba(0,0,0,.5) 100%)}
+.film::after{content:none}
 .fctl{position:fixed;z-index:13;bottom:clamp(16px,3.4vh,32px);left:0;right:0;display:none;justify-content:center;gap:8px;padding:0 12px}
 body.has-film .fctl{display:flex}
 .fctl button{height:40px;padding:0 16px;border-radius:999px;background:rgba(239,232,228,.88);color:#151312;font-size:12.5px;font-weight:600;letter-spacing:.04em;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(6px)}
@@ -508,7 +509,7 @@ async function loadFilm(){
     const many=d.find(x=>x.key==='show_videos')?.value?.items, one=d.find(x=>x.key==='show_video')?.value;
     FILMS=(Array.isArray(many)?many:(one?[one]:[])).map(x=>x?.url||'').filter(u=>u.startsWith(MEDIA_PUB)&&/^[\w.\/-]+$/.test(u.slice(MEDIA_PUB.length)));
     if(!FILMS.length) return;
-    const v=$('filmV'); fi=0; v.loop=FILMS.length===1; v.src=FILMS[0];
+    const v=$('filmV'); v.onloadedmetadata=()=>{if(v.videoWidth)$('film').style.setProperty('--far',`${v.videoWidth}/${v.videoHeight}`);$('film').style.setProperty('--fr',v.videoWidth/v.videoHeight);}; fi=0; v.loop=FILMS.length===1; v.src=FILMS[0];
     v.onended=()=>{ if(FILMS.length>1){ fi=(fi+1)%FILMS.length; v.src=FILMS[fi]; v.play().catch(()=>{}); } };
     hasFilm=true; document.body.classList.add('has-film');
     playing=false; clearInterval(timer);
