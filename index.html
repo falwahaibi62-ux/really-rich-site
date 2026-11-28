@@ -541,6 +541,38 @@ html[dir=rtl] .mo-r svg{transform:scaleX(-1)}
 .so-note{margin-top:12px;font-size:13px;color:var(--soft)}
 .so-note a{color:var(--ink);border-bottom:1px solid var(--line2)}
 .form input:-webkit-autofill,.form input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 40px #1b1b1b inset;caret-color:var(--ink);transition:background-color 9999s}
+.fsoc{display:flex;gap:10px;margin-top:16px}
+.fsoc a{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--ink);transition:border-color .25s,background .25s}
+.fsoc a:hover{border-color:var(--pearl);background:#181818}
+.fsoc svg,.fab-ct svg,.ctc svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fab-ct{position:fixed;bottom:22px;inset-inline-end:20px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+html[dir=rtl] .fab-ct{align-items:flex-start}
+.fab-b{width:56px;height:56px;border-radius:50%;background:#ecebe8;color:#0d0d0d;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
+.fab-b svg{width:24px;height:24px;stroke-width:1.7}
+.fab-b .x{display:none}.fab-ct.open .fab-b .x{display:block}.fab-ct.open .fab-b .o{display:none}
+.fab-b:hover{transform:scale(1.05)}
+.fab-list{display:flex;flex-direction:column;gap:8px;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.fab-ct.open .fab-list{opacity:1;visibility:visible;transform:none;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.fab-i{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:#141414;border:1px solid #2c2c2c;color:#ecebe8;font-size:13.5px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+html[dir=rtl] .fab-i{padding:0 14px 0 18px}
+.fab-i:hover{border-color:#5a5856}
+body.booting .fab-ct{display:none}
+@media (max-width:900px){body:has(.sbar.on) .fab-ct{bottom:86px}.fab-b{width:52px;height:52px}}
+.ctpg{max-width:760px;margin:0 auto;text-align:center;padding:40px 0 90px}
+.ctpg .mono{height:50px;width:auto;margin:0 auto 18px}
+.ctpg .cap{color:var(--muted)}
+.ctpg h1{font-weight:300;font-size:clamp(32px,4vw,50px);margin:8px 0 10px}
+html[lang=en] .ctpg h1{font-family:Cardo,serif;font-weight:400}
+.ctpg>p{color:var(--soft);line-height:1.9}
+.ctg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:34px}
+.ctc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 16px;border:1px solid var(--line);border-radius:var(--rc);background:linear-gradient(180deg,#151515,#101010);transition:border-color .25s,transform .25s var(--ease)}
+.ctc:hover{border-color:var(--line2);transform:translateY(-2px)}
+.ctc .ic{width:54px;height:54px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;margin-bottom:6px;color:var(--ink)}
+.ctc .ic svg{width:24px;height:24px}
+.ctc b{font-weight:400;font-size:16px}
+.ctc small{color:var(--muted);font-size:12.5px;word-break:break-all}
+.ctpg .motto{font-family:'Aref Ruqaa',serif;font-size:30px;margin-top:44px;color:var(--ink)}
+html[lang=en] .ctpg .motto{font-family:Cardo,serif;font-style:italic;font-size:24px}
 /* footer */
 .ft{border-top:1px solid var(--line);margin-top:20px;padding-top:54px;padding-bottom:30px;color:var(--soft)}
 .ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -832,12 +864,40 @@ function vWish(){
   app.innerHTML=`<div class="wrap"><div class="lst-top"><h1>${t('wish')}<span class="cnt">${list.length} ${t('pieces')}</span></h1></div>
     ${list.length?`<div class="grid" style="--cols:${innerWidth<=900?2:4}">${list.map(card).join('')}</div>`:`<div class="empty">${t('wishEmpty')}</div>`}</div>`;
 }
+const CH_IC={
+ wa:'<svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.4A8.4 8.4 0 1 1 20.5 11.6z"/><path d="M9.2 8.3c-.2 3.4 3 6.6 6.4 6.4l.9-1.5-1.9-1-1 .9a4.3 4.3 0 0 1-2.3-2.3l.9-1-1-1.9z"/></svg>',
+ ig:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><path d="M14.5 8.5H17V5h-2.5A3.5 3.5 0 0 0 11 8.5V11H8.5v3.5H11V21h3.5v-6.5H17l.5-3.5h-3V9a.5.5 0 0 1 .5-.5z"/></svg>',
+ em:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 6.6 12 12.8l8.2-6.2"/></svg>'};
+function fbLink(v){v=String(v||'').trim(); if(!v) return null;
+  const m=v.match(/^https?:\/\/(?:www\.|m\.|web\.)?facebook\.com\/([\w.\-\/?=&%]{2,120})$/i); if(m) return {u:v,h:decodeURIComponent(m[1]).replace(/\/$/,'')};
+  if(/^[\w.]{2,60}$/.test(v.replace(/^@/,''))){const h=v.replace(/^@/,'');return {u:`https://facebook.com/${h}`,h};} return null;}
+function channels(){
+  const c=CONTACT||{}, on=k=>!(c.show&&c.show[k]===false), out=[];
+  const wa=(c.whatsapp||'').replace(/[^\d]/g,''); if(wa.length>=8&&on('whatsapp')) out.push({k:'wa',label:TT('واتساب','WhatsApp'),val:'+'+wa,href:`https://wa.me/${wa}`});
+  const ig=(c.instagram||'').replace(/^@/,'').replace(/[^\w.]/g,''); if(ig&&on('instagram')) out.push({k:'ig',label:'Instagram',val:'@'+ig,href:`https://instagram.com/${ig}`});
+  const fb=fbLink(c.facebook); if(fb&&on('facebook')) out.push({k:'fb',label:'Facebook',val:fb.h,href:fb.u});
+  if(c.email&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email)&&on('email')) out.push({k:'em',label:TT('البريد الإلكتروني','Email'),val:c.email,href:`mailto:${c.email}`});
+  return out;
+}
 function contactHTML(){
-  const c=CONTACT||{}, wa=(c.whatsapp||'').replace(/[^\d]/g,''), out=[];
-  if(wa) out.push(`${TT('واتساب','WhatsApp')}: <a href="https://wa.me/${wa}" target="_blank" rel="noopener" dir="ltr">+${wa}</a>`);
-  if(c.email&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email)) out.push(`${TT('البريد','Email')}: <a href="mailto:${esc(c.email)}" dir="ltr">${esc(c.email)}</a>`);
-  if(c.instagram) out.push(`Instagram: <a href="https://instagram.com/${esc(c.instagram.replace(/^@/,''))}" target="_blank" rel="noopener" dir="ltr">@${esc(c.instagram.replace(/^@/,''))}</a>`);
-  return out.join('<br>');
+  return channels().map(x=>`${esc(x.label)}: <a href="${esc(x.href)}" target="_blank" rel="noopener" dir="ltr">${esc(x.val)}</a>`).join('<br>');
+}
+function renderFab(){
+  let f=document.getElementById('fabCt'); const ch=channels();
+  if(!ch.length){ if(f) f.remove(); return; }
+  if(!f){ f=document.createElement('div'); f.id='fabCt'; f.className='fab-ct'; document.body.appendChild(f); }
+  f.innerHTML=`<div class="fab-list">${ch.map(x=>`<a class="fab-i ${x.k}" href="${esc(x.href)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}">${CH_IC[x.k]}<span>${esc(x.label)}</span></a>`).join('')}</div>
+    <button class="fab-b" aria-label="${TT('تواصلي معنا','Contact us')}"><svg class="o" viewBox="0 0 24 24"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20.5l1.4-4.6A7.5 7.5 0 1 1 20 12.5z"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
+  f.querySelector('.fab-b').onclick=()=>f.classList.toggle('open');
+}
+function vContact(){
+  const ch=channels();
+  app.innerHTML=`<div class="wrap"><div class="ctpg fade"><img class="mono" src="img/rr-mono-light.png" alt=""><span class="cap">Really Rich</span><h1>${TT('تواصلي معنا','Contact us')}</h1>
+    <p>${TT('يسعدنا الرد على أسئلتك عن القطع والمقاسات والطلبات.','We are happy to help with pieces, sizing and orders.')}</p>
+    ${ch.length?`<div class="ctg">${ch.map(x=>`<a class="ctc ${x.k}" href="${esc(x.href)}" target="_blank" rel="noopener"><span class="ic">${CH_IC[x.k]}</span><b>${esc(x.label)}</b><small dir="ltr">${esc(x.val)}</small></a>`).join('')}</div>`
+      :`<p style="color:var(--muted);margin-top:20px">${TT('سيتم إضافة وسائل التواصل قريباً.','Contact options coming soon.')}</p>`}
+    <p class="motto">${TT('الجودة تميّزنا','Quality sets us apart')}</p></div></div>`;
 }
 function polMd(src){
   const lines=String(src||'').replace(/\r/g,'').split('\n'); let html='', ul=false, para=[];
@@ -998,6 +1058,7 @@ async function loadExtra(){
   POL=S.policies&&S.policies.privacy?S.policies:def; CONTACT=S.contact||{};
   if(location.hash.startsWith('#/page/')&&typeof route==='function') route();
   if(typeof renderChrome==='function'&&document.getElementById('ft')) renderChrome();
+  renderFab(); if(location.hash==='#/contact') vContact();
 }
 const colItems=id=>ALL.filter(p=>p.collection_id===id);
 const colCover=c=>MEDIA_ANY.test(c.cover||'')?c.cover:(colItems(c.id)[0]?imgs(colItems(c.id)[0])[0]:'');
@@ -1069,6 +1130,7 @@ function route(){
   else if(h[0]==='page') vPage(h[1]);
   else if(h[0]==='info') vInfo();
   else if(h[0]==='orders') vOrders();
+  else if(h[0]==='contact') vContact();
   else vHome();
   if(h[0]==='page'&&h[1]==='size') {}
   scrollTo({top:0,behavior:'instant'}); onScroll();
@@ -1096,7 +1158,7 @@ function renderSearch(){
 function renderMenu(){
   $('menuT').textContent=t('menu');
   $('menuB').innerHTML=['new','abaya','mukhawar','black','color'].map(f=>`<a href="#/c/${f}">${t(f)}<small>${(n=>f==='mukhawar'&&!n?t('soonS'):n)(ALL.filter(p=>match(p,f)).length)}</small></a>`).join('')
-   +(COLS.length?`<a href="#/collections">${TT('المجموعات','Collections')}<small>${COLS.length}</small></a>`:'')+`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>${st.get('rr_orders',[]).length?`<a href="#/orders">${TT('طلباتي','My orders')}<small>${st.get('rr_orders',[]).length}</small></a>`:''}
+   +(COLS.length?`<a href="#/collections">${TT('المجموعات','Collections')}<small>${COLS.length}</small></a>`:'')+`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}<small>✦</small></a><a href="#/contact">${TT('تواصلي معنا','Contact us')}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>${st.get('rr_orders',[]).length?`<a href="#/orders">${TT('طلباتي','My orders')}<small>${st.get('rr_orders',[]).length}</small></a>`:''}
      <h6 class="cap">${t('help')}</h6><div class="sub"><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/tailoring">${TT('التفصيل والمقاسات','Tailoring & measurements')}</a><a href="#/page/returns">${t('returns')}</a><a id="mGuide">${t('sizeP')}</a></div>
      <h6 class="cap">${t('company')}</h6><div class="sub"><a href="#/about">${t('about')}</a><a href="#/collections">${TT('المجموعات','Collections')}</a></div>`;
   $('mGuide').onclick=()=>{closeAll();sizeGuide();};
@@ -1181,8 +1243,8 @@ function renderChrome(){
   document.documentElement.lang=L; document.documentElement.dir=L==='ar'?'rtl':'ltr';
   $('langBtn').textContent=L==='ar'?'EN':'ع'; $('ann').textContent=t('ann'); $('q').placeholder=t('search');
   $('ft').innerHTML=`<div class="cols">
-    <div class="brand"><img src="img/rr-mono-light.png" alt="RR"><img class="w" src="img/rr-word-light.png" alt="REALLY RICH"><p>${t('brandP')}</p>${contactHTML()?`<p class="fc">${contactHTML()}</p>`:''}</div>
-    <div><h6 class="cap">${t('help')}</h6><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}</a><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/tailoring">${TT('التفصيل والمقاسات','Tailoring & measurements')}</a><a href="#/page/returns">${t('returns')}</a><a href="javascript:void 0" onclick="sizeGuide()">${t('sizeP')}</a></div>
+    <div class="brand"><img src="img/rr-mono-light.png" alt="RR"><img class="w" src="img/rr-word-light.png" alt="REALLY RICH"><p>${t('brandP')}</p>${channels().length?`<div class="fsoc">${channels().map(x=>`<a href="${esc(x.href)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}">${CH_IC[x.k]}</a>`).join('')}</div>`:''}</div>
+    <div><h6 class="cap">${t('help')}</h6><a href="#/contact">${TT('تواصلي معنا','Contact us')}</a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}</a><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/tailoring">${TT('التفصيل والمقاسات','Tailoring & measurements')}</a><a href="#/page/returns">${t('returns')}</a><a href="javascript:void 0" onclick="sizeGuide()">${t('sizeP')}</a></div>
     <div><h6 class="cap">${t('company')}</h6><a href="#/page/about">${t('about')}</a><a href="show.html">${t('show')}</a><a href="#/c/all">${t('all')}</a></div>
     <div><h6 class="cap">${t('legal')}</h6><a href="#/page/privacy">${t('privacy')}</a><a href="#/page/terms">${t('terms')}</a><a href="admin.html">${L==='ar'?'الإدارة':'Admin'}</a></div></div>
     <div class="bot"><span>© ${new Date().getFullYear()} Really Rich — ${t('rights')}</span><span>Muscat · Sultanate of Oman</span></div>`;
