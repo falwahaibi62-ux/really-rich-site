@@ -438,6 +438,78 @@ html[lang=ar] .inf-hd h1{font-family:'Tajawal';font-weight:300}
 
 
 /* unified brand logo — original theme (gloss silver RR + silver wordmark) */
+
+/* ═ collections ═ */
+.colpg{padding:30px 0 80px}
+.colhd{text-align:center;max-width:620px;margin:0 auto 34px}
+.colhd .cap{color:var(--muted)}
+.colhd h1{font-weight:300;font-size:clamp(32px,4vw,52px);margin:8px 0 10px}
+html[lang=en] .colhd h1{font-family:Cardo,serif;font-weight:400}
+.colhd p{color:var(--soft);line-height:1.9}
+.colgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.colgrid.home{grid-template-columns:repeat(3,1fr)}
+.colcard{position:relative;display:block;border-radius:var(--rc);overflow:hidden;border:1px solid var(--line);background:#111;aspect-ratio:3/4}
+.colcard .cv{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#1f1e1d,#0f0f0f 70%)}
+.colcard .cv img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.colcard .cv img.mono{width:auto;height:64px;object-fit:contain;opacity:.5}
+.colcard:hover .cv img{transform:scale(1.04)}
+.colcard .ct{position:absolute;inset:auto 0 0 0;padding:26px 24px 24px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78) 55%);color:#fff}
+.colcard .ct .cap{color:rgba(255,255,255,.7);font-size:10.5px}
+.colcard h3{font-weight:300;font-size:clamp(22px,2.2vw,30px);margin:6px 0}
+html[lang=en] .colcard h3{font-family:Cardo,serif;font-weight:400}
+.colcard p{font-size:13.5px;color:rgba(255,255,255,.82);line-height:1.7;max-width:40ch}
+.colcard .more{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:3px}
+.colcard .more svg{width:14px;height:14px}
+html[dir=rtl] .colcard .more svg{transform:scaleX(-1)}
+.colhero{position:relative;min-height:46vh;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1c1b1a 0,#0d0d0d 65%)}
+.colhero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.colhero.has::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.6))}
+.colhero .in{position:relative;z-index:1;padding:60px 20px;max-width:640px}
+.colhero .cap{color:rgba(255,255,255,.7)}
+.colhero h1{font-weight:300;font-size:clamp(34px,5vw,64px);margin:10px 0}
+html[lang=en] .colhero h1{font-family:Cardo,serif;font-weight:400}
+.colhero p{color:rgba(255,255,255,.85);line-height:1.9}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px auto 0;font-size:8px;color:var(--pearl)}
+.orn i{display:block;width:70px;height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+.orn i:last-child{transform:scaleX(-1)}
+/* ═ reviews ═ */
+.pdp-revs .revsec{padding:40px 0 0}
+.pdp-revs .revsec .wrap{padding:0;max-width:none}
+.revsec .avg{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.revs{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(260px,30vw,360px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.rev{scroll-snap-align:start;margin:0;border:1px solid var(--line);border-radius:var(--rc);padding:22px;background:linear-gradient(180deg,#141414,#101010);display:flex;flex-direction:column;gap:14px}
+.rev .rph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:14px;height:14px;fill:#3a3a3a}
+.stars svg.on{fill:var(--ink)}
+.rev blockquote{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink);flex:1}
+.rev blockquote::before{content:'“';font-family:Cardo,serif;font-size:34px;line-height:0;vertical-align:-12px;color:var(--pearl);margin-inline-end:4px}
+.rev figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.rev figcaption b{font-weight:500}
+.rev figcaption span{color:var(--muted);font-size:12px}
+.rev figcaption a{margin-inline-start:auto;font-size:12px;color:var(--soft);border-bottom:1px solid var(--line2)}
+/* ═ about ═ */
+.ab-hd{text-align:center;padding:clamp(60px,9vw,110px) 0 clamp(40px,6vw,70px);background:radial-gradient(ellipse at 50% 40%,#1c1b1a 0,#0d0d0d 65%)}
+.ab-hd .mono{height:54px;width:auto;margin:0 auto 20px}
+.ab-hd h1{font-weight:300;font-size:clamp(34px,4.6vw,60px)}
+html[lang=en] .ab-hd h1{font-family:Cardo,serif;font-weight:400}
+.ab-hd p{color:var(--soft);margin-top:12px;font-size:16px}
+.ab-story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center;padding-block:clamp(40px,7vw,90px)}
+.ab-story .ph{border-radius:var(--rc);overflow:hidden;aspect-ratio:4/5;background:#111}
+.ab-story .ph img{width:100%;height:100%;object-fit:cover}
+.ab-story .tx .cap{color:var(--muted)}
+.ab-story .tx p{color:var(--soft);font-size:15.5px;line-height:2;margin-top:16px}
+.ab-story .tx p.motto{font-family:'Aref Ruqaa',serif;font-size:34px;color:var(--ink);margin-top:26px;line-height:1.3}
+html[lang=en] .ab-story .tx p.motto{font-family:Cardo,serif;font-style:italic;font-size:28px}
+.ab-vals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:clamp(30px,5vw,60px)}
+.ab-vals>div{border:1px solid var(--line);border-radius:var(--rc);padding:28px 24px;text-align:center;background:#111}
+.ab-vals svg{width:28px;height:28px;stroke:var(--pearl);fill:none;stroke-width:1.2;margin:0 auto 14px;display:block}
+.ab-vals h3{font-weight:400;font-size:18px}
+.ab-vals p{color:var(--muted);font-size:13.5px;line-height:1.8;margin-top:8px}
+@media (max-width:1000px){.colgrid,.colgrid.home{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.colgrid,.colgrid.home{grid-template-columns:1fr}}
+@media (max-width:900px){.colcard{aspect-ratio:4/4.4}.ab-story{grid-template-columns:1fr}.ab-vals{grid-template-columns:1fr}.colhero{min-height:38vh}}
+
 /* footer */
 .ft{border-top:1px solid var(--line);margin-top:20px;padding-top:54px;padding-bottom:30px;color:var(--soft)}
 .ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -593,6 +665,7 @@ async function load(){
     const r=await fetch(`${SB_URL}/rest/v1/products?select=*&hidden=eq.false&order=sort_order`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});
     if(!r.ok) throw 0; const d=await r.json(); if(!Array.isArray(d)||!d.length) throw 0; ALL=d;
   }catch(e){ALL=FALLBACK;}
+  await loadExtra();
 }
 const OCUTS=['photo','flare','dflare','aline','straight','blazer','bisht'];
 const byId=id=>ALL.find(p=>p.id===id);
@@ -622,6 +695,7 @@ function vHome(){
      <div class="txt">${h?`<h2>${t(h)}</h2>`:''}<span class="ey">REALLY RICH · MUSCAT</span><p class="motto">${L==='ar'?'الجودة تميّزنا':'Quality sets us apart'}</p><span class="orn"><i></i>◆<i></i></span><span class="sub ${L==='ar'?'en':'ar'}">${L==='ar'?'Quality sets us apart':'الجودة تميّزنا'}</span><div class="links"><a class="go cap" href="${href}">${t('discover')}</a><a class="go cap" href="show.html">${t('show')}</a></div></div></div>`).join('')
    +`<section class="sec wrap"><div class="sec-h"><h3>${t('featured')}</h3><a class="link cap" href="#/c/all">${t('viewAll')}</a></div><div class="rowscroll">${ALL.map(card).join('')}</div></section>
      <section class="story"><div class="ph"><img loading="lazy" src="img/hang-embroidered.webp" alt=""></div><div class="tx"><span class="cap" style="color:var(--muted)">Really Rich</span><h4>${t('story1')}</h4><p>${t('story1p')}</p><a class="btn ghost" style="align-self:flex-start" href="#/c/all">${t('discover')}</a></div></section>
+     ${colSection()}${revSection(REVS.slice(0,10))}
      <section class="showcta"><h4>${t('show')}</h4><a class="btn" href="show.html">${t('watch')}</a></section>`;
   const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.2});
   app.querySelectorAll('.hero').forEach(h=>io.observe(h));
@@ -680,6 +754,7 @@ function vProduct(id){
         <details><summary>${t('delivery')}</summary><div class="ac">${t('delTxt')} <a class="link" href="#/page/delivery">${t('deliveryP')}</a></div></details>
       </div>
     </div></div>
+    ${(r=>r.length?`<div class="pdp-revs">${revSection(r,TT('آراء العميلات في هذه القطعة','Reviews of this piece'))}</div>`:'')(REVS.filter(r=>r.product_id===p.id))}
     <div class="more-h"><span class="eyebrow">Really Rich</span><h3>${t('more')}</h3></div>
     <div class="rowscroll">${sib.map(card).join('')}</div></div>
     <div class="sbar" id="sbar"><div class="nm"><b>${esc(loc(p,'name'))}</b><span>${esc(money(p.price_omr))}</span></div><button class="btn" id="addBtn2">${t('add')}</button></div>`;
@@ -850,6 +925,64 @@ function vInfo(){
   app.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>$('i-'+a.dataset.go).scrollIntoView({behavior:'smooth'}));
 }
 
+/* ═════ collections · reviews · about ═════ */
+let COLS=[], REVS=[], ABOUT=null;
+const TT=(ar,en)=>L==='ar'?ar:en;
+const MEDIA_ANY=/^https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/media\/[\w.\/-]+$/;
+async function loadExtra(){
+  const h={headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}};
+  const g=async u=>{try{const r=await fetch(`${SB_URL}/rest/v1/${u}`,h);return r.ok?await r.json():[];}catch(e){return [];}};
+  const [c,r,a]=await Promise.all([g('collections?select=*&hidden=eq.false&order=sort_order'),g('reviews?select=*&published=eq.true&order=sort_order,created_at.desc&limit=30'),g('site_settings?select=value&key=eq.about')]);
+  COLS=Array.isArray(c)?c:[]; REVS=Array.isArray(r)?r:[]; ABOUT=a?.[0]?.value||null;
+}
+const colItems=id=>ALL.filter(p=>p.collection_id===id);
+const colCover=c=>MEDIA_ANY.test(c.cover||'')?c.cover:(colItems(c.id)[0]?imgs(colItems(c.id)[0])[0]:'');
+function colCard(c){
+  const cv=colCover(c), n=colItems(c.id).length;
+  return `<a class="colcard fade" href="#/col/${esc(c.id)}"><div class="cv">${cv?`<img src="${esc(cv)}" alt="${esc(loc(c,'name'))}" loading="lazy">`:`<img class="mono" src="img/rr-mono.png" alt="">`}</div>
+    <div class="ct"><span class="cap">${n} ${t('pieces')}</span><h3>${esc(loc(c,'name'))}</h3>${loc(c,'desc')?`<p>${esc(loc(c,'desc'))}</p>`:''}<span class="more">${TT('اكتشفي المجموعة','Explore')} <svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></div></a>`;
+}
+function vCollections(){
+  app.innerHTML=`<div class="wrap"><div class="colpg">
+    <header class="colhd fade"><span class="cap">Really Rich</span><h1>${TT('المجموعات','Collections')}</h1><p>${TT('كل مجموعة قصة، بقطع مختارة لمناسبتها.','Every collection tells a story, with pieces chosen for its moment.')}</p></header>
+    ${COLS.length?`<div class="colgrid">${COLS.map(colCard).join('')}</div>`
+      :`<section class="soon fade"><div class="in"><img class="mono" src="img/rr-mono.png" alt=""><span class="tag cap">${t('soonTag')}</span><h2>${TT('المجموعات قريباً','Collections coming soon')}</h2><div class="acts"><a class="btn" href="#/c/abaya">${t('soonBtn')}</a></div></div></section>`}
+  </div></div>`;
+}
+function vCollection(id){
+  const c=COLS.find(x=>x.id===id); if(!c) return vCollections();
+  const list=colItems(id), cv=colCover(c);
+  app.innerHTML=`<section class="colhero ${cv?'has':''}">${cv?`<img src="${esc(cv)}" alt="">`:''}<div class="in fade"><span class="cap">${TT('مجموعة','Collection')} · Really Rich</span><h1>${esc(loc(c,'name'))}</h1>${loc(c,'desc')?`<p>${esc(loc(c,'desc'))}</p>`:''}<span class="orn"><i></i>◆<i></i></span></div></section>
+   <div class="wrap"><div class="crumbs" style="margin:22px 0 18px"><a href="#/">${t('home')}</a> &nbsp;/&nbsp; <a href="#/collections">${TT('المجموعات','Collections')}</a></div>
+    ${list.length?`<div class="grid" style="--cols:${innerWidth<=900?2:3}">${list.map(card).join('')}</div>`
+      :`<section class="soon fade"><div class="in"><span class="tag cap">${t('soonTag')}</span><h2>${TT('قطع المجموعة قريباً','Pieces coming soon')}</h2><div class="acts"><a class="btn" href="#/c/abaya">${t('soonBtn')}</a></div></div></section>`}</div>`;
+}
+const stars=n=>`<span class="stars" aria-label="${n}/5">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>`).join('')}</span>`;
+function revCard(r){
+  const p=r.product_id&&byId(r.product_id), ph=MEDIA_ANY.test(r.photo||'')?r.photo:'';
+  return `<figure class="rev">${ph?`<img class="rph" src="${esc(ph)}" alt="" loading="lazy">`:''}${stars(r.rating)}<blockquote>${esc(r.body)}</blockquote>
+    <figcaption><b>${esc(r.name)}</b>${r.city?`<span>${esc(r.city)}</span>`:''}${p?`<a href="#/p/${esc(p.id)}">${esc(loc(p,'name'))}</a>`:''}</figcaption></figure>`;
+}
+const revSection=(list,title)=>!list.length?'':`<section class="sec revsec"><div class="wrap"><div class="sec-h"><h3>${title||TT('آراء عميلاتنا','What our clients say')}</h3>
+  <span class="avg">${stars(Math.round(list.reduce((a,r)=>a+r.rating,0)/list.length))}<small>${list.length}</small></span></div><div class="revs">${list.map(revCard).join('')}</div></div></section>`;
+const colSection=()=>!COLS.length?'':`<section class="sec"><div class="wrap"><div class="sec-h"><h3>${TT('المجموعات','Collections')}</h3><a class="link cap" href="#/collections">${t('viewAll')}</a></div><div class="colgrid home">${COLS.slice(0,3).map(colCard).join('')}</div></div></section>`;
+function vAbout(){
+  const A=ABOUT||{}, g=k=>A[k+'_'+L]||A[k+'_ar']||'', img=MEDIA_ANY.test(A.img||'')?A.img:'img/hang-embroidered.webp';
+  const vals=Array.isArray(A.values)?A.values:[];
+  const ic=['<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+            '<svg viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h3v3M17 20h-3v-3"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/></svg>',
+            '<svg viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/></svg>'];
+  app.innerHTML=`<div class="about">
+    <section class="ab-hd"><div class="wrap fade"><img class="mono" src="img/rr-mono.png" alt=""><h1>${esc(g('title')||t('about'))}</h1>${g('lead')?`<p>${esc(g('lead'))}</p>`:''}<span class="orn"><i></i>◆<i></i></span></div></section>
+    <section class="wrap ab-story"><div class="ph fade"><img src="${esc(img)}" alt="Really Rich" loading="lazy"></div>
+      <div class="tx fade"><span class="cap">${TT('قصتنا','Our story')}</span>${g('story').split(/\n\s*\n/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('')}
+        <p class="motto">${TT('الجودة تميّزنا','Quality sets us apart')}</p></div></section>
+    ${vals.length?`<section class="wrap ab-vals">${vals.map((v,i)=>`<div class="fade">${ic[i%3]}<h3>${esc(v['t_'+L]||v.t_ar)}</h3><p>${esc(v['d_'+L]||v.d_ar)}</p></div>`).join('')}</section>`:''}
+    ${revSection(REVS.slice(0,6))}
+    <section class="showcta"><h4>${TT('اكتشفي القطع','Discover the pieces')}</h4><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#/c/all">${t('discover')}</a><a class="btn ghost" href="show.html">${t('show')}</a></div></section>
+  </div>`;
+}
+
 /* ═════ router ═════ */
 function route(){
   document.body.classList.remove('over'); closeAll();
@@ -858,6 +991,10 @@ function route(){
   else if(h[0]==='c') vList(h[1]||'all');
   else if(h[0]==='p') vProduct(h[1]);
   else if(h[0]==='wish') vWish();
+  else if(h[0]==='page'&&h[1]==='about') vAbout();
+  else if(h[0]==='about') vAbout();
+  else if(h[0]==='collections') vCollections();
+  else if(h[0]==='col') vCollection(decodeURIComponent(h[1]||''));
   else if(h[0]==='page') vPage(h[1]);
   else if(h[0]==='info') vInfo();
   else vHome();
@@ -887,9 +1024,9 @@ function renderSearch(){
 function renderMenu(){
   $('menuT').textContent=t('menu');
   $('menuB').innerHTML=['new','abaya','mukhawar','black','color'].map(f=>`<a href="#/c/${f}">${t(f)}<small>${(n=>f==='mukhawar'&&!n?t('soonS'):n)(ALL.filter(p=>match(p,f)).length)}</small></a>`).join('')
-   +`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>
+   +(COLS.length?`<a href="#/collections">${TT('المجموعات','Collections')}<small>${COLS.length}</small></a>`:'')+`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>
      <h6 class="cap">${t('help')}</h6><div class="sub"><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/returns">${t('returns')}</a><a id="mGuide">${t('sizeP')}</a></div>
-     <h6 class="cap">${t('company')}</h6><div class="sub"><a href="#/page/about">${t('about')}</a></div>`;
+     <h6 class="cap">${t('company')}</h6><div class="sub"><a href="#/about">${t('about')}</a><a href="#/collections">${TT('المجموعات','Collections')}</a></div>`;
   $('mGuide').onclick=()=>{closeAll();sizeGuide();};
 }
 function openModal(html,isImg){$('modalB').className='box'+(isImg?' img':'');$('modalB').innerHTML=html;$('modal').classList.add('on');}
