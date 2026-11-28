@@ -209,7 +209,6 @@ body.has-film.runway .fctl .snd{display:none}
 /* ───────── Config ───────── */
 const SB_URL='https://oknmwidtmmnsegluvvru.supabase.co';
 const SB_KEY='sb_publishable_08H7h8rrdaif3nJDTA6WCA_-4nKaMpN';
-const VAT=0.05;
 
 /* Offline fallback = same rows as the database (used only if the API is unreachable) */
 const FALLBACK=[
@@ -227,8 +226,8 @@ const T={
  ar:{new:'الجديد',abaya:'عبايات',mukhawar:'مخاوير',black:'أسود',color:'ملوّن',all:'الكل',
      abayaOne:'عباية',mukhawarOne:'مخور',fabric:'القماش',detail:'التفاصيل',colour:'اللون',
      size:'المقاسات',len:'الطول',wid:'العرض',slv:'الكم',measNote:'نفصّل كل قطعة على مقاسك. اترك الخانات فارغة إذا تبين نتواصل معك للقياس.',
-     add:'أضيفي إلى السلة',soon:'السعر قريباً',vatIncl:'شامل الضريبة',cart:'السلة',emptyCart:'السلة فارغة',
-     sub:'المجموع',vat:'ضريبة القيمة المضافة 5%',total:'الإجمالي',checkout:'إتمام الطلب',name:'الاسم',phone:'رقم الهاتف',city:'الولاية / المدينة',addr:'العنوان وملاحظات التوصيل',
+     add:'أضيفي إلى السلة',soon:'السعر قريباً',cart:'السلة',emptyCart:'السلة فارغة',
+     total:'الإجمالي',checkout:'إتمام الطلب',name:'الاسم',phone:'رقم الهاتف',city:'الولاية / المدينة',addr:'العنوان وملاحظات التوصيل',
      place:'تأكيد الطلب',back:'رجوع',remove:'إزالة',added:'أُضيفت إلى السلة',
      done:'تم استلام طلبك',doneSub:'رقم الفاتورة — سنتواصل معك لتأكيد الدفع والتوصيل.',
      noPrice:'بعض القطع بدون سعر بعد — لا يمكن إتمام الطلب حالياً.',req:'الرجاء تعبئة الاسم والهاتف',err:'تعذّر إرسال الطلب، حاولي مرة أخرى',
@@ -236,8 +235,8 @@ const T={
  en:{new:'New',abaya:'Abayas',mukhawar:'Mukhawar',black:'Black',color:'Colour',all:'All',
      abayaOne:'Abaya',mukhawarOne:'Mukhawar',fabric:'Fabric',detail:'Detail',colour:'Colour',
      size:'Measurements',len:'Length',wid:'Width',slv:'Sleeve',measNote:'Every piece is tailored to you. Leave blank and we will contact you to measure.',
-     add:'Add to bag',soon:'Price coming soon',vatIncl:'VAT incl.',cart:'Bag',emptyCart:'Your bag is empty',
-     sub:'Subtotal',vat:'VAT 5%',total:'Total',checkout:'Checkout',name:'Full name',phone:'Phone',city:'Wilayat / city',addr:'Address & delivery notes',
+     add:'Add to bag',soon:'Price coming soon',cart:'Bag',emptyCart:'Your bag is empty',
+     total:'Total',checkout:'Checkout',name:'Full name',phone:'Phone',city:'Wilayat / city',addr:'Address & delivery notes',
      place:'Place order',back:'Back',remove:'Remove',added:'Added to bag',
      done:'Order received',doneSub:'Invoice number — we will contact you to confirm payment and delivery.',
      noPrice:'Some pieces have no price yet — checkout is not available.',req:'Please enter your name and phone',err:'Could not send the order, please try again',
@@ -394,7 +393,7 @@ function openProduct(p){
     <div class="gal"><img id="gMain" src="${esc(imgs[0])}" alt=""></div>
     <div class="thumbs">${imgs.map((u,i)=>`<button data-i="${i}" class="${i?'':'on'}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>
     <div class="pname">${esc(loc(p,'name'))}</div>
-    <div class="price">${esc(money(p.price_omr))}${p.price_omr!=null?` <small>${t('vatIncl')}</small>`:''}</div>
+    <div class="price">${esc(money(p.price_omr))}</div>
     <p class="desc">${esc(loc(p,'desc'))}</p>
     <dl class="specs"><dt>${t('fabric')}</dt><dd>${esc(loc(p,'fabric'))}</dd><dt>${t('detail')}</dt><dd>${esc(loc(p,'detail'))}</dd><dt>${t('colour')}</dt><dd>${esc(loc(p,'color'))}</dd></dl>
     <div class="lbl"><span>${t('size')}</span><div class="unit">${['in','cm'].map(u=>`<button data-u="${u}" class="${u===unit?'on':''}">${u==='in'?'inch':'cm'}</button>`).join('')}</div></div>
@@ -432,9 +431,7 @@ function addToCart(p){
 function totals(){
   let sub=0,missing=false;
   cart.forEach(c=>{const p=byId(c.id); if(!p||p.price_omr==null) missing=true; else sub+=p.price_omr*c.qty;});
-  // prices are VAT-inclusive; show the VAT portion
-  const vat=sub-sub/(1+VAT);
-  return {sub,vat,total:sub,missing};
+  return {total:sub,missing};
 }
 let step2=false;
 function renderCart(){
@@ -447,7 +444,7 @@ function renderCart(){
       <div><b>${esc(loc(p,'name'))}</b><span>${esc(m)}</span><span>${esc(money(p.price_omr))}</span>
       <div class="qty"><button data-q="${i}" data-d="-1">−</button><i>${c.qty}</i><button data-q="${i}" data-d="1">+</button></div></div>
       <button class="rm" data-rm="${i}">${t('remove')}</button></div>`;}).join('')
-    +`<dl class="tot" style="margin-top:16px"><dt>${t('sub')}</dt><dd>${tt.missing?'—':money(tt.sub)}</dd><dt>${t('vat')}</dt><dd>${tt.missing?'—':money(tt.vat)}</dd><dt class="g">${t('total')}</dt><dd class="g">${tt.missing?'—':money(tt.total)}</dd></dl>`
+    +`<dl class="tot" style="margin-top:16px"><dt class="g">${t('total')}</dt><dd class="g">${tt.missing?'—':money(tt.total)}</dd></dl>`
     +(tt.missing?`<p class="note">${t('noPrice')}</p>`:'')
     +(step2?`<div class="form"><input id="fName" placeholder="${t('name')}" autocomplete="name"><input id="fPhone" placeholder="${t('phone')}" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:${L==='ar'?'right':'left'}"><input id="fCity" placeholder="${t('city')}"><textarea id="fAddr" placeholder="${t('addr')}"></textarea></div>`:'');
   $('cBody').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.q];c.qty=Math.max(1,Math.min(9,c.qty+ +b.dataset.d));saveCart();renderCart();});
