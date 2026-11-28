@@ -681,7 +681,6 @@ function vProduct(id){
     sync();};
   const sync=()=>{app.querySelectorAll('.pthumbs button').forEach((b,k)=>b.classList.toggle('on',k===cur));
     app.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===cur)); $('cnt').textContent=`${String(cur+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}`;};
-  if(!FABS) loadFabs().then(()=>{const g=$('fabs'); if(g&&FABS.length) g.innerHTML=fabsHTML();});
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
   app.querySelectorAll('[data-step]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(cur+(+b.dataset.step)*(document.dir==='rtl'?-1:1));});
   track.addEventListener('scroll',()=>{ if(!mob())return; const k=Math.round(Math.abs(track.scrollLeft)/track.clientWidth); if(k!==cur){cur=k;sync();} },{passive:true});
@@ -835,6 +834,7 @@ function vInfo(){
    <section class="inf-sec" id="i-care">${head(5,I.s5)}<div class="care">${I.care.map(([k,h,p])=>`<div>${ART.care[k]}<b>${h}</b><span>${p}</span></div>`).join('')}</div></section>
    <div class="inf-end"><h3>${I.endH}</h3><p>${I.endP}</p><a class="btn" href="#/c/abaya">${I.endB}</a></div>
   </div></div>`;
+  if(!FABS) loadFabs().then(()=>{const g=$('fabs'); if(g&&FABS.length) g.innerHTML=fabsHTML();});
   app.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>$('i-'+a.dataset.go).scrollIntoView({behavior:'smooth'}));
 }
 
