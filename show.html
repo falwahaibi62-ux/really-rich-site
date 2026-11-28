@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>REALLY RICH — عرض الأزياء</title>
+<title>REALLY RICH — Inspire</title>
 <meta name="description" content="Really Rich — abayas & mukhawar, Muscat. عبايات ومخاوير، مسقط.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -365,7 +365,7 @@ function renderNav(){
 function setLang(l){
   L=l; store.set('rr_lang',l);
   document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
-  document.title=l==='ar'?'REALLY RICH — عرض الأزياء':'REALLY RICH — The Show';
+  document.title=l==='ar'?'REALLY RICH — Inspire':'REALLY RICH — Inspire';
   $('lang').textContent=l==='ar'?'EN':'ع';
   renderNav(); if(ALL.length) build(); renderCartBadge();
   if(cur&&$('pSheet').classList.contains('on')) openProduct(cur);
