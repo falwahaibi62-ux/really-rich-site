@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <style>
-:root{--bg:#0d0d0d;--bg2:#141414;--bg3:#1b1b1b;--line:#262626;--line2:#333;--ink:#ecebe8;--soft:#c9c6c1;--muted:#8d8a85;--ok:#7fa88a;--warn:#c9a46a;--bad:#b9675e;--r:999px;--rc:18px;
+:root{--bg:#ffffff;--bg2:#faf9f7;--bg3:#f2f0ed;--line:#e8e5e1;--line2:#d4d0ca;--ink:#0d0d0d;--soft:#33302d;--muted:#78736d;--ok:#3f8a56;--warn:#b07d2b;--bad:#b3463b;--on:#ffffff;--r:999px;--rc:18px;
   --ui:'Tajawal','Jost',system-ui,sans-serif;--ease:cubic-bezier(.4,.1,.2,1)}
 html[lang=en]{--ui:'Jost','Tajawal',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,24 +18,24 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,textarea,select{font:inherit;color:inherit}
 a{color:inherit}
 svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px clamp(12px,3vw,32px);background:rgba(13,13,13,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px clamp(12px,3vw,32px);background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{height:26px}
 .brand span{font-size:12px;color:var(--muted);letter-spacing:.12em}
 .tabs{display:flex;border:1px solid var(--line2);border-radius:var(--r);padding:3px}
 .tabs button{padding:7px 16px;border-radius:var(--r);font-size:13.5px;color:var(--soft)}
-.tabs button.on{background:var(--ink);color:#0d0d0d}
+.tabs button.on{background:var(--ink);color:var(--on)}
 .pill{height:36px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line2);font-size:12.5px;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
 main{max-width:980px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 80px}
 h1{font-weight:300;font-size:24px;margin:6px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 h1 small{font-size:13px;color:var(--muted)}
-.btn{height:44px;padding:0 22px;border-radius:var(--r);background:var(--ink);color:#0d0d0d;font-weight:400;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{height:44px;padding:0 22px;border-radius:var(--r);background:var(--ink);color:var(--on);font-weight:400;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
 .btn.sm{height:36px;padding:0 16px;font-size:13px}
 .btn[disabled]{opacity:.35;cursor:not-allowed}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
 .chip{height:32px;padding:0 13px;border-radius:var(--r);border:1px solid var(--line2);font-size:12.5px;color:var(--soft);white-space:nowrap}
-.chip.on{background:var(--ink);color:#0d0d0d;border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--on);border-color:var(--ink)}
 
 /* compact rows that expand on tap */
 .list{display:grid;gap:8px}
@@ -50,7 +50,7 @@ h1 small{font-size:13px;color:var(--muted)}
 .prh{grid-template-columns:auto 1fr auto!important;cursor:default!important}
 .prh .pinfo,.prh .th{cursor:pointer}
 .pacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.pill.danger{color:#e3a59d;border-color:#5a3531}
+.pill.danger{color:#b3463b;border-color:#e9c4bf}
 .pill[disabled]{opacity:.4}
 .row.open .chev{transform:rotate(180deg)}
 .rb{display:none;padding:4px 14px 16px;border-top:1px solid var(--line)}
@@ -73,8 +73,8 @@ select.sel{height:38px;border-radius:var(--r);background:var(--bg3);border:1px s
 .f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .f .full{grid-column:1/-1}
 .f label{display:block;font-size:12px;color:var(--muted)}
-.f input,.f textarea,.f select{width:100%;margin-top:5px;background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14px;outline:none}
-.f input:focus,.f textarea:focus,.f select:focus{border-color:#a8a6a2}
+.f input,.f textarea,.f select{width:100%;margin-top:5px;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:11px 13px;font-size:14px;outline:none}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:#0d0d0d}
 .f textarea{height:84px;resize:vertical;line-height:1.7}
 .f input[dir=ltr]{text-align:start}
 .sw{display:flex;align-items:center;gap:10px;font-size:13.5px;margin-top:22px}
@@ -87,9 +87,9 @@ html[dir=rtl] .tg.on::after{transform:translateX(-18px)}
 .imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
 .im{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--bg3);border:1px solid var(--line)}
 .im img{width:100%;height:100%;object-fit:cover}
-.im .n{position:absolute;top:6px;inset-inline-start:6px;font-size:10.5px;background:rgba(0,0,0,.6);padding:2px 7px;border-radius:9px}
+.im .n{position:absolute;top:6px;inset-inline-start:6px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.6);padding:2px 7px;border-radius:9px}
 .im .x{position:absolute;bottom:6px;display:flex;gap:4px;inset-inline-end:6px}
-.im .x button{width:26px;height:26px;border-radius:50%;background:rgba(13,13,13,.75);display:grid;place-items:center;font-size:13px}
+.im .x button{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);color:#0d0d0d;display:grid;place-items:center;font-size:13px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .add{aspect-ratio:3/4;border-radius:10px;border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--muted);cursor:pointer;padding:8px}
 .hint{font-size:12px;color:var(--muted);margin-top:6px}
 .hint.bad{color:var(--bad)}
@@ -101,7 +101,7 @@ html[dir=rtl] .tg.on::after{transform:translateX(-18px)}
 .auth .f{grid-template-columns:1fr;text-align:start}
 .auth .btn{width:100%;margin-top:14px}
 .link{font-size:13px;color:var(--muted);text-decoration:underline;margin-top:14px;display:inline-block}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#0d0d0d;padding:10px 18px;border-radius:var(--r);font-size:13px;opacity:0;transition:.3s;z-index:90;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--on);padding:10px 18px;border-radius:var(--r);font-size:13px;opacity:0;transition:.3s;z-index:90;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .empty{color:var(--muted);text-align:center;padding:50px 0;font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
@@ -127,7 +127,7 @@ html[dir=rtl] .tg.on::after{transform:translateX(-18px)}
   .tabs button{padding:6px 12px;font-size:13px}
   .pill{padding:0 11px}
 }
-.it .opt{display:block;font-size:12.5px;color:var(--soft,#c9c6c1);margin-top:4px}.it .opt b{font-weight:500}.it .opt.note{color:#8d8a85;font-style:italic;white-space:pre-wrap}
+.it .opt{display:block;font-size:12.5px;color:var(--soft);margin-top:4px}.it .opt b{font-weight:500}.it .opt.note{color:var(--muted);font-style:italic;white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -184,7 +184,7 @@ async function boot(){
   shell();
 }
 function authView(msg){
-  root.innerHTML=`<div class="auth"><img class="m" src="img/rr-mono.png" alt="RR"><h1 style="justify-content:center">${t(mode==='in'?'login':'signupBtn')}</h1><p style="${msg&&msg!==t('loginP')&&msg!==t('checkMail')?'color:#e3b4ad':''}">${esc(msg||t('loginP'))}</p>
+  root.innerHTML=`<div class="auth"><img class="m" src="img/rr-mono.png" alt="RR"><h1 style="justify-content:center">${t(mode==='in'?'login':'signupBtn')}</h1><p style="${msg&&msg!==t('loginP')&&msg!==t('checkMail')?'color:#b3463b':''}">${esc(msg||t('loginP'))}</p>
    <form class="f" id="af"><label>${t('email')}<input id="ae" type="email" autocomplete="username" dir="ltr" required></label>
    <label>${t('pass')}<input id="ap" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" dir="ltr" minlength="8" required></label>
    <button class="btn" type="submit">${t(mode==='in'?'enter':'signupBtn')}</button></form>
@@ -477,8 +477,8 @@ async function fabricsView(){
     m.innerHTML=`<h1>${t('fabT')} <small>${items.length}</small><a class="pill" href="index.html#/info" target="_blank">${t('view')}</a></h1>
      <p class="hint" style="font-size:13.5px;line-height:1.8;margin:-4px 0 16px">${t('fabP')}</p>
      <div class="list">${items.map((f,i)=>`<div class="row ${open===i?'open':''}"><div class="rh" style="cursor:default;grid-template-columns:auto 1fr auto">
-        ${f.img?`<img src="${esc(f.img)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:12px">`:`<span style="width:64px;height:64px;border-radius:12px;background:#1b1b1b;display:grid;place-items:center;font-size:10px;color:#777">${t('fNoImg')}</span>`}
-        <span><div class="t1">${esc(L==='ar'?f.name_ar:f.name_en)} <span style="color:#777;font-size:12px">· ${esc(L==='ar'?f.name_en:f.name_ar)}</span></div><div class="t2">${esc(L==='ar'?f.desc_ar:f.desc_en)}</div></span>
+        ${f.img?`<img src="${esc(f.img)}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:12px">`:`<span style="width:64px;height:64px;border-radius:12px;background:var(--bg3);display:grid;place-items:center;font-size:10px;color:var(--muted)">${t('fNoImg')}</span>`}
+        <span><div class="t1">${esc(L==='ar'?f.name_ar:f.name_en)} <span style="color:var(--muted);font-size:12px">· ${esc(L==='ar'?f.name_en:f.name_ar)}</span></div><div class="t2">${esc(L==='ar'?f.desc_ar:f.desc_en)}</div></span>
         <span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
           <button class="pill" data-ed="${i}" title="${t('edit')}">✎</button>
           ${i?`<button class="pill" data-up="${i}" title="${t('moveUp')}">↑</button>`:''}
