@@ -74,10 +74,15 @@ html[dir=rtl] .drawer.end{transform:translateX(-100%)}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 22%,transparent 58%,rgba(0,0,0,.55) 100%)}
 @media (min-width:901px){.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.32) 0,transparent 16%)}}
 .hero img.hi{object-position:70% 55%}
-.hero .txt{color:#1a1613}
-.hero p.motto{color:#1a1613!important}
-.hero .go{border-bottom-color:rgba(26,22,19,.7)!important}
-@media (max-width:900px){.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.32) 0,transparent 16%,transparent 70%,rgba(245,236,224,.55) 100%)}}
+@media (min-width:901px){
+  .hero .txt{color:#1a1613}
+  .hero p.motto{color:#1a1613!important}
+  .hero .go{border-bottom-color:rgba(26,22,19,.7)!important}
+}
+@media (max-width:900px){
+  .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.32) 0,transparent 16%,transparent 58%,rgba(10,8,6,.62) 100%)}
+  .hero p.motto{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+}
 .hero .txt{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,90px);text-align:center;z-index:2;color:#fff;padding:0 20px}
 @media (min-width:901px){.hero .txt{left:4%;right:auto;width:46%;bottom:auto;top:50%;transform:translateY(-50%)}}
 .hero h2{font-family:Cardo,serif;font-weight:400;font-size:clamp(34px,5.2vw,68px);letter-spacing:.06em;line-height:1.05}
