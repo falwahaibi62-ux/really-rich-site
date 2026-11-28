@@ -1172,7 +1172,7 @@ async function placeOrder(){
     const rl=d.token?`receipt.html?i=${encodeURIComponent(d.invoice_no)}&k=${encodeURIComponent(d.token)}`:'';
     if(rl){const mo=st.get('rr_orders',[]); mo.unshift({i:d.invoice_no,k:d.token,at:new Date().toISOString(),total:d.total_omr}); st.set('rr_orders',mo.slice(0,20));}
     $('bagB').innerHTML=`<div class="ok"><div class="cap">${t('done')}</div><div class="num">${esc(d.invoice_no)}</div><p class="note">${t('doneSub')}</p><p style="margin-top:14px">${esc(money(d.total_omr))}</p>
-      ${rl?`<a class="btn" style="margin-top:22px" href="${rl}">${TT('عرض طلبي','View my order')}</a><p class="note" style="margin-top:10px">${TT('ستجدين طلبك دائماً في «طلباتي» من القائمة، ويظهر فيه إيصال العربون بعد الدفع.','Your order is always in “My orders” in the menu; the deposit receipt appears there once paid.')}</p>`:''}</div>`; $('bagF').innerHTML='';
+      ${rl?`<a class="btn" style="margin-top:22px" href="${rl}">${TT('عرض طلبي','View my order')}</a><p class="note" style="margin-top:10px">${TT('ستجدين طلبك دائماً في «طلباتي» من القائمة، وسنقوم بإرسال الإيصال بعد الدفع.','Your order is always in “My orders” in the menu; we will send you the receipt after payment.')}</p>`:''}</div>`; $('bagF').innerHTML='';
   }catch(e){toast(t('err')); go.disabled=false;}
 }
 
