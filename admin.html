@@ -127,7 +127,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let L=(()=>{try{return localStorage.getItem('rr_admin_lang')||'ar'}catch(e){return 'ar'}})();
 const T={
  ar:{admin:'الإدارة',login:'تسجيل الدخول',loginP:'للمدير فقط.',email:'الإيميل',pass:'كلمة المرور',enter:'دخول',signup:'أول مرة؟ أنشئ حساب المدير',signupBtn:'إنشاء الحساب',haveAcc:'عندي حساب — دخول',
-  checkMail:'أرسلنا رابط تأكيد إلى إيميلك. افتحه ثم ارجع وسجّل الدخول.',notAdmin:'هذا الحساب ليس مديراً.',logout:'خروج',orders:'الطلبات',products:'المنتجات',site:'الموقع',
+  checkMail:'أرسلنا رابط تأكيد إلى إيميلك. افتحه ثم ارجع وسجّل الدخول.',badLogin:'الإيميل أو كلمة المرور غير صحيحة. إذا هذي أول مرة، اضغط «أول مرة؟ أنشئ حساب المدير» تحت.',notConfirmed:'الحساب موجود لكن ما تأكد. افتح رابط التأكيد في إيميلك (شوف Spam بعد).',already:'هذا الإيميل مسجّل من قبل — سجّل دخول.',shortPass:'كلمة المرور لازم 8 حروف أو أكثر.',notAdmin:'هذا الحساب ليس مديراً.',logout:'خروج',orders:'الطلبات',products:'المنتجات',site:'الموقع',
   all:'الكل',pending:'جديد',paid:'مدفوع',in_tailoring:'قيد التفصيل',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي',refunded:'مسترجع',
   invoice:'الفاتورة',customer:'الزبونة',phone:'الهاتف',city:'المدينة',address:'العنوان',date:'التاريخ',subtotal:'قبل الضريبة',vat:'الضريبة 5%',total:'الإجمالي',status:'الحالة',save:'حفظ',
   call:'اتصال',wa:'واتساب',measLater:'القياس لاحقاً',noOrders:'لا توجد طلبات بعد',newOrders:'جديدة',revenue:'المبيعات المدفوعة',count:'كل الطلبات',
@@ -138,7 +138,7 @@ const T={
   need3:'يلزم 3 صور على الأقل',uploading:'جاري الرفع…',saved:'تم الحفظ',err:'حدث خطأ',soon:'بدون سعر',idBad:'المعرّف: حروف إنجليزية صغيرة وأرقام و - فقط',idTaken:'المعرّف مستخدم',
   first:'الأولى',del:'حذف',cancel:'إلغاء',showTab:'عرض الأزياء',showT:'فيديو عرض الأزياء',showP:'يظهر بملء الشاشة في صفحة عرض الأزياء، بدون صوت في البداية مع زر لتشغيل الصوت. إذا ما فيه فيديو تظهر المنصة المتحركة.',noVid:'لا يوجد فيديو حالياً — الصفحة تعرض المنصة المتحركة.',upVid:'رفع فيديو',replVid:'استبدال الفيديو',rmVid:'إزالة الفيديو',vidHint:'MP4 أو WebM، الحد الأقصى 50 ميغابايت. الأفضل عمودي للجوال أو أفقي 16:9.',tooBig:'الملف أكبر من 50 ميغابايت',badType:'الصيغة غير مدعومة — استخدم MP4 أو WebM',view:'عرض الصفحة',removed:'تمت الإزالة',confirmRm:'إزالة الفيديو من صفحة العرض؟'},
  en:{admin:'Admin',login:'Sign in',loginP:'Admin only.',email:'Email',pass:'Password',enter:'Sign in',signup:'First time? Create the admin account',signupBtn:'Create account',haveAcc:'I have an account — sign in',
-  checkMail:'We sent a confirmation link to your email. Open it, then come back and sign in.',notAdmin:'This account is not an admin.',logout:'Sign out',orders:'Orders',products:'Products',site:'Site',
+  checkMail:'We sent a confirmation link to your email. Open it, then come back and sign in.',badLogin:'Wrong email or password. First time? Tap “Create the admin account” below.',notConfirmed:'Account exists but is not confirmed. Open the link in your email (check Spam).',already:'This email is already registered — sign in.',shortPass:'Password must be at least 8 characters.',notAdmin:'This account is not an admin.',logout:'Sign out',orders:'Orders',products:'Products',site:'Site',
   all:'All',pending:'New',paid:'Paid',in_tailoring:'Tailoring',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled',refunded:'Refunded',
   invoice:'Invoice',customer:'Customer',phone:'Phone',city:'City',address:'Address',date:'Date',subtotal:'Excl. VAT',vat:'VAT 5%',total:'Total',status:'Status',save:'Save',
   call:'Call',wa:'WhatsApp',measLater:'Measure later',noOrders:'No orders yet',newOrders:'New',revenue:'Paid sales',count:'All orders',
@@ -167,13 +167,13 @@ async function boot(){
   shell();
 }
 function authView(msg){
-  root.innerHTML=`<div class="auth"><img class="m" src="img/rr-mono.png" alt="RR"><h1 style="justify-content:center">${t(mode==='in'?'login':'signupBtn')}</h1><p>${esc(msg||t('loginP'))}</p>
+  root.innerHTML=`<div class="auth"><img class="m" src="img/rr-mono.png" alt="RR"><h1 style="justify-content:center">${t(mode==='in'?'login':'signupBtn')}</h1><p style="${msg&&msg!==t('loginP')&&msg!==t('checkMail')?'color:#e3b4ad':''}">${esc(msg||t('loginP'))}</p>
    <form class="f" id="af"><label>${t('email')}<input id="ae" type="email" autocomplete="username" dir="ltr" required></label>
    <label>${t('pass')}<input id="ap" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" dir="ltr" minlength="8" required></label>
    <button class="btn" type="submit">${t(mode==='in'?'enter':'signupBtn')}</button></form>
-   <a class="link" href="javascript:void 0" id="sw">${t(mode==='in'?'signup':'haveAcc')}</a>
+   <button type="button" class="btn ghost" id="sw" style="width:100%;margin-top:10px">${t(mode==='in'?'signup':'haveAcc')}</button>
    <div style="margin-top:22px"><button class="pill" id="lng">${L==='ar'?'English':'العربية'}</button></div></div>`;
-  $('sw').onclick=()=>{mode=mode==='in'?'up':'in';authView();};
+  $('sw').onclick=()=>{const e=$('ae').value;mode=mode==='in'?'up':'in';authView();$('ae').value=e;};
   $('lng').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('rr_admin_lang',L)}catch(e){};setDir();authView();};
   if(msg&&msg===t('notAdmin')) sb.auth.signOut();
   $('af').onsubmit=async e=>{
@@ -182,7 +182,15 @@ function authView(msg){
     const r= mode==='in' ? await sb.auth.signInWithPassword({email,password})
                          : await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});
     btn.disabled=false;
-    if(r.error) return toast(r.error.message);
+    if(r.error){
+      const m=(r.error.message||'').toLowerCase();
+      const msg= m.includes('invalid login')? t('badLogin')
+               : m.includes('not confirmed')? t('notConfirmed')
+               : m.includes('already registered')? t('already')
+               : m.includes('password')&&m.includes('6')? t('shortPass')
+               : r.error.message;
+      const keep=email; authView(msg); $('ae').value=keep; return;
+    }
     if(mode==='up'&&!r.data.session){ mode='in'; return authView(t('checkMail')); }
     boot();
   };
@@ -334,7 +342,15 @@ function wire(row,p){
       if(!r.error) Object.assign(p,r.data);
     }
     btn.disabled=false;
-    if(r.error) return toast(r.error.message);
+    if(r.error){
+      const m=(r.error.message||'').toLowerCase();
+      const msg= m.includes('invalid login')? t('badLogin')
+               : m.includes('not confirmed')? t('notConfirmed')
+               : m.includes('already registered')? t('already')
+               : m.includes('password')&&m.includes('6')? t('shortPass')
+               : r.error.message;
+      const keep=email; authView(msg); $('ae').value=keep; return;
+    }
     toast(t('saved')); renderProducts(r.data.id);
   };
 }
