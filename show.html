@@ -177,7 +177,7 @@ body.has-film.runway .fctl .snd{display:none}
 </header>
 
 <main class="stage" id="stage" aria-live="polite"></main>
-<div class="film" id="film"><video id="filmV" muted loop playsinline autoplay preload="auto"></video></div>
+<div class="film" id="film"><video id="filmV" muted playsinline autoplay preload="auto"></video></div>
 <div class="fctl"><button id="snd" class="snd"></button><button id="mode"></button></div>
 <div class="empty" id="empty"></div>
 
@@ -484,12 +484,17 @@ function filmLabels(){
   const rw=document.body.classList.contains('runway');
   $('mode').innerHTML=rw?IC.play+(L==='ar'?'الفيديو':'Film'):IC.grid+(L==='ar'?'تسوّقي الإطلالات':'Shop the looks');
 }
+let FILMS=[], fi=0;
 async function loadFilm(){
   try{
-    const r=await fetch(`${SB_URL}/rest/v1/site_settings?select=value&key=eq.show_video`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});
-    if(!r.ok) return; const d=await r.json(); const url=d?.[0]?.value?.url||'';
-    if(!url.startsWith(MEDIA_PUB)||!/^[\w.\/-]+$/.test(url.slice(MEDIA_PUB.length))) return;
-    const v=$('filmV'); v.src=url; hasFilm=true; document.body.classList.add('has-film');
+    const r=await fetch(`${SB_URL}/rest/v1/site_settings?select=key,value&key=in.(show_videos,show_video)`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});
+    if(!r.ok) return; const d=await r.json();
+    const many=d.find(x=>x.key==='show_videos')?.value?.items, one=d.find(x=>x.key==='show_video')?.value;
+    FILMS=(Array.isArray(many)?many:(one?[one]:[])).map(x=>x?.url||'').filter(u=>u.startsWith(MEDIA_PUB)&&/^[\w.\/-]+$/.test(u.slice(MEDIA_PUB.length)));
+    if(!FILMS.length) return;
+    const v=$('filmV'); fi=0; v.loop=FILMS.length===1; v.src=FILMS[0];
+    v.onended=()=>{ if(FILMS.length>1){ fi=(fi+1)%FILMS.length; v.src=FILMS[fi]; v.play().catch(()=>{}); } };
+    hasFilm=true; document.body.classList.add('has-film');
     playing=false; clearInterval(timer);
     v.play().catch(()=>{});
     filmLabels();
