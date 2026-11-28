@@ -751,11 +751,7 @@ const ART=(()=>{
              chest:`<path d="M45 58 L75 58" stroke="${T}" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="45" cy="58" r="1.8" fill="${T}"/><circle cx="75" cy="58" r="1.8" fill="${T}"/>`,
              sleeve:`<path d="M79 31 Q88 70 93 120" fill="none" stroke="${T}" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="79" cy="31" r="1.8" fill="${T}"/><circle cx="93" cy="120" r="1.8" fill="${T}"/>`}[k];
     return svg(base+m,'0 0 120 230');};
-  const care={
-    wash:`<svg viewBox="0 0 34 34"><path d="M4 11 L7 28 H27 L30 11"/><path d="M4 15 Q8.5 12 13 15 T21 15 T30 15"/><path d="M13 22h8"/></svg>`,
-    iron:`<svg viewBox="0 0 34 34"><path d="M5 24 Q6 14 14 13 H27 V24Z"/><path d="M14 13 V9 H25"/><circle cx="16" cy="19" r="1"/></svg>`,
-    hang:`<svg viewBox="0 0 34 34"><path d="M17 11 V9 a3 3 0 1 1 3 3"/><path d="M17 12 L3 24 H31Z"/></svg>`,
-    store:`<svg viewBox="0 0 34 34"><rect x="7" y="7" width="20" height="23" rx="3"/><path d="M12 7 V4 h10 v3"/><path d="M12 15h10M12 20h10"/></svg>`};
+  const care={"wash": "<svg viewBox=\"0 0 34 34\"><path d=\"M4 11 L7 28 H27 L30 11\"/><path d=\"M4 15 Q8.5 12 13 15 T21 15 T30 15\"/><path d=\"M13 22h8\"/></svg>", "iron": "<svg viewBox=\"0 0 34 34\"><path d=\"M5 24 Q6 14 14 13 H27 V24Z\"/><path d=\"M14 13 V9 H25\"/><circle cx=\"16\" cy=\"19\" r=\"1\"/></svg>", "hang": "<svg viewBox=\"0 0 34 34\"><path d=\"M17 11 V9 a3 3 0 1 1 3 3\"/><path d=\"M17 12 L3 24 H31Z\"/></svg>", "store": "<svg viewBox=\"0 0 34 34\"><rect x=\"7\" y=\"7\" width=\"20\" height=\"23\" rx=\"3\"/><path d=\"M12 7 V4 h10 v3\"/><path d=\"M12 15h10M12 20h10\"/></svg>", "sun": "<svg viewBox=\"0 0 34 34\"><circle cx=\"17\" cy=\"17\" r=\"5\"/><path d=\"M17 5v3M17 26v3M5 17h3M26 17h3M8.5 8.5l2 2M23.5 23.5l2 2M8.5 25.5l2-2M23.5 10.5l2-2\"/><path d=\"M6 28 L28 6\"/></svg>", "steam": "<svg viewBox=\"0 0 34 34\"><path d=\"M8 28 Q9 20 15 19 H26 V28Z\"/><path d=\"M13 14 q-2-3 0-5 t0-5M18 14 q-2-3 0-5 t0-5M23 14 q-2-3 0-5 t0-5\"/></svg>", "perfume": "<svg viewBox=\"0 0 34 34\"><rect x=\"9\" y=\"14\" width=\"16\" height=\"15\" rx=\"3\"/><path d=\"M14 14 V10 h6 v4\"/><path d=\"M13 7 h8\"/><path d=\"M6 28 L28 6\"/></svg>", "dry": "<svg viewBox=\"0 0 34 34\"><rect x=\"5\" y=\"5\" width=\"24\" height=\"24\" rx=\"3\"/><path d=\"M9 17h16\"/></svg>"};
   const num=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="6.5" fill="#ecebe8"/><text x="${x}" y="${y+2.6}" text-anchor="middle" font-size="7.5" font-family="Jost,sans-serif" font-weight="600" fill="#0d0d0d">${n}</text>`;
   const measAll=()=>svg(body(38,82,` Q60 216 82 214`)+sleeves()+trim
     +`<path d="M104 31 L104 214" stroke="${T}" stroke-width="1" stroke-dasharray="3 3"/><path d="M100 31h8M100 214h8" stroke="${T}"/>`
@@ -807,12 +803,14 @@ en:{t:'Good to know',eb:'The Really Rich guide',intro:'Everything you need to ch
  s5:['Caring for your abaya','Simple care keeps the colour and the cut for years.'],
  care:[['wash','Gentle wash','Cold water, by hand or on a delicate cycle.'],['iron','Low iron','Low heat, on the reverse side.'],['hang','Hang it','On a wide hanger, away from the sun.'],['store','Storing','In a breathable fabric bag.']],
  endH:'Ready to choose your abaya?',endP:'With every order, we call you to confirm your measurements.',endB:'Browse abayas'}};
-let FABS=null;
+let FABS=null, CARE=null;
 const MEDIA_RX=/^https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/media\/fabrics\/[\w.-]+$/;
 async function loadFabs(){
   if(FABS) return FABS;
   try{const r=await fetch(`${SB_URL}/rest/v1/site_settings?select=value&key=eq.fabrics`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});
     const d=await r.json(); const it=d?.[0]?.value?.items; FABS=Array.isArray(it)&&it.length?it:[];}catch(e){FABS=[];}
+  try{const r=await fetch(`${SB_URL}/rest/v1/site_settings?select=value&key=eq.care`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});
+    const d=await r.json(); const it=d?.[0]?.value?.items; CARE=Array.isArray(it)&&it.length?it:[];}catch(e){CARE=[];}
   return FABS;
 }
 function fabsHTML(){
@@ -820,6 +818,10 @@ function fabsHTML(){
       return [L==='ar'?f.name_ar:f.name_en, L==='ar'?f.name_en:f.name_ar, L==='ar'?f.desc_ar:f.desc_en, d, MEDIA_RX.test(f.img||'')?f.img:''];})
     :I.fabs.map(x=>[...x,'']);
   return list.map(([n,o,p,bg,img])=>`<div class="fab"><div class="sw" style="background:${bg}">${img?`<img src="${esc(img)}" alt="${esc(n)}" loading="lazy">`:''}</div><div class="t"><b>${esc(n)}</b><small>${esc(o)}</small><p>${esc(p)}</p></div></div>`).join('');
+}
+function careHTML(){
+  const list=CARE&&CARE.length?CARE.map(c=>[ART.care[c.icon]?c.icon:'wash',L==='ar'?c.title_ar:c.title_en,L==='ar'?c.desc_ar:c.desc_en]):INFO[L].care;
+  return list.map(([k,h,p])=>`<div>${ART.care[k]}<b>${esc(h)}</b><span>${esc(p)}</span></div>`).join('');
 }
 function vInfo(){
   const I=INFO[L], B=I.bodies, ids=['cuts','shape','measure','fabrics','care'];
@@ -831,10 +833,10 @@ function vInfo(){
    <section class="inf-sec" id="i-shape">${head(2,I.s2)}<div class="bodies">${Object.entries(B).map(([k,[h,p]])=>`<div class="body">${ART.fig(k)}<h4>${h}</h4><p>${p}</p></div>`).join('')}</div></section>
    <section class="inf-sec" id="i-measure">${head(3,I.s3)}<div class="steps">${I.steps.map(([k,h,p])=>`<div class="step">${ART.measure(k)}<div><b>${h}</b><span>${p}</span></div></div>`).join('')}</div><div class="inf-mid"><button class="btn ghost" onclick="sizeGuide()">${I.guide}</button></div></section>
    <section class="inf-sec" id="i-fabrics">${head(4,I.s4)}<div class="fabs" id="fabs">${fabsHTML()}</div></section>
-   <section class="inf-sec" id="i-care">${head(5,I.s5)}<div class="care">${I.care.map(([k,h,p])=>`<div>${ART.care[k]}<b>${h}</b><span>${p}</span></div>`).join('')}</div></section>
+   <section class="inf-sec" id="i-care">${head(5,I.s5)}<div class="care" id="careG">${careHTML()}</div></section>
    <div class="inf-end"><h3>${I.endH}</h3><p>${I.endP}</p><a class="btn" href="#/c/abaya">${I.endB}</a></div>
   </div></div>`;
-  if(!FABS) loadFabs().then(()=>{const g=$('fabs'); if(g&&FABS.length) g.innerHTML=fabsHTML();});
+  if(!FABS) loadFabs().then(()=>{const g=$('fabs'); if(g&&FABS.length) g.innerHTML=fabsHTML(); const c=$('careG'); if(c&&CARE.length) c.innerHTML=careHTML();});
   app.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>$('i-'+a.dataset.go).scrollIntoView({behavior:'smooth'}));
 }
 

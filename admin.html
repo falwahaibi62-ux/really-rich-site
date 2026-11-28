@@ -128,6 +128,12 @@ html[dir=rtl] .tg.on::after{transform:translateX(-18px)}
   .pill{padding:0 11px}
 }
 .it .opt{display:block;font-size:12.5px;color:var(--soft);margin-top:4px}.it .opt b{font-weight:500}.it .opt.note{color:var(--muted);font-style:italic;white-space:pre-wrap}
+.cic{width:48px;height:48px;border-radius:12px;background:var(--bg3);display:grid;place-items:center}
+.cic svg,.icpick svg{width:26px;height:26px;stroke:var(--ink);fill:none;stroke-width:1.3}
+.icpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.icpick button{width:52px;height:52px;border-radius:12px;border:1px solid var(--line2);background:#fff;display:grid;place-items:center}
+.icpick button.on{border-color:var(--ink);background:var(--ink)}
+.icpick button.on svg{stroke:#fff}
 </style>
 </head>
 <body>
@@ -151,7 +157,7 @@ const T={
   detail_ar:'التفصيلة (عربي)',detail_en:'التفصيلة (إنجليزي)',color_ar:'اللون (عربي)',color_en:'اللون (إنجليزي)',price:'السعر بالريال',sort:'الترتيب',
   hidden:'مخفية عن الموقع',visible:'ظاهرة',hiddenS:'مخفية',images:'الصور',imgHint:'3 صور على الأقل. الأولى هي صورة البطاقة، والثانية تظهر عند المرور.',addImg:'+ إضافة صور',
   need3:'يلزم 3 صور على الأقل',uploading:'جاري الرفع…',saved:'تم الحفظ',err:'حدث خطأ',soon:'بدون سعر',idBad:'المعرّف: حروف إنجليزية صغيرة وأرقام و - فقط',idTaken:'المعرّف مستخدم',
-  first:'الأولى',del:'حذف',edit:'تعديل',hide:'إخفاء',show:'إظهار',hiddenDone:'تم إخفاء القطعة من الموقع',shownDone:'القطعة ظاهرة في الموقع',confirmDelP:'حذف «{n}» نهائياً؟ لا يمكن التراجع.',deletedP:'تم حذف القطعة',hasOrders:'لا يمكن حذف هذه القطعة لأن عليها طلبات سابقة. استخدم «إخفاء» بدلاً من الحذف.',cancel:'إلغاء',showTab:'إلهام',fabTab:'الأقمشة',fabT:'أقمشة العبايات',fabP:'تظهر في صفحة «معلومات تهمك». أضيفي صورة لكل قماش واسمه ووصفاً قصيراً، ورتّبيها كما تريدين.',fabAdd:'+ قماش جديد',fNameAr:'الاسم (عربي)',fNameEn:'الاسم (English)',fDescAr:'الوصف (عربي)',fDescEn:'الوصف (English)',fImg:'صورة القماش',fImgP:'صورة مقرّبة للقماش — JPG أو PNG، تتحول تلقائياً وتُصغَّر.',fChoose:'اختيار صورة',fNoImg:'بدون صورة',fConfirm:'حذف هذا القماش؟',fNeed:'اكتبي الاسم بالعربي والإنجليزي',noFab:'لا توجد أقمشة بعد.',teamTab:'الفريق',roleL:'الصلاحية',teamT:'فريق العمل',teamP:'أضف إيميل الموظف واختر صلاحيته. بعدها الموظف يفتح صفحة الإدارة، يضغط «أول مرة؟ أنشئ حساب المدير»، ويسجّل بنفس الإيميل وكلمة مرور يختارها — يدخل مباشرة بدون رسالة تأكيد.',roleAdmin:'مدير — كل شيء',roleStaff:'موظف — الطلبات فقط',addMember:'إضافة',active:'فعّال',waiting:'بانتظار التسجيل',you:'أنت',remove:'إزالة',confirmRemove:'إزالة صلاحية هذا الشخص؟',emailPh:'employee@gmail.com',lastIn:'آخر دخول',never:'—',badEmail:'الإيميل غير صحيح',copyMsg:'نسخ رسالة للموظف',copied:'تم النسخ',invite:'هلا، أضفتك في لوحة إدارة Really Rich. افتح الرابط واضغط «أول مرة؟ أنشئ حساب المدير» وسجّل بإيميلك: ',showT:'فيديوهات إلهام',vidN:'فيديو',addVid:'+ إضافة فيديو',moveUp:'تقديم',showP:'تشتغل في صفحة إلهام بملء الشاشة واحد بعد الثاني بالترتيب، وتعيد من البداية. بدون صوت في البداية مع زر لتشغيل الصوت. إذا ما فيه فيديو تظهر المنصة المتحركة.',noVid:'لا توجد فيديوهات حالياً — الصفحة تعرض المنصة المتحركة.',upVid:'رفع فيديو',replVid:'استبدال الفيديو',rmVid:'إزالة الفيديو',vidHint:'MP4 أو WebM، الحد الأقصى 50 ميغابايت. الأفضل عمودي للجوال أو أفقي 16:9.',tooBig:'الملف أكبر من 50 ميغابايت',badType:'الصيغة غير مدعومة — استخدم MP4 أو WebM',view:'عرض الصفحة',removed:'تمت الإزالة',confirmRm:'حذف هذا الفيديو من صفحة إلهام؟'},
+  first:'الأولى',del:'حذف',edit:'تعديل',hide:'إخفاء',show:'إظهار',hiddenDone:'تم إخفاء القطعة من الموقع',shownDone:'القطعة ظاهرة في الموقع',confirmDelP:'حذف «{n}» نهائياً؟ لا يمكن التراجع.',deletedP:'تم حذف القطعة',hasOrders:'لا يمكن حذف هذه القطعة لأن عليها طلبات سابقة. استخدم «إخفاء» بدلاً من الحذف.',cancel:'إلغاء',showTab:'إلهام',fabTab:'معلومات تهمك',careT:'العناية بالعباية',careP:'تظهر في آخر صفحة «معلومات تهمك». اختاري أيقونة واكتبي العنوان ونصيحة قصيرة.',careAdd:'+ نصيحة جديدة',cTitleAr:'العنوان (عربي)',cTitleEn:'العنوان (English)',cIcon:'الأيقونة',cConfirm:'حذف هذه النصيحة؟',noCare:'لا توجد نصائح بعد.',fabT:'أقمشة العبايات',fabP:'تظهر في صفحة «معلومات تهمك». أضيفي صورة لكل قماش واسمه ووصفاً قصيراً، ورتّبيها كما تريدين.',fabAdd:'+ قماش جديد',fNameAr:'الاسم (عربي)',fNameEn:'الاسم (English)',fDescAr:'الوصف (عربي)',fDescEn:'الوصف (English)',fImg:'صورة القماش',fImgP:'صورة مقرّبة للقماش — JPG أو PNG، تتحول تلقائياً وتُصغَّر.',fChoose:'اختيار صورة',fNoImg:'بدون صورة',fConfirm:'حذف هذا القماش؟',fNeed:'اكتبي الاسم بالعربي والإنجليزي',noFab:'لا توجد أقمشة بعد.',teamTab:'الفريق',roleL:'الصلاحية',teamT:'فريق العمل',teamP:'أضف إيميل الموظف واختر صلاحيته. بعدها الموظف يفتح صفحة الإدارة، يضغط «أول مرة؟ أنشئ حساب المدير»، ويسجّل بنفس الإيميل وكلمة مرور يختارها — يدخل مباشرة بدون رسالة تأكيد.',roleAdmin:'مدير — كل شيء',roleStaff:'موظف — الطلبات فقط',addMember:'إضافة',active:'فعّال',waiting:'بانتظار التسجيل',you:'أنت',remove:'إزالة',confirmRemove:'إزالة صلاحية هذا الشخص؟',emailPh:'employee@gmail.com',lastIn:'آخر دخول',never:'—',badEmail:'الإيميل غير صحيح',copyMsg:'نسخ رسالة للموظف',copied:'تم النسخ',invite:'هلا، أضفتك في لوحة إدارة Really Rich. افتح الرابط واضغط «أول مرة؟ أنشئ حساب المدير» وسجّل بإيميلك: ',showT:'فيديوهات إلهام',vidN:'فيديو',addVid:'+ إضافة فيديو',moveUp:'تقديم',showP:'تشتغل في صفحة إلهام بملء الشاشة واحد بعد الثاني بالترتيب، وتعيد من البداية. بدون صوت في البداية مع زر لتشغيل الصوت. إذا ما فيه فيديو تظهر المنصة المتحركة.',noVid:'لا توجد فيديوهات حالياً — الصفحة تعرض المنصة المتحركة.',upVid:'رفع فيديو',replVid:'استبدال الفيديو',rmVid:'إزالة الفيديو',vidHint:'MP4 أو WebM، الحد الأقصى 50 ميغابايت. الأفضل عمودي للجوال أو أفقي 16:9.',tooBig:'الملف أكبر من 50 ميغابايت',badType:'الصيغة غير مدعومة — استخدم MP4 أو WebM',view:'عرض الصفحة',removed:'تمت الإزالة',confirmRm:'حذف هذا الفيديو من صفحة إلهام؟'},
  en:{admin:'Admin',login:'Sign in',loginP:'Admin only.',email:'Email',pass:'Password',enter:'Sign in',signup:'First time? Create the admin account',signupBtn:'Create account',haveAcc:'I have an account — sign in',
   checkMail:'We sent a confirmation link to your email. Open it, then come back and sign in.',badLogin:'Wrong email or password. First time? Tap “Create the admin account” below.',notConfirmed:'Account exists but is not confirmed. Open the link in your email (check Spam).',already:'This email is already registered — sign in.',shortPass:'Password must be at least 8 characters.',notAdmin:'This account is not an admin.',logout:'Sign out',orders:'Orders',products:'Products',site:'Site',
   all:'All',pending:'New',paid:'Paid',in_tailoring:'Tailoring',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled',refunded:'Refunded',
@@ -162,7 +168,7 @@ const T={
   detail_ar:'Detail (Arabic)',detail_en:'Detail (English)',color_ar:'Colour (Arabic)',color_en:'Colour (English)',price:'Price (OMR)',sort:'Order',
   hidden:'Hidden from site',visible:'Visible',hiddenS:'Hidden',images:'Images',imgHint:'At least 3. The first is the card image, the second shows on hover.',addImg:'+ Add images',
   need3:'At least 3 images required',uploading:'Uploading…',saved:'Saved',err:'Something went wrong',soon:'No price',idBad:'ID: lowercase letters, digits and - only',idTaken:'ID already used',
-  first:'1st',del:'Delete',edit:'Edit',hide:'Hide',show:'Show',hiddenDone:'Piece hidden from the site',shownDone:'Piece is visible on the site',confirmDelP:'Delete “{n}” permanently? This cannot be undone.',deletedP:'Piece deleted',hasOrders:'This piece has past orders, so it can’t be deleted. Use “Hide” instead.',cancel:'Cancel',showTab:'Inspire',fabTab:'Fabrics',fabT:'Abaya fabrics',fabP:'Shown on the “Good to know” page. Add a photo, name and short description for each fabric, in the order you like.',fabAdd:'+ New fabric',fNameAr:'Name (Arabic)',fNameEn:'Name (English)',fDescAr:'Description (Arabic)',fDescEn:'Description (English)',fImg:'Fabric photo',fImgP:'A close-up of the fabric — JPG or PNG, resized automatically.',fChoose:'Choose photo',fNoImg:'No photo',fConfirm:'Delete this fabric?',fNeed:'Enter the name in Arabic and English',noFab:'No fabrics yet.',teamTab:'Team',roleL:'Role',teamT:'Team',teamP:'Add the employee’s email and choose a role. They then open the admin page, tap “Create the admin account” and sign up with that same email and a password they choose — they get in straight away, no confirmation email.',roleAdmin:'Admin — everything',roleStaff:'Staff — orders only',addMember:'Add',active:'Active',waiting:'Waiting to sign up',you:'You',remove:'Remove',confirmRemove:'Remove this person’s access?',emailPh:'employee@gmail.com',lastIn:'Last sign-in',never:'—',badEmail:'Invalid email',copyMsg:'Copy message for employee',copied:'Copied',invite:'Hi, I added you to the Really Rich admin. Open the link, tap “Create the admin account” and sign up with your email: ',showT:'Inspire videos',vidN:'Video',addVid:'+ Add video',moveUp:'Move up',showP:'Play full screen on the Inspire page one after another, in order, then loop. Muted at first with a sound button. With no video, the animated runway is shown.',noVid:'No video yet — the page shows the animated runway.',upVid:'Upload video',replVid:'Replace video',rmVid:'Remove video',vidHint:'MP4 or WebM, up to 50 MB. Vertical for phones or 16:9 landscape.',tooBig:'File is larger than 50 MB',badType:'Unsupported format — use MP4 or WebM',view:'View page',removed:'Removed',confirmRm:'Delete this video from the Inspire page?'}};
+  first:'1st',del:'Delete',edit:'Edit',hide:'Hide',show:'Show',hiddenDone:'Piece hidden from the site',shownDone:'Piece is visible on the site',confirmDelP:'Delete “{n}” permanently? This cannot be undone.',deletedP:'Piece deleted',hasOrders:'This piece has past orders, so it can’t be deleted. Use “Hide” instead.',cancel:'Cancel',showTab:'Inspire',fabTab:'Good to know',careT:'Abaya care',careP:'Shown at the end of the “Good to know” page. Pick an icon and write a title and a short tip.',careAdd:'+ New tip',cTitleAr:'Title (Arabic)',cTitleEn:'Title (English)',cIcon:'Icon',cConfirm:'Delete this tip?',noCare:'No tips yet.',fabT:'Abaya fabrics',fabP:'Shown on the “Good to know” page. Add a photo, name and short description for each fabric, in the order you like.',fabAdd:'+ New fabric',fNameAr:'Name (Arabic)',fNameEn:'Name (English)',fDescAr:'Description (Arabic)',fDescEn:'Description (English)',fImg:'Fabric photo',fImgP:'A close-up of the fabric — JPG or PNG, resized automatically.',fChoose:'Choose photo',fNoImg:'No photo',fConfirm:'Delete this fabric?',fNeed:'Enter the name in Arabic and English',noFab:'No fabrics yet.',teamTab:'Team',roleL:'Role',teamT:'Team',teamP:'Add the employee’s email and choose a role. They then open the admin page, tap “Create the admin account” and sign up with that same email and a password they choose — they get in straight away, no confirmation email.',roleAdmin:'Admin — everything',roleStaff:'Staff — orders only',addMember:'Add',active:'Active',waiting:'Waiting to sign up',you:'You',remove:'Remove',confirmRemove:'Remove this person’s access?',emailPh:'employee@gmail.com',lastIn:'Last sign-in',never:'—',badEmail:'Invalid email',copyMsg:'Copy message for employee',copied:'Copied',invite:'Hi, I added you to the Really Rich admin. Open the link, tap “Create the admin account” and sign up with your email: ',showT:'Inspire videos',vidN:'Video',addVid:'+ Add video',moveUp:'Move up',showP:'Play full screen on the Inspire page one after another, in order, then loop. Muted at first with a sound button. With no video, the animated runway is shown.',noVid:'No video yet — the page shows the animated runway.',upVid:'Upload video',replVid:'Replace video',rmVid:'Remove video',vidHint:'MP4 or WebM, up to 50 MB. Vertical for phones or 16:9 landscape.',tooBig:'File is larger than 50 MB',badType:'Unsupported format — use MP4 or WebM',view:'View page',removed:'Removed',confirmRm:'Delete this video from the Inspire page?'}};
 const t=k=>T[L][k]??k;
 const optLine=o=>!o?'':`<span class="opt">${t('oCut')}: <b>${esc(t('CUT')[o.cut]||o.cut)}</b> · ${o.closure==='buttons'?`${t('oBtn')} (${o.buttons})`:t('oOpen')}</span>${o.note?`<span class="opt note">${t('oNote')}: ${esc(o.note)}</span>`:''}`;
 const omr=v=>v==null?t('soon'):`${(+v).toFixed(3)} OMR`;
@@ -225,7 +231,7 @@ function shell(){
   root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;shell();});
   $('out').onclick=()=>sb.auth.signOut();
   $('lng').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('rr_admin_lang',L)}catch(e){};setDir();shell();};
-  tab==='orders'?ordersView():tab==='products'?productsView():tab==='team'?teamView():tab==='fabrics'?fabricsView():showView();
+  tab==='orders'?ordersView():tab==='products'?productsView():tab==='team'?teamView():tab==='fabrics'?infoAdmin():showView();
 }
 
 /* ═════ orders ═════ */
@@ -467,8 +473,12 @@ async function showView(){
 }
 
 /* ═════ fabrics (site_settings.fabrics) ═════ */
+async function infoAdmin(){
+  $('main').innerHTML=`<div id="fabSec"></div><div id="careSec" style="margin-top:44px;padding-top:30px;border-top:1px solid var(--line)"></div>`;
+  fabricsView(); careView();
+}
 async function fabricsView(){
-  const m=$('main'); m.innerHTML=`<div class="empty">…</div>`;
+  const m=$('fabSec'); m.innerHTML=`<div class="empty">…</div>`;
   const {data,error}=await sb.from('site_settings').select('value').eq('key','fabrics').maybeSingle();
   if(error) return m.innerHTML=`<div class="empty">${esc(error.message)}</div>`;
   let items=Array.isArray(data?.value?.items)?data.value.items:[], open=-1;
@@ -521,6 +531,53 @@ async function fabricsView(){
     <label class="full">${t('fDescAr')}<textarea name="desc_ar" maxlength="200">${esc(f.desc_ar||'')}</textarea></label>
     <label class="full">${t('fDescEn')}<textarea name="desc_en" dir="ltr" maxlength="200">${esc(f.desc_en||'')}</textarea></label>
     <div class="acts full"><button class="btn sm" type="submit">${t('save')}</button><button class="pill" type="button" id="fCancel">${t('cancel')}</button></div></form>`;
+  draw();
+}
+
+const CARE_IC={"wash": "<svg viewBox=\"0 0 34 34\"><path d=\"M4 11 L7 28 H27 L30 11\"/><path d=\"M4 15 Q8.5 12 13 15 T21 15 T30 15\"/><path d=\"M13 22h8\"/></svg>", "iron": "<svg viewBox=\"0 0 34 34\"><path d=\"M5 24 Q6 14 14 13 H27 V24Z\"/><path d=\"M14 13 V9 H25\"/><circle cx=\"16\" cy=\"19\" r=\"1\"/></svg>", "hang": "<svg viewBox=\"0 0 34 34\"><path d=\"M17 11 V9 a3 3 0 1 1 3 3\"/><path d=\"M17 12 L3 24 H31Z\"/></svg>", "store": "<svg viewBox=\"0 0 34 34\"><rect x=\"7\" y=\"7\" width=\"20\" height=\"23\" rx=\"3\"/><path d=\"M12 7 V4 h10 v3\"/><path d=\"M12 15h10M12 20h10\"/></svg>", "sun": "<svg viewBox=\"0 0 34 34\"><circle cx=\"17\" cy=\"17\" r=\"5\"/><path d=\"M17 5v3M17 26v3M5 17h3M26 17h3M8.5 8.5l2 2M23.5 23.5l2 2M8.5 25.5l2-2M23.5 10.5l2-2\"/><path d=\"M6 28 L28 6\"/></svg>", "steam": "<svg viewBox=\"0 0 34 34\"><path d=\"M8 28 Q9 20 15 19 H26 V28Z\"/><path d=\"M13 14 q-2-3 0-5 t0-5M18 14 q-2-3 0-5 t0-5M23 14 q-2-3 0-5 t0-5\"/></svg>", "perfume": "<svg viewBox=\"0 0 34 34\"><rect x=\"9\" y=\"14\" width=\"16\" height=\"15\" rx=\"3\"/><path d=\"M14 14 V10 h6 v4\"/><path d=\"M13 7 h8\"/><path d=\"M6 28 L28 6\"/></svg>", "dry": "<svg viewBox=\"0 0 34 34\"><rect x=\"5\" y=\"5\" width=\"24\" height=\"24\" rx=\"3\"/><path d=\"M9 17h16\"/></svg>"};
+async function careView(){
+  const m=$('careSec'); m.innerHTML=`<div class="empty">…</div>`;
+  const {data,error}=await sb.from('site_settings').select('value').eq('key','care').maybeSingle();
+  if(error) return m.innerHTML=`<div class="empty">${esc(error.message)}</div>`;
+  let items=Array.isArray(data?.value?.items)?data.value.items:[], open=-1;
+  const save=async()=>{const r=await sb.from('site_settings').upsert({key:'care',value:{items},updated_at:new Date().toISOString()});return r.error;};
+  const ic=k=>`<span class="cic">${CARE_IC[k]||CARE_IC.wash}</span>`;
+  const form=c=>`<form class="rb f" id="cForm">
+    <div class="full"><span style="font-size:12px;color:var(--muted)">${t('cIcon')}</span>
+      <div class="icpick">${Object.keys(CARE_IC).map(k=>`<button type="button" data-ic="${k}" class="${(c.icon||'wash')===k?'on':''}">${CARE_IC[k]}</button>`).join('')}</div></div>
+    <label>${t('cTitleAr')}<input name="title_ar" maxlength="30" value="${esc(c.title_ar||'')}" required></label>
+    <label>${t('cTitleEn')}<input name="title_en" dir="ltr" maxlength="30" value="${esc(c.title_en||'')}" required></label>
+    <label class="full">${t('fDescAr')}<textarea name="desc_ar" maxlength="140">${esc(c.desc_ar||'')}</textarea></label>
+    <label class="full">${t('fDescEn')}<textarea name="desc_en" dir="ltr" maxlength="140">${esc(c.desc_en||'')}</textarea></label>
+    <div class="acts full"><button class="btn sm" type="submit">${t('save')}</button><button class="pill" type="button" id="cCancel">${t('cancel')}</button></div></form>`;
+  const draw=()=>{
+    m.innerHTML=`<h1>${t('careT')} <small>${items.length}</small></h1>
+     <p class="hint" style="font-size:13.5px;line-height:1.8;margin:-4px 0 16px">${t('careP')}</p>
+     <div class="list">${items.map((c,i)=>`<div class="row ${open===i?'open':''}"><div class="rh" style="cursor:default;grid-template-columns:auto 1fr auto">
+        ${ic(c.icon)}<span><div class="t1">${esc(L==='ar'?c.title_ar:c.title_en)}</div><div class="t2">${esc(L==='ar'?c.desc_ar:c.desc_en)}</div></span>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+          <button class="pill" data-ced="${i}" title="${t('edit')}">✎</button>
+          ${i?`<button class="pill" data-cup="${i}" title="${t('moveUp')}">↑</button>`:''}
+          <button class="pill" data-cdel="${i}" title="${t('del')}">🗑</button></span></div>
+        ${open===i?form(c):''}</div>`).join('')||`<div class="empty" style="padding:30px 0">${t('noCare')}</div>`}
+        ${open===items.length?`<div class="row open">${form({})}</div>`:''}</div>
+     ${open===-1?`<div class="acts" style="margin-top:14px"><button class="btn sm" id="cAdd">${t('careAdd')}</button></div>`:''}`;
+    m.querySelectorAll('[data-ced]').forEach(b=>b.onclick=()=>{open=open===+b.dataset.ced?-1:+b.dataset.ced;draw();});
+    m.querySelectorAll('[data-cup]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.cup;[items[i-1],items[i]]=[items[i],items[i-1]];const e=await save();if(e)return toast(e.message);toast(t('saved'));draw();});
+    m.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=async()=>{ if(!confirm(t('cConfirm'))) return;
+      const i=+b.dataset.cdel,[c]=items.splice(i,1); const e=await save(); if(e){items.splice(i,0,c);return toast(e.message);} open=-1; toast(t('removed')); draw();});
+    if($('cAdd')) $('cAdd').onclick=()=>{open=items.length;draw();};
+    const fm=$('cForm'); if(!fm) return;
+    let icon=(items[open]||{}).icon||'wash';
+    fm.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{icon=b.dataset.ic;fm.querySelectorAll('[data-ic]').forEach(x=>x.classList.toggle('on',x===b));});
+    $('cCancel').onclick=()=>{open=-1;draw();};
+    fm.onsubmit=async e=>{e.preventDefault();
+      const v=k=>fm.elements[k].value.trim();
+      const rec={icon,title_ar:v('title_ar').slice(0,30),title_en:v('title_en').slice(0,30),desc_ar:v('desc_ar').slice(0,140),desc_en:v('desc_en').slice(0,140)};
+      const isNew=open>=items.length; if(isNew) items.push(rec); else items[open]=rec;
+      const er=await save(); if(er){if(isNew)items.pop();return toast(er.message);}
+      open=-1; toast(t('saved')); draw();};
+  };
   draw();
 }
 /* resize + convert to webp in the browser (max 1600px) */
