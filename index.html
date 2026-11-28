@@ -540,6 +540,7 @@ html[dir=rtl] .mo-r svg{transform:scaleX(-1)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .so-note{margin-top:12px;font-size:13px;color:var(--soft)}
 .so-note a{color:var(--ink);border-bottom:1px solid var(--line2)}
+.form input:-webkit-autofill,.form input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 40px #1b1b1b inset;caret-color:var(--ink);transition:background-color 9999s}
 /* footer */
 .ft{border-top:1px solid var(--line);margin-top:20px;padding-top:54px;padding-bottom:30px;color:var(--soft)}
 .ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -638,7 +639,7 @@ ar:{ann:'كل قطعة تُفصَّل على مقاسك — مسقط',soonTag:'�
  careTxt:'تنظيف جاف أو غسيل يدوي بماء بارد. كيّ على حرارة منخفضة من الداخل. تُعلّق على شمّاعة عريضة.',
  delTxt:'نؤكد طلبك عبر الهاتف خلال يوم عمل، ثم يبدأ التفصيل.',
  more:'قد يعجبك أيضاً',perk1:'مفصّلة على مقاسك',perk2:'تغليف Really Rich الفاخر',perk3:'نتصل بك لتأكيد القياس',wish:'المفضلة',wishEmpty:'لم تضيفي قطعاً إلى المفضلة بعد',emptyBag:'حقيبتك فارغة',total:'الإجمالي',
- checkout:'إتمام الطلب',name:'الاسم الكامل',phone:'رقم الهاتف',city:'الولاية / المدينة',addr:'العنوان وملاحظات التوصيل',place:'تأكيد الطلب',back:'رجوع',remove:'إزالة',
+ checkout:'إتمام الطلب',name:'الاسم',phone:'رقم الهاتف',city:'الولاية / المدينة (اختياري)',addr:'العنوان (اختياري — نؤكده معك لاحقاً)',place:'تأكيد الطلب',back:'رجوع',remove:'إزالة',
  added:'أُضيفت إلى الحقيبة',faved:'أُضيفت إلى المفضلة',unfaved:'أُزيلت من المفضلة',measLater:'القياس لاحقاً',oCut:'القصّة',oHelp:'أي قصّة تناسبني؟',oClose:'الإغلاق',oNum:'عدد الأزرار',oNote:'ملاحظاتك',cl_open:'مفتوحة',cl_btn:'بأزرار',c_photo:'كما في الصورة',c_flare:'كلوش',c_dflare:'دبل كلوش',c_aline:'إيه لاين',c_straight:'مستقيمة',c_blazer:'بليزر',c_bisht:'بشت',bad:'المقاس خارج النطاق',
  done:'تم استلام طلبك',doneSub:'احتفظي برقم الفاتورة. سنتواصل معك لتأكيد الدفع والتوصيل.',noPrice:'بعض القطع بدون سعر بعد — لا يمكن إتمام الطلب الآن.',req:'الرجاء إدخال الاسم ورقم الهاتف',err:'تعذّر إرسال الطلب، حاولي مرة أخرى',
  search:'ابحثي عن عباية أو مخور…',noRes:'لا نتائج',
@@ -655,7 +656,7 @@ en:{ann:'Every piece tailored to your measurements — Muscat',soonTag:'Coming s
  careTxt:'Dry clean or hand wash cold. Iron on low heat, inside out. Hang on a wide hanger.',
  delTxt:'We confirm your order by phone within one working day, then tailoring begins.',
  more:'You may also like',perk1:'Tailored to your measurements',perk2:'Really Rich gift packaging',perk3:'We call to confirm your fit',wish:'Wishlist',wishEmpty:'Your wishlist is empty',emptyBag:'Your bag is empty',total:'Total',
- checkout:'Checkout',name:'Full name',phone:'Phone',city:'Wilayat / city',addr:'Address & delivery notes',place:'Place order',back:'Back',remove:'Remove',
+ checkout:'Checkout',name:'Name',phone:'Phone',city:'Wilayat / city (optional)',addr:'Address (optional — we confirm it with you later)',place:'Place order',back:'Back',remove:'Remove',
  added:'Added to bag',faved:'Added to wishlist',unfaved:'Removed from wishlist',measLater:'Measure later',oCut:'Cut',oHelp:'Which cut suits me?',oClose:'Closure',oNum:'Number of buttons',oNote:'Your notes',cl_open:'Open',cl_btn:'Buttons',c_photo:'As pictured',c_flare:'Flare',c_dflare:'Double flare',c_aline:'A-line',c_straight:'Straight',c_blazer:'Blazer',c_bisht:'Bisht',bad:'Measurement out of range',
  done:'Order received',doneSub:'Keep your invoice number. We will contact you to confirm payment and delivery.',noPrice:'Some pieces have no price yet — checkout is unavailable.',req:'Please enter your name and phone',err:'Could not send the order, please try again',
  search:'Search abayas or mukhawar…',noRes:'No results',
@@ -1147,7 +1148,7 @@ function renderBag(){
     const o=c.options; const ol=o?[t('c_'+o.cut),o.closure==='buttons'?`${t('cl_btn')} · ${o.buttons}`:t('cl_open')].join(' · '):'';
     return `<div class="ci"><img src="${esc(imgs(p)[0])}" alt=""><div><b>${esc(loc(p,'name'))}</b><span>${esc(m)}</span>${ol?`<span>${esc(ol)}</span>`:''}${o&&o.note?`<span class="cn">${esc(o.note)}</span>`:''}<span>${p.sold_out?`<b style="color:#e3a59d;font-weight:400">${TT('نفدت الكمية — احذفيها من الحقيبة','Sold out — please remove it')}</b>`:esc(money(p.price_omr))}</span>
     <div class="qty"><button data-q="${i}" data-d="-1">−</button><i>${c.qty}</i><button data-q="${i}" data-d="1">+</button></div></div><button class="rm" data-rm="${i}">${t('remove')}</button></div>`;}).join('')
-    +(step2?`<div class="form"><input id="fN" placeholder="${t('name')}" autocomplete="name"><input id="fP" placeholder="${t('phone')}" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:${L==='ar'?'right':'left'}"><input id="fC" placeholder="${t('city')}"><textarea id="fA" placeholder="${t('addr')}"></textarea>
+    +(step2?`<div class="form"><input id="fN" placeholder="${t('name')}" autocomplete="given-name" maxlength="40"><input id="fP" placeholder="${t('phone')}" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:${L==='ar'?'right':'left'}"><input id="fC" placeholder="${t('city')}"><textarea id="fA" placeholder="${t('addr')}"></textarea>
       <label class="consent"><input type="checkbox" id="fOk"><span>${TT('أوافق على <a href="#/page/terms">الشروط والأحكام</a> و<a href="#/page/privacy">سياسة الخصوصية</a> و<a href="#/page/returns">سياسة الاستبدال والإرجاع</a>.','I agree to the <a href="#/page/terms">terms</a>, the <a href="#/page/privacy">privacy policy</a> and the <a href="#/page/returns">returns policy</a>.')}</span></label></div>`:'');
   $('bagB').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const c=bag[+b.dataset.q];c.qty=Math.max(1,Math.min(9,c.qty+ +b.dataset.d));st.set('rr_bag',bag);badges();renderBag();});
   $('bagB').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{bag.splice(+b.dataset.rm,1);st.set('rr_bag',bag);badges();renderBag();});
