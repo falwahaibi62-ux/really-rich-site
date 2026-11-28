@@ -40,7 +40,6 @@ html[lang=ar] .ann{letter-spacing:0;font-size:12.5px}
   background:rgba(13,13,13,.0);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
 .hdr.solid{background:#0d0d0d;border-color:var(--line)}
 body.over .hdr{position:fixed;left:0;right:0;top:34px}
-body.over .hdr.solid{top:0}
 .hdr .side{display:flex;gap:4px;align-items:center}
 .hdr .side.end{justify-content:flex-end}
 .hb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;position:relative;transition:background .3s}
@@ -894,7 +893,8 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
   renderChrome(); await load(); route(); document.body.classList.remove('booting');
   // keep the brand splash on screen for at least 2 s, and let the hero image arrive behind it
   const hi=document.querySelector('.hero img');
-  const ready=hi&&!hi.complete?new Promise(r=>{hi.onload=hi.onerror=r;setTimeout(r,3500);}):Promise.resolve();
+  const ready=hi&&!hi.complete?new Promise(r=>{hi.addEventListener('load',r);hi.addEventListener('error',r);setTimeout(r,3500);}):Promise.resolve();
+  if(hi&&hi.complete&&hi.naturalWidth) hi.parentNode.classList.add('ld');
   await Promise.all([ready,new Promise(r=>setTimeout(r,Math.max(0,2000-(performance.now()-t0))))]);
   const sp=$('splash'); sp.classList.add('out'); setTimeout(()=>sp.remove(),1000);
 })();
