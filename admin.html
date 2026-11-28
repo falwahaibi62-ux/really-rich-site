@@ -151,6 +151,8 @@ html[dir=rtl] .dep{padding:0 12px 0 6px}
 .stats{grid-template-columns:repeat(5,1fr)!important}
 @media (max-width:760px){.stats{grid-template-columns:1fr 1fr!important}.stats .stat:last-child{grid-column:1/-1}}
 .rcp{border-top:1px dashed var(--line2);padding-top:12px}
+.st.soldout i{background:#8a857f}
+.st.soldout{background:#efece8}
 </style>
 </head>
 <body>
@@ -169,7 +171,7 @@ const T={
   all:'الكل',pending:'جديد',confirmed:'مؤكد · عربون',paid:'مدفوع بالكامل',deposit:'العربون',rcpView:'عرض الإيصال',rcpOrder:'ملخص الطلب',rcpSend:'إرسال الإيصال واتساب',rcpAsk:'تم تأكيد العربون. إرسال الإيصال للعميلة الآن؟',remaining:'المتبقي',deposits:'العرابين المستلمة',confirmedN:'مؤكدة',needDep:'أدخلي مبلغ العربون أولاً',depBad:'مبلغ العربون أكبر من الإجمالي',depAt:'تاريخ العربون',in_tailoring:'قيد التفصيل',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي',refunded:'مسترجع',
   invoice:'الفاتورة',customer:'الزبونة',phone:'الهاتف',city:'المدينة',address:'العنوان',date:'التاريخ',total:'الإجمالي',status:'الحالة',save:'حفظ',
   CUT:{photo:'كما في الصورة',flare:'كلوش',dflare:'دبل كلوش',aline:'إيه لاين',straight:'مستقيمة',blazer:'بليزر',bisht:'بشت'},oOpen:'مفتوحة',oBtn:'بأزرار',oNote:'ملاحظة',oCut:'القصّة',call:'اتصال',wa:'واتساب',measLater:'القياس لاحقاً',noOrders:'لا توجد طلبات بعد',newOrders:'جديدة',revenue:'المبيعات المدفوعة',count:'كل الطلبات',
-  newP:'قطعة جديدة',id:'المعرّف (إنجليزي بدون مسافات)',kind:'النوع',abaya:'عباية',mukhawar:'مخور',group:'المجموعة',black:'أسود',color:'ملوّن',
+  newP:'قطعة جديدة',id:'المعرّف (إنجليزي بدون مسافات)',kind:'النوع',abaya:'عباية',mukhawar:'مخور',group:'فئة اللون',soldOut:'نفدت الكمية',soldOutS:'نفدت',inStock:'متوفرة',soldDone:'تم تعليم القطعة: نفدت الكمية',stockDone:'القطعة متوفرة الآن',black:'أسود',color:'ملوّن',
   name_ar:'الاسم بالعربي',name_en:'الاسم بالإنجليزي',desc_ar:'الوصف بالعربي',desc_en:'الوصف بالإنجليزي',fabric_ar:'القماش (عربي)',fabric_en:'القماش (إنجليزي)',
   detail_ar:'التفصيلة (عربي)',detail_en:'التفصيلة (إنجليزي)',color_ar:'اللون (عربي)',color_en:'اللون (إنجليزي)',price:'السعر بالريال',sort:'الترتيب',
   hidden:'مخفية عن الموقع',visible:'ظاهرة',hiddenS:'مخفية',images:'الصور',imgHint:'3 صور على الأقل. الأولى هي صورة البطاقة، والثانية تظهر عند المرور.',addImg:'+ إضافة صور',
@@ -180,7 +182,7 @@ const T={
   all:'All',pending:'New',confirmed:'Confirmed · deposit',paid:'Paid in full',deposit:'Deposit',rcpView:'View receipt',rcpOrder:'Order summary',rcpSend:'Send receipt on WhatsApp',rcpAsk:'Deposit confirmed. Send the receipt to the client now?',remaining:'Remaining',deposits:'Deposits received',confirmedN:'Confirmed',needDep:'Enter the deposit amount first',depBad:'Deposit is larger than the total',depAt:'Deposit date',in_tailoring:'Tailoring',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled',refunded:'Refunded',
   invoice:'Invoice',customer:'Customer',phone:'Phone',city:'City',address:'Address',date:'Date',total:'Total',status:'Status',save:'Save',
   CUT:{photo:'As pictured',flare:'Flare',dflare:'Double flare',aline:'A-line',straight:'Straight',blazer:'Blazer',bisht:'Bisht'},oOpen:'Open',oBtn:'Buttons',oNote:'Note',oCut:'Cut',call:'Call',wa:'WhatsApp',measLater:'Measure later',noOrders:'No orders yet',newOrders:'New',revenue:'Paid sales',count:'All orders',
-  newP:'New piece',id:'ID (lowercase, no spaces)',kind:'Type',abaya:'Abaya',mukhawar:'Mukhawar',group:'Group',black:'Black',color:'Colour',
+  newP:'New piece',id:'ID (lowercase, no spaces)',kind:'Type',abaya:'Abaya',mukhawar:'Mukhawar',group:'Colour group',soldOut:'Sold out',soldOutS:'Sold out',inStock:'In stock',soldDone:'Marked as sold out',stockDone:'Back in stock',black:'Black',color:'Colour',
   name_ar:'Name (Arabic)',name_en:'Name (English)',desc_ar:'Description (Arabic)',desc_en:'Description (English)',fabric_ar:'Fabric (Arabic)',fabric_en:'Fabric (English)',
   detail_ar:'Detail (Arabic)',detail_en:'Detail (English)',color_ar:'Colour (Arabic)',color_en:'Colour (English)',price:'Price (OMR)',sort:'Order',
   hidden:'Hidden from site',visible:'Visible',hiddenS:'Hidden',images:'Images',imgHint:'At least 3. The first is the card image, the second shows on hover.',addImg:'+ Add images',
@@ -343,9 +345,10 @@ function prodRow(p,open){
   const th=safe(p.images?.[0]);
   return `<div class="row ${open?'open':''}" data-pid="${esc(p.id||'__new')}"><div class="rh prh">${th?`<img class="th" src="${esc(th)}" alt="">`:`<span class="th"></span>`}
     <span class="pinfo"><div class="t1">${esc((L==='ar'?p.name_ar:p.name_en)||t('newP'))}</div><div class="t2">${t(p.kind)} · ${t(p.color_group)} · ${omr(p.price_omr)}</div>
-      ${p.hidden?`<span class="st hidden" style="margin-top:6px"><i></i>${t('hiddenS')}</span>`:`<span class="st paid" style="margin-top:6px"><i></i>${t('visible')}</span>`}</span>
+      ${p.hidden?`<span class="st hidden" style="margin-top:6px"><i></i>${t('hiddenS')}</span>`:`<span class="st paid" style="margin-top:6px"><i></i>${t('visible')}</span>`}${p.sold_out?` <span class="st soldout" style="margin-top:6px"><i></i>${t('soldOutS')}</span>`:''}</span>
     ${p.__new?'':`<span class="pacts">
       <button type="button" class="pill" data-act="edit">✎ ${t('edit')}</button>
+      <button type="button" class="pill" data-act="sold">${p.sold_out?'✓ '+t('inStock'):'⦸ '+t('soldOut')}</button>
       <button type="button" class="pill" data-act="hide">${p.hidden?'👁 '+t('show'):'⊘ '+t('hide')}</button>
       <button type="button" class="pill danger" data-act="del">🗑 ${t('del')}</button></span>`}</div>
    <div class="rb"><form class="f">
@@ -363,15 +366,20 @@ function prodRow(p,open){
     <label>${t('color_ar')}<input name="color_ar" value="${esc(p.color_ar)}"></label><label>${t('color_en')}<input name="color_en" dir="ltr" value="${esc(p.color_en)}"></label>
     <div class="full"><label>${t('images')}</label><div class="imgs" data-imgs></div><p class="hint" data-ih>${t('imgHint')}</p></div>
     <div class="full sw"><button type="button" class="tg ${p.hidden?'on':''}" data-hid></button><span>${t('hidden')}</span></div>
+    <div class="full sw" style="margin-top:6px"><button type="button" class="tg ${p.sold_out?'on':''}" data-sold></button><span>${t('soldOut')}</span></div>
     <div class="full acts"><button class="btn" type="submit">${t('save')}</button>${p.__new?`<button class="btn ghost" type="button" data-cancel>${t('cancel')}</button>`:''}</div>
    </form></div></div>`;
 }
 function wire(row,p){
-  const st={images:[...(p.images||[])].filter(safe),hidden:!!p.hidden};
+  const st={images:[...(p.images||[])].filter(safe),hidden:!!p.hidden,sold:!!p.sold_out};
   const box=row.querySelector('[data-imgs]'), form=row.querySelector('form');
   row.querySelector('.pinfo').onclick=()=>row.classList.toggle('open');
   row.querySelector('.th')?.addEventListener('click',()=>row.classList.toggle('open'));
   const ed=row.querySelector('[data-act=edit]'); if(ed) ed.onclick=()=>{row.classList.toggle('open'); if(row.classList.contains('open')) row.scrollIntoView({behavior:'smooth',block:'start'});};
+  const sb2=row.querySelector('[data-act=sold]'); if(sb2) sb2.onclick=async()=>{
+    sb2.disabled=true; const r=await sb.from('products').update({sold_out:!p.sold_out}).eq('id',p.id).select().single(); sb2.disabled=false;
+    if(r.error) return toast(r.error.message); Object.assign(p,r.data); toast(p.sold_out?t('soldDone'):t('stockDone')); renderProducts();
+  };
   const hb=row.querySelector('[data-act=hide]'); if(hb) hb.onclick=async()=>{
     hb.disabled=true; const r=await sb.from('products').update({hidden:!p.hidden}).eq('id',p.id).select().single(); hb.disabled=false;
     if(r.error) return toast(r.error.message); Object.assign(p,r.data); toast(p.hidden?t('hiddenDone'):t('shownDone')); renderProducts();
@@ -405,6 +413,7 @@ function wire(row,p){
   };
   drawImgs();
   row.querySelector('[data-hid]').onclick=e=>{st.hidden=!st.hidden;e.currentTarget.classList.toggle('on',st.hidden);};
+  row.querySelector('[data-sold]').onclick=e=>{st.sold=!st.sold;e.currentTarget.classList.toggle('on',st.sold);};
   const cancel=row.querySelector('[data-cancel]'); if(cancel) cancel.onclick=()=>{delete drafts.__new;row.remove();};
   form.onsubmit=async e=>{
     e.preventDefault();
@@ -412,7 +421,7 @@ function wire(row,p){
     if(st.images.length<3){const ih=row.querySelector('[data-ih]');ih.textContent=t('need3');ih.classList.add('bad');return;}
     const rec={name_ar:fd.name_ar.trim(),name_en:fd.name_en.trim(),kind:fd.kind,color_group:fd.color_group,desc_ar:fd.desc_ar.trim(),desc_en:fd.desc_en.trim(),
       fabric_ar:fd.fabric_ar.trim(),fabric_en:fd.fabric_en.trim(),detail_ar:fd.detail_ar.trim(),detail_en:fd.detail_en.trim(),color_ar:fd.color_ar.trim(),color_en:fd.color_en.trim(),
-      price_omr:fd.price_omr.trim()===''?null:Math.round(parseFloat(fd.price_omr)*1000)/1000,sort_order:parseInt(fd.sort_order)||0,collection_id:fd.collection_id||null,hidden:st.hidden,images:st.images};
+      price_omr:fd.price_omr.trim()===''?null:Math.round(parseFloat(fd.price_omr)*1000)/1000,sort_order:parseInt(fd.sort_order)||0,collection_id:fd.collection_id||null,hidden:st.hidden,sold_out:st.sold,images:st.images};
     if(rec.price_omr!=null&&!(rec.price_omr>=0)) return toast(t('err'));
     const btn=form.querySelector('[type=submit]'); btn.disabled=true;
     let r;

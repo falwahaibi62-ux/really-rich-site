@@ -535,6 +535,11 @@ html[lang=en] .ab-story .tx p.motto{font-family:Cardo,serif;font-style:italic;fo
 .mo-r small{color:var(--muted);font-size:12px}
 .mo-r span:last-child{display:inline-flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
 html[dir=rtl] .mo-r svg{transform:scaleX(-1)}
+.card.so .im img{filter:grayscale(.35) brightness(.8)}
+.sob{position:absolute;top:12px;inset-inline-start:12px;z-index:2;background:rgba(13,13,13,.82);color:#ecebe8;font-size:11px;letter-spacing:.08em;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.so-note{margin-top:12px;font-size:13px;color:var(--soft)}
+.so-note a{color:var(--ink);border-bottom:1px solid var(--line2)}
 /* footer */
 .ft{border-top:1px solid var(--line);margin-top:20px;padding-top:54px;padding-bottom:30px;color:var(--soft)}
 .ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -704,8 +709,8 @@ function toggleWish(id){const i=wish.indexOf(id); if(i<0){wish.push(id);toast(t(
 /* ═════ card ═════ */
 function card(p){
   const im=imgs(p);
-  return `<a class="card fade" href="#/p/${p.id}">
-    <div class="im"><img class="a" loading="lazy" src="${esc(im[0])}" alt="${esc(loc(p,'name'))}">${im[1]?`<img class="b" loading="lazy" src="${esc(im[1])}" alt="">`:''}
+  return `<a class="card fade ${p.sold_out?'so':''}" href="#/p/${p.id}">
+    <div class="im">${p.sold_out?`<span class="sob">${TT('نفدت الكمية','Sold out')}</span>`:''}<img class="a" loading="lazy" src="${esc(im[0])}" alt="${esc(loc(p,'name'))}">${im[1]?`<img class="b" loading="lazy" src="${esc(im[1])}" alt="">`:''}
     <button class="fav ${wish.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="${t('wish')}">${ico.heart}</button></div>
     <div class="meta"><div class="nm">${esc(loc(p,'name'))}</div><div class="pr">${esc(money(p.price_omr))}</div><div class="dots"><i style="background:${SWATCH[p.id]||'#111'}"></i></div></div></a>`;
 }
@@ -771,7 +776,7 @@ function vProduct(id){
         <div class="obtn" id="oBtns" hidden><span>${t('oNum')}</span><div class="qty"><button data-b="-1" aria-label="-">−</button><i id="oBn">3</i><button data-b="1" aria-label="+">+</button></div></div></div>
       <div class="blk opt"><div class="blk-h"><span><b>${t('oNote')}</b></span><small id="oCnt">0/300</small></div>
         <textarea class="onote" id="oNote" maxlength="300" rows="3" placeholder="${t('notePh')}"></textarea></div>
-      <div class="buy" id="buy"><button class="btn full" id="addBtn">${t('add')}</button><button class="favbig ${wish.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="${t('wish')}">${ico.heart}</button></div>
+      <div class="buy" id="buy"><button class="btn full" id="addBtn" ${p.sold_out?'disabled':''}>${p.sold_out?TT('نفدت الكمية','Sold out'):t('add')}</button><button class="favbig ${wish.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="${t('wish')}">${ico.heart}</button></div>
       <div class="perks"><div>${ic.tailor}${t('perk1')}</div><div>${ic.gift}${t('perk2')}</div><div>${ic.phone}${t('perk3')}</div></div>
       <div class="acc">
         <details open><summary>${t('details')}</summary><div class="ac"><dl><dt>${t('fabric')}</dt><dd>${esc(loc(p,'fabric'))}</dd><dt>${t('detail')}</dt><dd>${esc(loc(p,'detail'))}</dd><dt>${t('colour')}</dt><dd>${esc(loc(p,'color'))}</dd><dt>${t('sku')}</dt><dd dir="ltr" style="text-align:start">RR-${esc(p.id.toUpperCase())}</dd></dl></div></details>
@@ -782,7 +787,7 @@ function vProduct(id){
     ${(r=>r.length?`<div class="pdp-revs">${revSection(r,TT('آراء العميلات في هذه القطعة','Reviews of this piece'))}</div>`:'')(REVS.filter(r=>r.product_id===p.id))}
     <div class="more-h"><span class="eyebrow">Really Rich</span><h3>${t('more')}</h3></div>
     <div class="rowscroll">${sib.map(card).join('')}</div></div>
-    <div class="sbar" id="sbar"><div class="nm"><b>${esc(loc(p,'name'))}</b><span>${esc(money(p.price_omr))}</span></div><button class="btn" id="addBtn2">${t('add')}</button></div>`;
+    <div class="sbar" id="sbar"><div class="nm"><b>${esc(loc(p,'name'))}</b><span>${esc(money(p.price_omr))}</span></div><button class="btn" id="addBtn2" ${p.sold_out?'disabled':''}>${p.sold_out?TT('نفدت','Sold out'):t('add')}</button></div>`;
   // gallery
   let cur=0; const track=$('track'), mob=()=>innerWidth<=900;
   const go=i=>{cur=(i+n)%n;
@@ -805,7 +810,9 @@ function vProduct(id){
   app.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{opt.closure=b.dataset.cl;app.querySelectorAll('[data-cl]').forEach(x=>x.classList.toggle('on',x===b));$('oBtns').hidden=opt.closure!=='buttons';});
   app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{opt.buttons=Math.max(1,Math.min(12,opt.buttons+(+b.dataset.b)));$('oBn').textContent=opt.buttons;});
   $('oNote').oninput=e=>{opt.note=e.target.value.slice(0,300);$('oCnt').textContent=opt.note.length+'/300';};
-  const add=()=>{
+  if(p.sold_out){ const wa=(CONTACT.whatsapp||'').replace(/[^\d]/g,''); const b=$('buy');
+    b.insertAdjacentHTML('afterend',`<p class="so-note">${TT('هذه القطعة غير متوفرة حالياً.','This piece is currently unavailable.')}${wa?` <a href="https://wa.me/${wa}?text=${encodeURIComponent(TT('مرحباً، أرغب بمعرفة موعد توفر قطعة: ','Hello, I would like to know when this piece is back: ')+loc(p,'name'))}" target="_blank" rel="noopener">${TT('اسألي عن موعد توفرها','Ask when it is back')}</a>`:''}</p>`); }
+  const add=()=>{ if(p.sold_out) return;
     let ok=true,bad='';
     for(const k of ['L','W','S']){ if(meas[k]==='')continue; const v=+meas[k],[a,b]=RANGE[unit][k]; if(!(v>=a&&v<=b)){ok=false;bad=`${t({L:'len',W:'wid',S:'slv'}[k])}: ${a}–${b} ${unit}`;app.querySelector(`[data-l="${k}"]`).classList.add('bad');} }
     if(!ok){ app.querySelector('.meas').scrollIntoView({behavior:'smooth',block:'center'}); return toast(`${t('bad')} — ${bad}`); }
@@ -1130,7 +1137,7 @@ function sizeGuide(){
 
 /* ═════ bag ═════ */
 let step2=false;
-function totals(){let total=0,missing=false;bag.forEach(c=>{const p=byId(c.id);if(!p||p.price_omr==null)missing=true;else total+=p.price_omr*c.qty;});return{total,missing};}
+function totals(){let total=0,missing=false;bag.forEach(c=>{const p=byId(c.id);if(!p||p.price_omr==null||p.sold_out)missing=true;else total+=p.price_omr*c.qty;});return{total,missing};}
 function openBag(){step2=false;renderBag();openD('bag');}
 function renderBag(){
   $('bagT').textContent=t('bag'); bag=bag.filter(c=>byId(c.id));
@@ -1138,7 +1145,7 @@ function renderBag(){
   const tt=totals();
   $('bagB').innerHTML=bag.map((c,i)=>{const p=byId(c.id);const m=[c.length,c.width,c.sleeve].some(Boolean)?`${[c.length||'–',c.width||'–',c.sleeve||'–'].join(' / ')} ${c.unit}`:t('measLater');
     const o=c.options; const ol=o?[t('c_'+o.cut),o.closure==='buttons'?`${t('cl_btn')} · ${o.buttons}`:t('cl_open')].join(' · '):'';
-    return `<div class="ci"><img src="${esc(imgs(p)[0])}" alt=""><div><b>${esc(loc(p,'name'))}</b><span>${esc(m)}</span>${ol?`<span>${esc(ol)}</span>`:''}${o&&o.note?`<span class="cn">${esc(o.note)}</span>`:''}<span>${esc(money(p.price_omr))}</span>
+    return `<div class="ci"><img src="${esc(imgs(p)[0])}" alt=""><div><b>${esc(loc(p,'name'))}</b><span>${esc(m)}</span>${ol?`<span>${esc(ol)}</span>`:''}${o&&o.note?`<span class="cn">${esc(o.note)}</span>`:''}<span>${p.sold_out?`<b style="color:#e3a59d;font-weight:400">${TT('نفدت الكمية — احذفيها من الحقيبة','Sold out — please remove it')}</b>`:esc(money(p.price_omr))}</span>
     <div class="qty"><button data-q="${i}" data-d="-1">−</button><i>${c.qty}</i><button data-q="${i}" data-d="1">+</button></div></div><button class="rm" data-rm="${i}">${t('remove')}</button></div>`;}).join('')
     +(step2?`<div class="form"><input id="fN" placeholder="${t('name')}" autocomplete="name"><input id="fP" placeholder="${t('phone')}" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:${L==='ar'?'right':'left'}"><input id="fC" placeholder="${t('city')}"><textarea id="fA" placeholder="${t('addr')}"></textarea>
       <label class="consent"><input type="checkbox" id="fOk"><span>${TT('أوافق على <a href="#/page/terms">الشروط والأحكام</a> و<a href="#/page/privacy">سياسة الخصوصية</a> و<a href="#/page/returns">سياسة الاستبدال والإرجاع</a>.','I agree to the <a href="#/page/terms">terms</a>, the <a href="#/page/privacy">privacy policy</a> and the <a href="#/page/returns">returns policy</a>.')}</span></label></div>`:'');
