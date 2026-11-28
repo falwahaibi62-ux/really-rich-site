@@ -510,6 +510,24 @@ html[lang=en] .ab-story .tx p.motto{font-family:Cardo,serif;font-style:italic;fo
 @media (max-width:600px){.colgrid,.colgrid.home{grid-template-columns:1fr}}
 @media (max-width:900px){.colcard{aspect-ratio:4/4.4}.ab-story{grid-template-columns:1fr}.ab-vals{grid-template-columns:1fr}.colhero{min-height:38vh}}
 
+
+.page.pol .cap{color:var(--muted)}
+.page.pol h1{margin:8px 0 6px}
+.page.pol .upd{color:var(--muted);font-size:12.5px;margin-bottom:26px}
+.page.pol h2{font-weight:400;font-size:18px;margin:28px 0 10px;color:var(--ink)}
+.page.pol p,.page.pol li{color:var(--soft);line-height:2;font-size:15px}
+.page.pol ul{padding-inline-start:20px;margin:6px 0}
+.page.pol li{margin:2px 0}
+.page.pol .pc a{color:var(--ink);border-bottom:1px solid var(--line2)}
+.pol-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.pol-nav a{border:1px solid var(--line2);border-radius:var(--r);padding:8px 16px;font-size:13px;color:var(--soft)}
+.pol-nav a:hover{border-color:var(--pearl);color:var(--ink)}
+.ft .fc{margin-top:12px;font-size:12.5px;line-height:1.9}
+.ft .fc a{color:var(--soft)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--soft);line-height:1.8;padding:6px 2px}
+.consent input{width:18px!important;height:18px;margin-top:3px;flex:none;accent-color:#ecebe8}
+.consent a{color:var(--ink);text-decoration:underline}
+.consent.bad span{color:#e3a59d}
 /* footer */
 .ft{border-top:1px solid var(--line);margin-top:20px;padding-top:54px;padding-bottom:30px;color:var(--soft)}
 .ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
@@ -799,7 +817,33 @@ function vWish(){
   app.innerHTML=`<div class="wrap"><div class="lst-top"><h1>${t('wish')}<span class="cnt">${list.length} ${t('pieces')}</span></h1></div>
     ${list.length?`<div class="grid" style="--cols:${innerWidth<=900?2:4}">${list.map(card).join('')}</div>`:`<div class="empty">${t('wishEmpty')}</div>`}</div>`;
 }
+function contactHTML(){
+  const c=CONTACT||{}, wa=(c.whatsapp||'').replace(/[^\d]/g,''), out=[];
+  if(wa) out.push(`${TT('واتساب','WhatsApp')}: <a href="https://wa.me/${wa}" target="_blank" rel="noopener" dir="ltr">+${wa}</a>`);
+  if(c.email&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email)) out.push(`${TT('البريد','Email')}: <a href="mailto:${esc(c.email)}" dir="ltr">${esc(c.email)}</a>`);
+  if(c.instagram) out.push(`Instagram: <a href="https://instagram.com/${esc(c.instagram.replace(/^@/,''))}" target="_blank" rel="noopener" dir="ltr">@${esc(c.instagram.replace(/^@/,''))}</a>`);
+  return out.join('<br>');
+}
+function polMd(src){
+  const lines=String(src||'').replace(/\r/g,'').split('\n'); let html='', ul=false, para=[];
+  const flush=()=>{if(para.length){html+=`<p>${para.join(' ')}</p>`;para=[];} if(ul){html+='</ul>';ul=false;}};
+  for(const raw of lines){const l=raw.trim();
+    if(!l){flush();continue;}
+    if(l==='{contact}'){flush();const c=contactHTML(); if(c) html+=`<p class="pc">${c}</p>`; else html=html.replace(/<h2>[^<]*<\/h2>$/,''); continue;}
+    if(l.startsWith('## ')){flush();html+=`<h2>${esc(l.slice(3))}</h2>`;continue;}
+    if(l.startsWith('- ')){if(para.length){html+=`<p>${para.join(' ')}</p>`;para=[];} if(!ul){html+='<ul>';ul=true;} html+=`<li>${esc(l.slice(2))}</li>`;continue;}
+    if(ul){html+='</ul>';ul=false;} para.push(esc(l));}
+  flush(); return html;
+}
+const POL_SLUGS=['delivery','tailoring','returns','privacy','terms'];
 function vPage(slug){
+  const pp=POL&&POL[slug]&&POL[slug][L];
+  if(pp){
+    const upd=POL.updated?new Date(POL.updated+'T00:00:00').toLocaleDateString(L==='ar'?'ar-OM':'en-GB',{year:'numeric',month:'long',day:'numeric'}):'';
+    app.innerHTML=`<div class="wrap"><article class="page pol fade"><span class="cap">Really Rich</span><h1>${esc(pp.title)}</h1>${upd?`<p class="upd">${TT('آخر تحديث','Last updated')}: ${upd}</p>`:''}${polMd(pp.body)}
+      <nav class="pol-nav">${POL_SLUGS.filter(k=>POL[k]&&k!==slug).map(k=>`<a href="#/page/${k}">${esc(POL[k][L]?.title||'')}</a>`).join('')}</nav></article></div>`;
+    return;
+  }
   const pg=PAGES[slug]; if(!pg) return vHome();
   const [h,body]=pg[L];
   app.innerHTML=`<div class="wrap"><article class="page fade"><h1>${h}</h1>${body}</article></div>`;
@@ -926,14 +970,19 @@ function vInfo(){
 }
 
 /* ═════ collections · reviews · about ═════ */
-let COLS=[], REVS=[], ABOUT=null;
+let COLS=[], REVS=[], ABOUT=null, POL=null, CONTACT={};
 const TT=(ar,en)=>L==='ar'?ar:en;
 const MEDIA_ANY=/^https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/media\/[\w.\/-]+$/;
 async function loadExtra(){
   const h={headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}};
   const g=async u=>{try{const r=await fetch(`${SB_URL}/rest/v1/${u}`,h);return r.ok?await r.json():[];}catch(e){return [];}};
-  const [c,r,a]=await Promise.all([g('collections?select=*&hidden=eq.false&order=sort_order'),g('reviews?select=*&published=eq.true&order=sort_order,created_at.desc&limit=30'),g('site_settings?select=value&key=eq.about')]);
+  const sj=async()=>{try{const r=await fetch('policies.json');return r.ok?await r.json():null;}catch(e){return null;}};
+  const [c,r,a,ss,def]=await Promise.all([g('collections?select=*&hidden=eq.false&order=sort_order'),g('reviews?select=*&published=eq.true&order=sort_order,created_at.desc&limit=30'),g('site_settings?select=value&key=eq.about'),g('site_settings?select=key,value&key=in.(policies,contact)'),sj()]);
   COLS=Array.isArray(c)?c:[]; REVS=Array.isArray(r)?r:[]; ABOUT=a?.[0]?.value||null;
+  const S=Object.fromEntries((Array.isArray(ss)?ss:[]).map(x=>[x.key,x.value]));
+  POL=S.policies&&S.policies.privacy?S.policies:def; CONTACT=S.contact||{};
+  if(location.hash.startsWith('#/page/')&&typeof route==='function') route();
+  if(typeof renderChrome==='function'&&document.getElementById('ft')) renderChrome();
 }
 const colItems=id=>ALL.filter(p=>p.collection_id===id);
 const colCover=c=>MEDIA_ANY.test(c.cover||'')?c.cover:(colItems(c.id)[0]?imgs(colItems(c.id)[0])[0]:'');
@@ -1025,7 +1074,7 @@ function renderMenu(){
   $('menuT').textContent=t('menu');
   $('menuB').innerHTML=['new','abaya','mukhawar','black','color'].map(f=>`<a href="#/c/${f}">${t(f)}<small>${(n=>f==='mukhawar'&&!n?t('soonS'):n)(ALL.filter(p=>match(p,f)).length)}</small></a>`).join('')
    +(COLS.length?`<a href="#/collections">${TT('المجموعات','Collections')}<small>${COLS.length}</small></a>`:'')+`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>
-     <h6 class="cap">${t('help')}</h6><div class="sub"><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/returns">${t('returns')}</a><a id="mGuide">${t('sizeP')}</a></div>
+     <h6 class="cap">${t('help')}</h6><div class="sub"><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/tailoring">${TT('التفصيل والمقاسات','Tailoring & measurements')}</a><a href="#/page/returns">${t('returns')}</a><a id="mGuide">${t('sizeP')}</a></div>
      <h6 class="cap">${t('company')}</h6><div class="sub"><a href="#/about">${t('about')}</a><a href="#/collections">${TT('المجموعات','Collections')}</a></div>`;
   $('mGuide').onclick=()=>{closeAll();sizeGuide();};
 }
@@ -1076,19 +1125,21 @@ function renderBag(){
     const o=c.options; const ol=o?[t('c_'+o.cut),o.closure==='buttons'?`${t('cl_btn')} · ${o.buttons}`:t('cl_open')].join(' · '):'';
     return `<div class="ci"><img src="${esc(imgs(p)[0])}" alt=""><div><b>${esc(loc(p,'name'))}</b><span>${esc(m)}</span>${ol?`<span>${esc(ol)}</span>`:''}${o&&o.note?`<span class="cn">${esc(o.note)}</span>`:''}<span>${esc(money(p.price_omr))}</span>
     <div class="qty"><button data-q="${i}" data-d="-1">−</button><i>${c.qty}</i><button data-q="${i}" data-d="1">+</button></div></div><button class="rm" data-rm="${i}">${t('remove')}</button></div>`;}).join('')
-    +(step2?`<div class="form"><input id="fN" placeholder="${t('name')}" autocomplete="name"><input id="fP" placeholder="${t('phone')}" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:${L==='ar'?'right':'left'}"><input id="fC" placeholder="${t('city')}"><textarea id="fA" placeholder="${t('addr')}"></textarea></div>`:'');
+    +(step2?`<div class="form"><input id="fN" placeholder="${t('name')}" autocomplete="name"><input id="fP" placeholder="${t('phone')}" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:${L==='ar'?'right':'left'}"><input id="fC" placeholder="${t('city')}"><textarea id="fA" placeholder="${t('addr')}"></textarea>
+      <label class="consent"><input type="checkbox" id="fOk"><span>${TT('أوافق على <a href="#/page/terms">الشروط والأحكام</a> و<a href="#/page/privacy">سياسة الخصوصية</a> و<a href="#/page/returns">سياسة الاستبدال والإرجاع</a>.','I agree to the <a href="#/page/terms">terms</a>, the <a href="#/page/privacy">privacy policy</a> and the <a href="#/page/returns">returns policy</a>.')}</span></label></div>`:'');
   $('bagB').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const c=bag[+b.dataset.q];c.qty=Math.max(1,Math.min(9,c.qty+ +b.dataset.d));st.set('rr_bag',bag);badges();renderBag();});
   $('bagB').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{bag.splice(+b.dataset.rm,1);st.set('rr_bag',bag);badges();renderBag();});
   $('bagF').innerHTML=`<dl class="tot"><dt class="g">${t('total')}</dt><dd class="g">${tt.missing?'—':money(tt.total)}</dd></dl>`
     +(tt.missing?`<p class="note" style="margin:-4px 0 12px">${t('noPrice')}</p>`:'')
     +(step2?`<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px"><button class="btn ghost" id="bk">${t('back')}</button><button class="btn" id="go" ${tt.missing?'disabled':''}>${t('place')}</button></div>`
            :`<button class="btn full" id="go" ${tt.missing?'disabled':''}>${t('checkout')}</button>`);
-  if(step2){$('bk').onclick=()=>{step2=false;renderBag();};$('go').onclick=placeOrder;}
+  if(step2){$('bk').onclick=()=>{step2=false;renderBag();};$('go').onclick=placeOrder;$('fOk').onchange=e=>e.target.closest('.consent').classList.remove('bad');}
   else $('go').onclick=()=>{step2=true;renderBag();$('bagB').scrollTop=1e5;};
 }
 async function placeOrder(){
   const name=$('fN').value.trim(), phone=$('fP').value.replace(/[^\d+]/g,'');
   if(!name||phone.length<8) return toast(t('req'));
+  if(!$('fOk').checked){ $('fOk').closest('.consent').classList.add('bad'); return toast(TT('يرجى الموافقة على الشروط والسياسات','Please accept the terms and policies')); }
   const go=$('go'); go.disabled=true;
   try{
     const r=await fetch(`${SB_URL}/functions/v1/checkout`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`},
@@ -1104,8 +1155,8 @@ function renderChrome(){
   document.documentElement.lang=L; document.documentElement.dir=L==='ar'?'rtl':'ltr';
   $('langBtn').textContent=L==='ar'?'EN':'ع'; $('ann').textContent=t('ann'); $('q').placeholder=t('search');
   $('ft').innerHTML=`<div class="cols">
-    <div class="brand"><img src="img/rr-mono-light.png" alt="RR"><img class="w" src="img/rr-word-light.png" alt="REALLY RICH"><p>${t('brandP')}</p></div>
-    <div><h6 class="cap">${t('help')}</h6><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}</a><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/returns">${t('returns')}</a><a href="javascript:void 0" onclick="sizeGuide()">${t('sizeP')}</a></div>
+    <div class="brand"><img src="img/rr-mono-light.png" alt="RR"><img class="w" src="img/rr-word-light.png" alt="REALLY RICH"><p>${t('brandP')}</p>${contactHTML()?`<p class="fc">${contactHTML()}</p>`:''}</div>
+    <div><h6 class="cap">${t('help')}</h6><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}</a><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/tailoring">${TT('التفصيل والمقاسات','Tailoring & measurements')}</a><a href="#/page/returns">${t('returns')}</a><a href="javascript:void 0" onclick="sizeGuide()">${t('sizeP')}</a></div>
     <div><h6 class="cap">${t('company')}</h6><a href="#/page/about">${t('about')}</a><a href="show.html">${t('show')}</a><a href="#/c/all">${t('all')}</a></div>
     <div><h6 class="cap">${t('legal')}</h6><a href="#/page/privacy">${t('privacy')}</a><a href="#/page/terms">${t('terms')}</a><a href="admin.html">${L==='ar'?'الإدارة':'Admin'}</a></div></div>
     <div class="bot"><span>© ${new Date().getFullYear()} Really Rich — ${t('rights')}</span><span>Muscat · Sultanate of Oman</span></div>`;
