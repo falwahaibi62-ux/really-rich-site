@@ -21,7 +21,7 @@
 }
 html[lang=ar]{--ui:'Tajawal','Jost',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;overflow:hidden}
+html,body{height:100%;background:#0d0d0d;color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
 img{display:block;max-width:100%}
@@ -135,6 +135,23 @@ html[dir=rtl] .tot dd{text-align:left}
 .foot-links img{width:auto;height:28px}
 
 
+
+/* first paint: brand cover until the film (or runway) is ready — no flash */
+body.ready:not(.has-film),body.ready.runway{background:var(--bg)}
+.cover{position:fixed;inset:0;z-index:80;background:radial-gradient(ellipse at 50% 45%,#1c1b1a 0,#0d0d0d 62%);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility 0s .6s}
+.cover img{height:54px;width:auto;animation:cvP 1.6s ease-in-out infinite}
+@keyframes cvP{50%{opacity:.45}}
+body.ready .cover{opacity:0;visibility:hidden}
+.film video{opacity:0;transition:opacity .6s var(--ease)}
+.film video.on{opacity:1}
+/* back button */
+.back{position:fixed;top:16px;inset-inline-start:18px;z-index:31;height:38px;padding:0 16px 0 12px;border-radius:999px;background:#0d0d0d;color:#ecebe8;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;text-decoration:none;border:1px solid #2a2a2a;transition:background .25s,border-color .25s}
+html[dir=rtl] .back{padding:0 12px 0 16px}
+.back:hover{border-color:#5a5856}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+html[dir=rtl] .back svg{transform:scaleX(-1)}
+@media (max-width:760px){.back{top:10px;inset-inline-start:12px;height:36px}.top{padding-inline-start:118px}}
+
 /* ── real show video (set from admin) ── */
 .film{position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 45%,#1c1b1a 0,#0d0d0d 62%);display:none;place-items:center;--top:84px;--bot:100px}
 .film video{display:block;width:min(calc(100vw - 32px),calc((100vh - var(--top) - var(--bot)) * var(--fr,.5625)),760px);height:auto;aspect-ratio:var(--far,9/16);object-fit:cover;border-radius:18px;border:1px solid #2a2a2a;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#111;margin-top:calc((var(--top) - var(--bot)) / 2)}
@@ -182,7 +199,8 @@ body.has-film.runway .fctl .snd{display:none}
 </head>
 <body>
 
-<a class="foot-links" href="index.html" aria-label="Home"><img src="img/rr-mono.png" alt="RR"></a>
+<div class="cover" aria-hidden="true"><img src="img/rr-mono.png" alt=""></div>
+<a class="back" id="back" href="index.html"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span id="backT">رجوع</span></a>
 
 <header class="top">
   <button class="ic lang" id="lang" aria-label="Language">EN</button>
@@ -383,6 +401,7 @@ function setLang(l){
   L=l; store.set('rr_lang',l);
   document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
   document.title=l==='ar'?'REALLY RICH — إلهام':'REALLY RICH — Inspire';
+  if($('backT')) $('backT').textContent=l==='ar'?'رجوع':'Back';
   $('lang').textContent=l==='ar'?'EN':'ع';
   renderNav(); if(ALL.length) build(); renderCartBadge();
   if(cur&&$('pSheet').classList.contains('on')) openProduct(cur);
@@ -524,7 +543,14 @@ $('mode').onclick=()=>{
   else{playing=false; clearInterval(timer); v.play().catch(()=>{});}
   filmLabels();
 };
-setLang(L); load(); loadFilm();
+const ready=()=>document.body.classList.add('ready');
+setTimeout(ready,4000);
+setLang(L); load(); loadFilm().then(()=>{
+  if(!hasFilm) return ready();
+  const v=$('filmV'), show=()=>{v.classList.add('on');ready();};
+  if(v.readyState>=2) show(); else { v.addEventListener('loadeddata',show,{once:true}); v.addEventListener('error',ready,{once:true}); }
+});
+$('back').onclick=e=>{ try{ if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){ e.preventDefault(); history.back(); } }catch(_){} };
 </script>
 </body>
 </html>
