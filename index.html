@@ -48,6 +48,19 @@ html[lang=ar] .ann{letter-spacing:0;font-size:12.5px}
 .hb .n:empty{display:none}
 .lg{font-size:11.5px;font-weight:500;letter-spacing:.08em;width:auto;padding:0 10px;border-radius:var(--r)}
 .logo{display:flex;flex-direction:column;align-items:center;gap:6px}
+/* logo shine: a soft light passes across the graphite letters every few seconds */
+.lgi{position:relative;display:block;line-height:0}
+.lgi::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.08) 44%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.08) 56%,transparent 62%);
+  background-size:300% 100%;background-repeat:no-repeat;background-position:120% 0;
+  -webkit-mask:var(--lg) center/100% 100% no-repeat;mask:var(--lg) center/100% 100% no-repeat;
+  animation:lgShine 7s cubic-bezier(.45,.05,.25,1) 1.6s infinite}
+.lgm{--lg:url(img/rr-mono-graphite.png)}
+.lgw{--lg:url(img/rr-word-graphite.png)}
+.lgw::after{animation-delay:1.85s}
+@keyframes lgShine{0%{background-position:120% 0}22%{background-position:-20% 0}100%{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.lgi::after{animation:none;opacity:0}}
+
 .logo .m{height:32px;width:auto}
 .logo .w{height:10.5px;width:auto}
 
@@ -632,7 +645,7 @@ html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
     <button class="hb" id="mBtn" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <button class="hb" id="sBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   </div>
-  <a class="logo" href="#/" aria-label="Really Rich"><img class="m" src="img/rr-mono-graphite.png" alt="RR"><img class="w" src="img/rr-word-graphite.png" alt="REALLY RICH"></a>
+  <a class="logo" href="#/" aria-label="Really Rich"><span class="lgi lgm"><img class="m" src="img/rr-mono-graphite.png" alt="RR"></span><span class="lgi lgw"><img class="w" src="img/rr-word-graphite.png" alt="REALLY RICH"></span></a>
   <div class="side end">
     <button class="hb lg" id="langBtn">EN</button>
     <a class="hb wl" href="#/wish" aria-label="Wishlist"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="n" id="wN"></span></a>
