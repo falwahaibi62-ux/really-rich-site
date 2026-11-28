@@ -7,7 +7,8 @@
 <meta name="description" content="Really Rich — abayas & mukhawar tailored to measure, Muscat. عبايات ومخاوير مفصّلة على مقاسك، مسقط.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="icon" href="img/favicon.png">
-<link rel="preload" as="image" href="https://oknmwidtmmnsegluvvru.supabase.co/storage/v1/object/public/media/site/hero-inspire-2.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-gold-wide.jpg" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-gold-src.jpg" media="(max-width:900px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tajawal:wght@300;400;500&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -73,19 +74,24 @@ html[dir=rtl] .drawer.end{transform:translateX(-100%)}
 .hero.ld img.hi{opacity:1}
 .hero img.hi{color:transparent}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 22%,transparent 58%,rgba(0,0,0,.55) 100%)}
-@media (min-width:901px){.hero::after{background:none}}
-.hero img.hi{object-position:70% 55%}
+.hero{background:#030303}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 0,transparent 52%,rgba(13,13,13,.8) 84%,#0d0d0d 100%)}
+.hero img.hi{object-position:50% 12%}
 @media (min-width:901px){
-  .hero.ld .txt{color:#1a1613}
-  .hero.ld p.motto{color:#1a1613!important}
-  .hero.ld .go{border-bottom-color:rgba(26,22,19,.7)!important}
-  .hero .txt,.hero p.motto,.hero .go{transition:color .8s,border-color .8s}
+  .hero img.hi{object-position:100% 30%}
+  .hero::after{background:linear-gradient(90deg,#030303 0,rgba(3,3,3,.5) 28%,transparent 50%),linear-gradient(180deg,transparent 72%,#0d0d0d 100%)}
 }
 @media (max-width:900px){
-  .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.32) 0,transparent 16%,transparent 58%,rgba(10,8,6,.62) 100%)}
-  .hero p.motto{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .hero picture{height:76%;bottom:auto}
+  .hero img.hi{object-position:50% 30%}
+  .hero::after{background:linear-gradient(180deg,transparent 0,transparent 46%,rgba(3,3,3,.92) 66%,#030303 72%,#0d0d0d 100%)}
+  .hero .txt{bottom:clamp(26px,5vh,50px)}
 }
+/* ivory text + a whisper of gold, matched to the gold-sculpture hero */
+.hero{--ivory:#efe6d6;--gold:#c9a45c}
+.hero .txt,.hero p.motto{color:var(--ivory)!important}
+.hero p.motto{text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.hero .orn i{background:linear-gradient(90deg,transparent,rgba(201,164,92,.75))!important}
 .hero .txt{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,90px);text-align:center;z-index:2;color:#fff;padding:0 20px}
 @media (min-width:901px){.hero .txt{left:4%;right:auto;width:46%;bottom:auto;top:50%;transform:translateY(-50%)}}
 .hero h2{font-family:Cardo,serif;font-weight:400;font-size:clamp(34px,5.2vw,68px);letter-spacing:.06em;line-height:1.05}
@@ -102,12 +108,13 @@ html[lang=en] .hero p.motto{font-style:italic;letter-spacing:.04em}
 .hero .sub.en{font-family:Cardo,serif;font-style:italic;font-size:17px;letter-spacing:.14em}
 .hero .sub.ar{font-family:'Aref Ruqaa',serif;font-size:24px}
 .hero .links{margin-top:24px!important}
-@media (min-width:901px){.hero.ld .ey,.hero.ld .orn{color:#6b5f55}.hero.ld .sub{color:#3a322c}.hero .ey,.hero .orn,.hero .sub{transition:color .8s}}
+.hero .ey{color:rgba(239,230,214,.6)!important}.hero .orn{color:var(--gold)!important}.hero .sub{color:rgba(239,230,214,.82)!important}
 @media (max-width:900px){.hero .ey{font-size:9.5px;letter-spacing:.4em;margin-bottom:10px}.hero .orn i{width:50px}.hero .sub.en{font-size:15px}}
 .hero .hero-hit{position:absolute;inset:0;z-index:1}
 .hero .links{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:20px}
 @media (min-width:901px){.hero .links{align-items:center}}
-.hero .go{display:inline-block;margin-top:0;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.8)}
+.hero .go{display:inline-block;margin-top:0;padding-bottom:4px;color:var(--ivory);border-bottom:1px solid rgba(239,230,214,.5);transition:color .4s,border-color .4s}
+.hero .go:hover{color:var(--gold);border-bottom-color:var(--gold)}
 .hero img{transform:scale(1.04);transition:transform 2.4s var(--ease)}
 .hero.in img{transform:none}
 
@@ -754,7 +761,7 @@ const app=$('app');
 function vHome(){
   document.body.classList.add('over');
   const heroes=[['hero-1','','h1s','#/c/all']];
-  app.innerHTML=heroes.map(([img,h,s,href],i)=>`<div class="hero"><a class="hero-hit" href="${href}" aria-label="${t('discover')}"></a><img class="hi" src="https://oknmwidtmmnsegluvvru.supabase.co/storage/v1/object/public/media/site/hero-inspire-2.jpg" alt="Really Rich" fetchpriority="high" onload="this.parentNode.classList.add('ld')">
+  app.innerHTML=heroes.map(([img,h,s,href],i)=>`<div class="hero"><a class="hero-hit" href="${href}" aria-label="${t('discover')}"></a><picture><source media="(min-width:901px)" srcset="img/hero-gold-wide.jpg"><img class="hi" src="img/hero-gold-src.jpg" alt="Really Rich — gold sculpture blazer abaya" fetchpriority="high" onload="this.closest('.hero').classList.add('ld')"></picture>
      <div class="txt">${h?`<h2>${t(h)}</h2>`:''}<span class="ey">REALLY RICH · MUSCAT</span><p class="motto">${L==='ar'?'الجودة تميّزنا':'Quality sets us apart'}</p><span class="orn"><i></i>◆<i></i></span><span class="sub ${L==='ar'?'en':'ar'}">${L==='ar'?'Quality sets us apart':'الجودة تميّزنا'}</span><div class="links"><a class="go cap" href="${href}">${t('discover')}</a><a class="go cap" href="show.html">${t('show')}</a></div></div></div>`).join('')
    +`<section class="sec wrap"><div class="sec-h"><h3>${t('featured')}</h3><a class="link cap" href="#/c/all">${t('viewAll')}</a></div><div class="rowscroll">${ALL.map(card).join('')}</div></section>
      <section class="story"><div class="ph"><img loading="lazy" src="img/hang-embroidered.webp" alt=""></div><div class="tx"><span class="cap" style="color:var(--muted)">Really Rich</span><h4>${t('story1')}</h4><p>${t('story1p')}</p><a class="btn ghost" style="align-self:flex-start" href="#/c/all">${t('discover')}</a></div></section>
@@ -1260,7 +1267,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual';
   // keep the brand splash on screen for at least 1 s, and let the hero image arrive behind it
   const hi=document.querySelector('.hero img');
   const ready=hi&&!hi.complete?new Promise(r=>{hi.addEventListener('load',r);hi.addEventListener('error',r);setTimeout(r,2500);}):Promise.resolve();
-  if(hi&&hi.complete&&hi.naturalWidth) hi.parentNode.classList.add('ld');
+  if(hi&&hi.complete&&hi.naturalWidth) hi.closest('.hero').classList.add('ld');
   await Promise.all([ready,new Promise(r=>setTimeout(r,Math.max(0,1000-(performance.now()-t0))))]);
   const sp=$('splash'); sp.classList.add('out'); setTimeout(()=>sp.remove(),600);
 })();
