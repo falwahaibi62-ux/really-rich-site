@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REALLY RICH — عرض الأزياء</title>
+<meta name="description" content="Really Rich — abayas & mukhawar, Muscat. عبايات ومخاوير، مسقط.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Cardo;src:url(fonts/Cardo.woff) format('woff');font-display:swap}
+:root{
+  --bg:#cbb7ae; --ink:#151312; --soft:#3c3532; --muted:#6d625d;
+  --pill:#efe8e4; --pill-ink:#151312; --gold:#b48a3c; --gold-2:#d8b766;
+  --sheet:#f6f2ef; --line:#e1d8d3;
+  --r-pill:999px; --r-card:22px;
+  --ui:'Jost','Tajawal',system-ui,sans-serif;
+  --ease:cubic-bezier(.5,.05,.2,1);
+  --walk:1.25s;
+}
+html[lang=ar]{--ui:'Tajawal','Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+
+/* ── Floating nav ── */
+.top{position:fixed;inset:14px 0 auto;display:flex;justify-content:center;align-items:center;gap:10px;z-index:30;pointer-events:none;padding:0 12px}
+.top>*{pointer-events:auto}
+.ic{width:36px;height:36px;border-radius:50%;background:var(--pill);display:grid;place-items:center;position:relative;transition:transform .25s}
+.ic:hover{transform:translateY(-1px)}
+.ic svg{width:17px;height:17px;stroke:var(--pill-ink);fill:none;stroke-width:1.6}
+.ic .n{position:absolute;top:-4px;inset-inline-end:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--ink);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;padding:0 4px}
+.ic .n:empty{display:none}
+.lang{width:auto;padding:0 13px;font-size:12px;font-weight:600;letter-spacing:.04em}
+.nav{display:flex;background:var(--pill);border-radius:var(--r-pill);padding:4px;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{padding:7px 16px;border-radius:var(--r-pill);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s}
+html[lang=ar] .nav button{letter-spacing:0;font-size:13px}
+.nav button.on{background:var(--ink);color:#fff}
+
+/* ── Runway stage ── */
+.stage{position:fixed;inset:0;overflow:hidden;touch-action:pan-y}
+.model{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;
+  transition:transform var(--walk) var(--ease),opacity var(--walk) var(--ease),filter var(--walk);cursor:pointer}
+.model img{height:100%;width:auto;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 18px rgba(40,25,20,.18))}
+.model .tag{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);white-space:nowrap;text-align:center;opacity:0;transition:opacity .35s;font-size:12px;letter-spacing:.04em}
+.model .tag b{display:block;font-weight:600;font-size:13px}
+.model:not(.front):hover .tag{opacity:1}
+.model.gone{pointer-events:none}
+
+.mark{position:fixed;left:50%;bottom:clamp(14px,3.2vh,30px);transform:translateX(-50%);text-align:center;z-index:5;pointer-events:none}
+.mark .w{font-family:Cardo,serif;font-size:clamp(26px,3.4vw,40px);letter-spacing:.12em;color:var(--ink);line-height:1}
+.mark .s{font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--soft);margin-top:7px;font-family:'Jost',sans-serif}
+
+.hint{position:fixed;bottom:clamp(16px,3.4vh,32px);inset-inline-start:clamp(16px,3vw,36px);z-index:6;display:flex;gap:8px}
+.hint button{width:40px;height:40px;border-radius:50%;background:rgba(239,232,228,.75);display:grid;place-items:center;backdrop-filter:blur(6px)}
+.hint svg{width:16px;height:16px;stroke:var(--ink);stroke-width:1.7;fill:none}
+html[dir=rtl] .hint svg{transform:scaleX(-1)}
+.now{position:fixed;bottom:clamp(16px,3.4vh,32px);inset-inline-end:clamp(16px,3vw,36px);z-index:6;text-align:end;cursor:pointer}
+.now .nm{font-family:Cardo,serif;font-size:22px;line-height:1.1}
+html[lang=ar] .now .nm{font-family:'Tajawal',serif;font-weight:700;font-size:19px}
+.now .pr{font-size:13px;color:var(--soft);margin-top:3px}
+.now .count{font-size:11px;letter-spacing:.2em;color:var(--muted);margin-bottom:6px;font-family:'Jost',sans-serif}
+.now .nm,.now .pr{transition:opacity .4s}
+.empty{position:fixed;inset:0;display:none;place-items:center;font-size:15px;color:var(--soft)}
+
+/* ── Sheets (product / cart) ── */
+.veil{position:fixed;inset:0;background:rgba(21,19,18,.28);opacity:0;pointer-events:none;transition:opacity .45s;z-index:40}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:10px;bottom:10px;inset-inline-end:10px;width:min(460px,calc(100vw - 20px));background:var(--sheet);border-radius:var(--r-card);z-index:50;
+  transform:translateX(calc(100% + 20px));transition:transform .55s var(--ease);display:flex;flex-direction:column;overflow:hidden;visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}
+html[dir=rtl] .sheet{transform:translateX(calc(-100% - 20px))}
+.sheet.on{transform:none!important;visibility:visible;transition:transform .55s var(--ease);box-shadow:0 30px 80px rgba(30,20,15,.25)}
+.sh-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 10px}
+.sh-head h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+html[lang=ar] .sh-head h3{letter-spacing:0;font-size:14px}
+.x{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.x svg{width:14px;height:14px;stroke:var(--ink);stroke-width:1.8}
+.sh-body{flex:1;overflow-y:auto;padding:0 18px 18px}
+.sh-foot{padding:14px 18px 18px;border-top:1px solid var(--line);background:var(--sheet)}
+
+.gal{background:linear-gradient(#ddd0c9,#cdbdb5);border-radius:18px;height:min(46vh,420px);display:grid;place-items:center;overflow:hidden;position:relative}
+.gal img{height:94%;width:auto;object-fit:contain;transition:opacity .35s}
+.thumbs{display:flex;gap:8px;margin:10px 0 16px}
+.thumbs button{flex:1;height:70px;border-radius:14px;background:#e6dcd6;display:grid;place-items:center;overflow:hidden;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .25s}
+.thumbs button.on{outline-color:var(--ink)}
+.thumbs img{height:90%;width:auto}
+.pname{font-family:Cardo,'Tajawal',serif;font-size:28px;line-height:1.15}
+html[lang=ar] .pname{font-family:'Tajawal',serif;font-weight:700;font-size:25px}
+.price{font-size:17px;font-weight:600;margin:6px 0 12px}
+.price small{font-weight:400;color:var(--muted);font-size:12px}
+.desc{font-size:14px;line-height:1.75;color:var(--soft)}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0;font-size:13px}
+.specs dt{color:var(--muted)}
+.lbl{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+html[lang=ar] .lbl{letter-spacing:0;font-size:13px}
+.unit{display:flex;background:#fff;border-radius:var(--r-pill);padding:3px}
+.unit button{padding:4px 12px;border-radius:var(--r-pill);font-size:11.5px;font-weight:600}
+.unit button.on{background:var(--ink);color:#fff}
+.meas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.meas label{background:#fff;border-radius:16px;padding:9px 12px;font-size:11px;color:var(--muted);display:block}
+.meas input{width:100%;border:0;outline:0;background:none;font-size:17px;font-weight:600;color:var(--ink);margin-top:2px;direction:ltr;text-align:start}
+.note{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.6}
+.btn{width:100%;height:50px;border-radius:var(--r-pill);background:var(--ink);color:#fff;font-weight:600;font-size:14px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:10px;transition:opacity .25s,transform .2s}
+.btn:active{transform:scale(.99)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.ci{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci .im{height:84px;border-radius:14px;background:#e6dcd6;display:grid;place-items:center;overflow:hidden}
+.ci .im img{height:92%;width:auto}
+.ci b{font-size:14px;font-weight:600;display:block}
+.ci span{font-size:12px;color:var(--muted);display:block;margin-top:3px}
+.ci .rm{font-size:11.5px;color:var(--muted);text-decoration:underline}
+.qty{display:inline-flex;align-items:center;background:#fff;border-radius:var(--r-pill);margin-top:6px}
+.qty button{width:28px;height:28px;font-size:15px}
+.qty i{font-style:normal;min-width:18px;text-align:center;font-size:13px;font-weight:600}
+.tot{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:13.5px;margin-bottom:14px}
+.tot .g{font-weight:700;font-size:16px;padding-top:6px;border-top:1px solid var(--line)}
+.tot dd{text-align:end;direction:ltr}
+html[dir=rtl] .tot dd{text-align:left}
+.form{display:grid;gap:8px;margin-top:14px}
+.form input,.form select,.form textarea{width:100%;border:0;background:#fff;border-radius:16px;padding:13px 14px;font-size:14px;outline:none}
+.form textarea{resize:none;height:70px}
+.ok{text-align:center;padding:40px 10px}
+.ok .num{font-family:Cardo,serif;font-size:26px;margin:10px 0;direction:ltr}
+.empty-cart{color:var(--muted);text-align:center;padding:50px 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--r-pill);font-size:13px;opacity:0;transition:.35s;z-index:60;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot-links{position:fixed;top:22px;inset-inline-start:20px;z-index:31;display:flex;align-items:center;gap:8px}
+.foot-links img{width:auto;height:28px}
+
+@media (max-width:760px){
+  .top{justify-content:space-between;inset:10px 0 auto}
+  .nav{order:3;position:fixed;top:56px;left:12px;right:12px;justify-content:center}
+  .nav button{padding:7px 12px}
+  .foot-links{display:none}
+  .mark{top:104px;bottom:auto}
+  .mark .w{font-size:20px;white-space:nowrap}
+  .mark .s{font-size:9px;margin-top:5px}
+  .now{bottom:22px;inset-inline-end:auto;inset-inline-start:16px;text-align:start;max-width:55vw}
+  .now .nm{font-size:18px}
+  .hint{inset-inline-start:auto;inset-inline-end:16px;bottom:22px}
+  .hint button{width:38px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){:root{--walk:.01s}}
+</style>
+</head>
+<body>
+
+<a class="foot-links" href="index.html" aria-label="Home"><img src="img/rr-mono.png" alt="RR" style="filter:brightness(.55)"></a>
+
+<header class="top">
+  <button class="ic lang" id="lang" aria-label="Language">EN</button>
+  <nav class="nav" id="nav"></nav>
+  <button class="ic" id="cartBtn" aria-label="Cart">
+    <svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+    <span class="n" id="cartN"></span>
+  </button>
+</header>
+
+<main class="stage" id="stage" aria-live="polite"></main>
+<div class="empty" id="empty"></div>
+
+<div class="mark"><div class="w">REALLY RICH</div><div class="s">Muscat · مسقط</div></div>
+<div class="hint">
+  <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="play" aria-label="Pause"><svg viewBox="0 0 24 24" id="playIc"><path d="M9 6v12M15 6v12"/></svg></button>
+  <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div class="now" id="now"><div class="count" id="count"></div><div class="nm" id="nowN"></div><div class="pr" id="nowP"></div></div>
+
+<div class="veil" id="veil"></div>
+
+<aside class="sheet" id="pSheet" aria-hidden="true">
+  <div class="sh-head"><h3 id="pKind"></h3><button class="x" data-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sh-body" id="pBody"></div>
+  <div class="sh-foot"><button class="btn" id="addBtn"></button></div>
+</aside>
+
+<aside class="sheet" id="cSheet" aria-hidden="true">
+  <div class="sh-head"><h3 id="cTitle"></h3><button class="x" data-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sh-body" id="cBody"></div>
+  <div class="sh-foot" id="cFoot"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ───────── Config ───────── */
+const SB_URL='https://oknmwidtmmnsegluvvru.supabase.co';
+const SB_KEY='sb_publishable_08H7h8rrdaif3nJDTA6WCA_-4nKaMpN';
+const VAT=0.05;
+
+/* Offline fallback = same rows as the database (used only if the API is unreachable) */
+const FALLBACK=[
+ ['classic','abaya','black','كلاسيك كريب','Classic Crepe','كريب','Crepe','قصّة مفتوحة وأكمام واسعة','Open front, wide sleeves','أسود','Black','الأساس اليومي: عباية مفتوحة بسيطة من كريب ناعم، تنسدل بخفة واستقامة.','The everyday essential: a clean open abaya in soft crepe that falls straight and light.'],
+ ['embroidered','abaya','black','زهرة الليل','Noir Bloom','كريب','Crepe','تطريز زهري أسود على أسود','Tone-on-tone floral embroidery','أسود','Black','تطريز زهري أسود على الفتحة والأكمام، يظهر فقط عن قرب.','Black floral embroidery along the opening and cuffs, visible only up close.'],
+ ['goldtrim','abaya','black','الخط الذهبي','Gold Line','كريب حريري','Silk crepe','حواف ذهبية رفيعة','Fine gold piping','أسود وذهبي','Black / gold','خط ذهبي رفيع واحد يحدد الأمام والأكمام.','A single fine line of gold traces the front and the sleeves.'],
+ ['kimono','abaya','black','كيمونو كتان','Kimono Linen','كتان','Linen','قصّة كيمونو مع حزام','Kimono cut, tie belt','أسود','Black','قصّة كيمونو مريحة من كتان خفيف، تُربط عند الخصر.','Relaxed kimono cut in breathable linen, tied at the waist.'],
+ ['sand','abaya','color','رمل','Sand','كريب','Crepe','قصّة مفتوحة وأكمام واسعة','Open front, wide sleeves','بيج رملي','Sand beige','القصّة الكلاسيكية بلون رملي دافئ للنهار والسفر.','The classic cut in a warm sand tone for daytime and travel.'],
+ ['organza','abaya','black','أورجانزا بليسيه','Organza Pleat','كريب وأورجانزا','Crepe & organza','أكمام شفافة بليسيه','Sheer pleated sleeves','أسود','Black','أكمام أورجانزا شفافة ولوح أمامي بليسيه للمناسبات المسائية.','Sheer organza sleeves and a pleated front panel for evenings.'],
+ ['mukhawar-noir','mukhawar','black','مخور أسود','Mukhawar Noir','كريب','Crepe','تطريز يدوي ذهبي','Gold hand embroidery','أسود وذهبي','Black / gold','المخور العُماني بالأسود، مع تطريز يدوي ذهبي على الرقبة والأكمام.','The Omani mukhawar in black with gold hand embroidery at the neck and cuffs.'],
+ ['mukhawar-burgundy','mukhawar','color','مخور عنّابي','Mukhawar Burgundy','مخمل','Velvet','تطريز يدوي ذهبي','Gold hand embroidery','عنّابي وذهبي','Burgundy / gold','مخمل عنّابي عميق مع تطريز ذهبي غني، للأعياد والمناسبات.','Deep burgundy velvet with rich gold embroidery, for Eid and occasions.']
+].map((r,i)=>({id:r[0],kind:r[1],color_group:r[2],name_ar:r[3],name_en:r[4],fabric_ar:r[5],fabric_en:r[6],detail_ar:r[7],detail_en:r[8],color_ar:r[9],color_en:r[10],desc_ar:r[11],desc_en:r[12],price_omr:null,sort_order:i,
+  run_image:`img/run-${r[0]}.webp`,images:[`img/${r[0]}.webp`,`img/run-${r[0]}.webp`,`img/${r[0]}-2.webp`,`img/${r[0]}-3.webp`]}));
+
+/* ───────── i18n ───────── */
+const T={
+ ar:{new:'الجديد',abaya:'عبايات',mukhawar:'مخاوير',black:'أسود',color:'ملوّن',all:'الكل',
+     abayaOne:'عباية',mukhawarOne:'مخور',fabric:'القماش',detail:'التفاصيل',colour:'اللون',
+     size:'المقاسات',len:'الطول',wid:'العرض',slv:'الكم',measNote:'نفصّل كل قطعة على مقاسك. اترك الخانات فارغة إذا تبين نتواصل معك للقياس.',
+     add:'أضيفي إلى السلة',soon:'السعر قريباً',vatIncl:'شامل الضريبة',cart:'السلة',emptyCart:'السلة فارغة',
+     sub:'المجموع',vat:'ضريبة القيمة المضافة 5%',total:'الإجمالي',checkout:'إتمام الطلب',name:'الاسم',phone:'رقم الهاتف',city:'الولاية / المدينة',addr:'العنوان وملاحظات التوصيل',
+     place:'تأكيد الطلب',back:'رجوع',remove:'إزالة',added:'أُضيفت إلى السلة',
+     done:'تم استلام طلبك',doneSub:'رقم الفاتورة — سنتواصل معك لتأكيد الدفع والتوصيل.',
+     noPrice:'بعض القطع بدون سعر بعد — لا يمكن إتمام الطلب حالياً.',req:'الرجاء تعبئة الاسم والهاتف',err:'تعذّر إرسال الطلب، حاولي مرة أخرى',
+     empty:'لا توجد قطع في هذا القسم',of:'من',omr:'ر.ع.'},
+ en:{new:'New',abaya:'Abayas',mukhawar:'Mukhawar',black:'Black',color:'Colour',all:'All',
+     abayaOne:'Abaya',mukhawarOne:'Mukhawar',fabric:'Fabric',detail:'Detail',colour:'Colour',
+     size:'Measurements',len:'Length',wid:'Width',slv:'Sleeve',measNote:'Every piece is tailored to you. Leave blank and we will contact you to measure.',
+     add:'Add to bag',soon:'Price coming soon',vatIncl:'VAT incl.',cart:'Bag',emptyCart:'Your bag is empty',
+     sub:'Subtotal',vat:'VAT 5%',total:'Total',checkout:'Checkout',name:'Full name',phone:'Phone',city:'Wilayat / city',addr:'Address & delivery notes',
+     place:'Place order',back:'Back',remove:'Remove',added:'Added to bag',
+     done:'Order received',doneSub:'Invoice number — we will contact you to confirm payment and delivery.',
+     noPrice:'Some pieces have no price yet — checkout is not available.',req:'Please enter your name and phone',err:'Could not send the order, please try again',
+     empty:'No pieces in this edit',of:'of',omr:'OMR'}
+};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let L=store.get('rr_lang','ar');
+const t=k=>T[L][k];
+const loc=(p,f)=>p[f+'_'+L]||p[f+'_'+(L==='ar'?'en':'ar')]||'';
+const money=v=>v==null?t('soon'):(L==='ar'?`${(+v).toFixed(3)} ${t('omr')}`:`${t('omr')} ${(+v).toFixed(3)}`);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeImg=u=>/^(img\/[\w.-]+|https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/products\/[\w./-]+)$/.test(u||'')?u:'';
+const $=id=>document.getElementById(id);
+
+/* ───────── Data ───────── */
+let ALL=[], LIST=[], filter='new';
+const FILTERS=['new','abaya','mukhawar','black','color'];
+async function load(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/products?select=*&hidden=eq.false&order=sort_order`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});
+    if(!r.ok) throw 0;
+    const d=await r.json(); if(!Array.isArray(d)||!d.length) throw 0;
+    ALL=d;
+  }catch(e){ ALL=FALLBACK; }
+  ALL=ALL.map(p=>({...p,run:safeImg(p.run_image)||safeImg(p.images?.[0]),images:(p.images||[]).map(safeImg).filter(Boolean)}));
+  applyFilter();
+}
+function applyFilter(){
+  LIST=ALL.filter(p=>filter==='new'||(filter==='abaya'||filter==='mukhawar'?p.kind===filter:p.color_group===filter));
+  head=0; build();
+}
+
+/* ───────── Runway (perspective procession) ───────── */
+const stage=$('stage');
+let head=0, els=[], playing=true, timer=null;
+function geo(){
+  const W=innerWidth,H=innerHeight,mob=W<760;
+  return {W,H,mob,
+    vis:mob?4:6,
+    r:mob?.66:.72,                  // depth ratio per slot
+    h0:H*(mob?.64:.9),              // front model height
+    feet0:H*(mob?.86:.985),         // front model feet y
+    vy:H*(mob?.42:.47),              // vanishing point y
+    x0:W*(mob?.24:.13),             // front model centre x
+    vx:W*(mob?1.02:.985)};          // vanishing point x
+}
+function slotXf(k,g){ // k may be -1 (walked out) or g.vis (waiting at the back)
+  const f=Math.pow(g.r,k);
+  const h=g.h0*f, feet=g.vy+(g.feet0-g.vy)*f, cx=g.vx-(g.vx-g.x0)*f;
+  return {h,top:feet-h,cx,z:100-k};
+}
+function place(el,k,g,instant){
+  const s=slotXf(k,g), w=s.h*el._ar;
+  if(instant) el.style.transition='none';
+  el.style.height=s.h+'px'; el.style.width=w+'px';
+  // RTL: mirror the procession so it walks toward the reading start
+  const x=(L==='ar')?(g.W-s.cx-w/2):(s.cx-w/2);
+  el.style.transform=`translate(${x}px,${s.top}px)`;
+  el.style.zIndex=s.z;
+  el.style.opacity=(k<0||k>=g.vis)?0:(k===g.vis-1?.55:1);
+  el.style.filter=k>0?`saturate(${1-k*.06}) brightness(${1+k*.025})`:'none';
+  el.classList.toggle('front',k===0);
+  el.classList.toggle('gone',k<0||k>=g.vis);
+  if(instant){el.offsetHeight; el.style.transition='';}
+}
+function makeEl(p){
+  const el=document.createElement('div');
+  el.className='model'; el._p=p; el._ar=.39;
+  el.innerHTML=`<img alt="${esc(loc(p,'name'))}" src="${esc(p.run)}"><div class="tag"><b>${esc(loc(p,'name'))}</b>${esc(money(p.price_omr))}</div>`;
+  const img=el.firstChild;
+  img.onload=()=>{el._ar=img.naturalWidth/img.naturalHeight; layout(true);};
+  el.onclick=()=>openProduct(p);
+  return el;
+}
+function build(){
+  stage.innerHTML=''; els=[];
+  $('empty').style.display=LIST.length?'none':'grid'; $('empty').textContent=t('empty');
+  LIST.forEach(p=>{const el=makeEl(p); stage.appendChild(el); els.push(el);});
+  layout(true); restart();
+}
+function caption(){
+  if(!LIST.length){$('now').style.display='none';return;} $('now').style.display='';
+  const p=LIST[head%LIST.length];
+  $('count').textContent=`${String(head%LIST.length+1).padStart(2,'0')} ${t('of')} ${String(LIST.length).padStart(2,'0')}`;
+  $('nowN').textContent=loc(p,'name'); $('nowP').textContent=money(p.price_omr);
+}
+$('now').onclick=()=>LIST.length&&openProduct(LIST[head%LIST.length]);
+function slotOf(i){const n=LIST.length; return ((i-head)%n+n)%n;}
+function layout(instant){
+  if(!LIST.length) return; const g=geo();
+  els.forEach((el,i)=>place(el,slotOf(i),g,instant));
+  caption();
+}
+function step(dir){
+  const n=LIST.length; if(n<2) return; const g=geo();
+  if(dir>0){
+    const out=els[head%n];               // front model walks off
+    place(out,-1,g,false);
+    head=(head+1)%n;
+    setTimeout(()=>{place(out,g.vis,g,true); layout(false);},parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--walk'))*1000);
+    els.forEach((el,i)=>{if(el!==out) place(el,slotOf(i),g,false);});
+    caption();
+  }else{
+    head=(head-1+n)%n;
+    const back=els[head]; place(back,-1,g,true);
+    requestAnimationFrame(()=>layout(false));
+    caption();
+  }
+}
+function restart(){clearInterval(timer); if(playing&&LIST.length>1) timer=setInterval(()=>{if(!document.hidden&&!sheetOpen())step(1)},3600);}
+$('next').onclick=()=>{step(L==='ar'?-1:1);restart();};
+$('prev').onclick=()=>{step(L==='ar'?1:-1);restart();};
+$('play').onclick=()=>{playing=!playing;$('playIc').innerHTML=playing?'<path d="M9 6v12M15 6v12"/>':'<path d="M8 5l11 7-11 7z"/>';restart();};
+let wheelLock=0;
+stage.addEventListener('wheel',e=>{if(Date.now()<wheelLock)return; wheelLock=Date.now()+900; step(e.deltaY>0?1:-1); restart();},{passive:true});
+let tx=null; stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+stage.addEventListener('touchend',e=>{if(tx==null)return; const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>40){step((d<0)===(L!=='ar')?1:-1);restart();} tx=null;});
+addEventListener('keydown',e=>{if(sheetOpen()){if(e.key==='Escape')closeSheets();return;} if(e.key==='ArrowRight'){step(L==='ar'?-1:1);restart();} if(e.key==='ArrowLeft'){step(L==='ar'?1:-1);restart();}});
+addEventListener('resize',()=>layout(true));
+
+/* ───────── Nav / language ───────── */
+function renderNav(){
+  $('nav').innerHTML=FILTERS.map(f=>`<button data-f="${f}" class="${f===filter?'on':''}">${t(f)}</button>`).join('');
+  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderNav();applyFilter();});
+}
+function setLang(l){
+  L=l; store.set('rr_lang',l);
+  document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  document.title=l==='ar'?'REALLY RICH — عرض الأزياء':'REALLY RICH — The Show';
+  $('lang').textContent=l==='ar'?'EN':'ع';
+  renderNav(); if(ALL.length) build(); renderCartBadge();
+  if(cur&&$('pSheet').classList.contains('on')) openProduct(cur);
+  if($('cSheet').classList.contains('on')) renderCart();
+}
+$('lang').onclick=()=>setLang(L==='ar'?'en':'ar');
+
+/* ───────── Sheets ───────── */
+const sheetOpen=()=>$('pSheet').classList.contains('on')||$('cSheet').classList.contains('on');
+function openSheet(id){closeSheets(true); $(id).classList.add('on'); $(id).setAttribute('aria-hidden','false'); $('veil').classList.add('on');}
+function closeSheets(keepVeil){['pSheet','cSheet'].forEach(i=>{$(i).classList.remove('on');$(i).setAttribute('aria-hidden','true');}); if(!keepVeil)$('veil').classList.remove('on');}
+$('veil').onclick=()=>closeSheets();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeSheets());
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800);}
+
+/* ───────── Product ───────── */
+let cur=null, unit=store.get('rr_unit','in'), meas={L:'',W:'',S:''};
+const RANGE={cm:{L:[110,170],W:[38,80],S:[40,80]},in:{L:[43,67],W:[15,31],S:[16,31]}};
+function openProduct(p){
+  cur=p; meas={L:'',W:'',S:''};
+  $('pKind').textContent=p.kind==='mukhawar'?t('mukhawarOne'):t('abayaOne');
+  const imgs=p.images.length?p.images:[p.run];
+  $('pBody').innerHTML=`
+    <div class="gal"><img id="gMain" src="${esc(imgs[0])}" alt=""></div>
+    <div class="thumbs">${imgs.map((u,i)=>`<button data-i="${i}" class="${i?'':'on'}"><img src="${esc(u)}" alt=""></button>`).join('')}</div>
+    <div class="pname">${esc(loc(p,'name'))}</div>
+    <div class="price">${esc(money(p.price_omr))}${p.price_omr!=null?` <small>${t('vatIncl')}</small>`:''}</div>
+    <p class="desc">${esc(loc(p,'desc'))}</p>
+    <dl class="specs"><dt>${t('fabric')}</dt><dd>${esc(loc(p,'fabric'))}</dd><dt>${t('detail')}</dt><dd>${esc(loc(p,'detail'))}</dd><dt>${t('colour')}</dt><dd>${esc(loc(p,'color'))}</dd></dl>
+    <div class="lbl"><span>${t('size')}</span><div class="unit">${['in','cm'].map(u=>`<button data-u="${u}" class="${u===unit?'on':''}">${u==='in'?'inch':'cm'}</button>`).join('')}</div></div>
+    <div class="meas">${[['L','len'],['W','wid'],['S','slv']].map(([k,n])=>`<label>${t(n)}<input inputmode="decimal" data-m="${k}" placeholder="${RANGE[unit][k].join('–')}"></label>`).join('')}</div>
+    <p class="note">${t('measNote')}</p>`;
+  $('pBody').querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{
+    $('pBody').querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x===b));
+    const m=$('gMain'); m.style.opacity=0; setTimeout(()=>{m.src=imgs[+b.dataset.i]; m.style.opacity=1;},180);
+  });
+  $('pBody').querySelectorAll('.unit button').forEach(b=>b.onclick=()=>{unit=b.dataset.u;store.set('rr_unit',unit);openProductKeep();});
+  $('pBody').querySelectorAll('[data-m]').forEach(i=>{i.value=meas[i.dataset.m]; i.oninput=()=>{meas[i.dataset.m]=i.value.replace(/[^\d.]/g,'');}});
+  $('addBtn').textContent=t('add');
+  $('addBtn').onclick=()=>addToCart(p);
+  $('pBody').scrollTop=0;
+  openSheet('pSheet');
+}
+function openProductKeep(){const m={...meas}; openProduct(cur); meas=m; $('pBody').querySelectorAll('[data-m]').forEach(i=>i.value=meas[i.dataset.m]);}
+function measOk(){
+  for(const k of ['L','W','S']){ if(meas[k]==='')continue; const v=+meas[k],[a,b]=RANGE[unit][k]; if(!(v>=a&&v<=b)) return false; }
+  return true;
+}
+
+/* ───────── Cart ───────── */
+let cart=store.get('rr_cart',[]);
+const byId=id=>ALL.find(p=>p.id===id);
+function saveCart(){store.set('rr_cart',cart); renderCartBadge();}
+function renderCartBadge(){$('cartN').textContent=cart.reduce((a,c)=>a+c.qty,0)||'';}
+function addToCart(p){
+  if(!measOk()){toast(L==='ar'?'المقاس خارج النطاق':'Measurement out of range');return;}
+  const key=[p.id,unit,meas.L,meas.W,meas.S].join('|');
+  const ex=cart.find(c=>c.key===key);
+  if(ex) ex.qty++; else cart.push({key,id:p.id,qty:1,unit,length:meas.L||null,width:meas.W||null,sleeve:meas.S||null});
+  saveCart(); toast(t('added')); closeSheets();
+}
+function totals(){
+  let sub=0,missing=false;
+  cart.forEach(c=>{const p=byId(c.id); if(!p||p.price_omr==null) missing=true; else sub+=p.price_omr*c.qty;});
+  // prices are VAT-inclusive; show the VAT portion
+  const vat=sub-sub/(1+VAT);
+  return {sub,vat,total:sub,missing};
+}
+let step2=false;
+function renderCart(){
+  $('cTitle').textContent=t('cart');
+  cart=cart.filter(c=>byId(c.id));
+  if(!cart.length){$('cBody').innerHTML=`<div class="empty-cart">${t('emptyCart')}</div>`;$('cFoot').innerHTML='';step2=false;return;}
+  const tt=totals();
+  $('cBody').innerHTML=cart.map((c,i)=>{const p=byId(c.id);const m=[c.length,c.width,c.sleeve].some(Boolean)?`${[c.length||'–',c.width||'–',c.sleeve||'–'].join(' / ')} ${c.unit}`:(L==='ar'?'القياس لاحقاً':'Measure later');
+    return `<div class="ci"><div class="im"><img src="${esc(p.images[0]||p.run)}" alt=""></div>
+      <div><b>${esc(loc(p,'name'))}</b><span>${esc(m)}</span><span>${esc(money(p.price_omr))}</span>
+      <div class="qty"><button data-q="${i}" data-d="-1">−</button><i>${c.qty}</i><button data-q="${i}" data-d="1">+</button></div></div>
+      <button class="rm" data-rm="${i}">${t('remove')}</button></div>`;}).join('')
+    +`<dl class="tot" style="margin-top:16px"><dt>${t('sub')}</dt><dd>${tt.missing?'—':money(tt.sub)}</dd><dt>${t('vat')}</dt><dd>${tt.missing?'—':money(tt.vat)}</dd><dt class="g">${t('total')}</dt><dd class="g">${tt.missing?'—':money(tt.total)}</dd></dl>`
+    +(tt.missing?`<p class="note">${t('noPrice')}</p>`:'')
+    +(step2?`<div class="form"><input id="fName" placeholder="${t('name')}" autocomplete="name"><input id="fPhone" placeholder="${t('phone')}" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:${L==='ar'?'right':'left'}"><input id="fCity" placeholder="${t('city')}"><textarea id="fAddr" placeholder="${t('addr')}"></textarea></div>`:'');
+  $('cBody').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const c=cart[+b.dataset.q];c.qty=Math.max(1,Math.min(9,c.qty+ +b.dataset.d));saveCart();renderCart();});
+  $('cBody').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);saveCart();renderCart();});
+  $('cFoot').innerHTML=step2
+    ?`<div class="row2"><button class="btn ghost" id="bk">${t('back')}</button><button class="btn" id="go" ${tt.missing?'disabled':''}>${t('place')}</button></div>`
+    :`<button class="btn" id="go" ${tt.missing?'disabled':''}>${t('checkout')}</button>`;
+  if(step2){$('bk').onclick=()=>{step2=false;renderCart();}; $('go').onclick=placeOrder;}
+  else $('go').onclick=()=>{step2=true;renderCart();$('cBody').scrollTop=1e5;};
+}
+async function placeOrder(){
+  const name=$('fName').value.trim(), phone=$('fPhone').value.replace(/[^\d+]/g,'');
+  if(!name||phone.length<8){toast(t('req'));return;}
+  const go=$('go'); go.disabled=true;
+  try{
+    const r=await fetch(`${SB_URL}/functions/v1/checkout`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`},
+      body:JSON.stringify({customer:{name,phone,city:$('fCity').value.trim(),address:$('fAddr').value.trim()},lang:L,
+        items:cart.map(c=>({id:c.id,qty:c.qty,unit:c.unit,length:c.length,width:c.width,sleeve:c.sleeve}))})});
+    const d=await r.json(); if(!r.ok||!d.invoice_no) throw 0;
+    cart=[]; saveCart(); step2=false;
+    $('cBody').innerHTML=`<div class="ok"><div style="font-size:15px;font-weight:600">${t('done')}</div><div class="num">${esc(d.invoice_no)}</div><p class="note">${t('doneSub')}</p><p class="price">${esc(money(d.total_omr))}</p></div>`;
+    $('cFoot').innerHTML='';
+  }catch(e){toast(t('err')); go.disabled=false;}
+}
+$('cartBtn').onclick=()=>{step2=false;renderCart();openSheet('cSheet');};
+
+/* ───────── Boot ───────── */
+setLang(L); load();
+</script>
+</body>
+</html>

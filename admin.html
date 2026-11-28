@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>REALLY RICH — الإدارة</title>
+<link rel="icon" href="img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#0d0d0d;--bg2:#141414;--bg3:#1b1b1b;--line:#262626;--line2:#333;--ink:#ecebe8;--soft:#c9c6c1;--muted:#8d8a85;--ok:#7fa88a;--warn:#c9a46a;--bad:#b9675e;--r:999px;--rc:18px;
+  --ui:'Tajawal','Jost',system-ui,sans-serif;--ease:cubic-bezier(.4,.1,.2,1)}
+html[lang=en]{--ui:'Jost','Tajawal',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:var(--ui);font-weight:300;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px clamp(12px,3vw,32px);background:rgba(13,13,13,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{height:26px}
+.brand span{font-size:12px;color:var(--muted);letter-spacing:.12em}
+.tabs{display:flex;border:1px solid var(--line2);border-radius:var(--r);padding:3px}
+.tabs button{padding:7px 16px;border-radius:var(--r);font-size:13.5px;color:var(--soft)}
+.tabs button.on{background:var(--ink);color:#0d0d0d}
+.pill{height:36px;padding:0 14px;border-radius:var(--r);border:1px solid var(--line2);font-size:12.5px;color:var(--soft);display:inline-flex;align-items:center;gap:6px}
+main{max-width:980px;margin:0 auto;padding:18px clamp(12px,3vw,32px) 80px}
+h1{font-weight:300;font-size:24px;margin:6px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1 small{font-size:13px;color:var(--muted)}
+.btn{height:44px;padding:0 22px;border-radius:var(--r);background:var(--ink);color:#0d0d0d;font-weight:400;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.sm{height:36px;padding:0 16px;font-size:13px}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.chip{height:32px;padding:0 13px;border-radius:var(--r);border:1px solid var(--line2);font-size:12.5px;color:var(--soft);white-space:nowrap}
+.chip.on{background:var(--ink);color:#0d0d0d;border-color:var(--ink)}
+
+/* compact rows that expand on tap */
+.list{display:grid;gap:8px}
+.row{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rc);overflow:hidden;transition:border-color .3s}
+.row.open{border-color:var(--line2)}
+.rh{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 14px;cursor:pointer;width:100%;text-align:start}
+.rh .th{width:40px;height:52px;border-radius:8px;object-fit:cover;background:var(--bg3)}
+.rh .t1{font-size:14.5px;font-weight:400}
+.rh .t2{font-size:12px;color:var(--muted);margin-top:3px}
+.rh .amt{font-size:13.5px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.rh .chev{transition:transform .3s;color:var(--muted)}
+.row.open .chev{transform:rotate(180deg)}
+.rb{display:none;padding:4px 14px 16px;border-top:1px solid var(--line)}
+.row.open .rb{display:block}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:4px 10px;border-radius:var(--r);background:var(--bg3);color:var(--soft);white-space:nowrap}
+.st i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.st.pending i{background:var(--warn)} .st.paid i,.st.delivered i{background:var(--ok)} .st.cancelled i,.st.refunded i{background:var(--bad)} .st.in_tailoring i,.st.shipped i{background:#8aa4c9}
+.st.hidden i{background:var(--bad)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13.5px;margin:12px 0}
+.kv dt{color:var(--muted)}
+.items{border-top:1px solid var(--line);margin-top:8px}
+.it{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.it img{width:44px;height:58px;border-radius:6px;object-fit:cover}
+.it span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+select.sel{height:38px;border-radius:var(--r);background:var(--bg3);border:1px solid var(--line2);padding:0 14px;font-size:13px;color:var(--ink)}
+
+/* forms */
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.f .full{grid-column:1/-1}
+.f label{display:block;font-size:12px;color:var(--muted)}
+.f input,.f textarea,.f select{width:100%;margin-top:5px;background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:11px 13px;font-size:14px;outline:none}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:#a8a6a2}
+.f textarea{height:84px;resize:vertical;line-height:1.7}
+.f input[dir=ltr]{text-align:start}
+.sw{display:flex;align-items:center;gap:10px;font-size:13.5px;margin-top:22px}
+.tg{width:42px;height:24px;border-radius:12px;background:var(--line2);position:relative;transition:.25s;flex:none}
+.tg::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:.25s}
+html[dir=rtl] .tg::after{left:auto;right:3px}
+.tg.on{background:var(--bad)}
+.tg.on::after{transform:translateX(18px)}
+html[dir=rtl] .tg.on::after{transform:translateX(-18px)}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+.im{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--bg3);border:1px solid var(--line)}
+.im img{width:100%;height:100%;object-fit:cover}
+.im .n{position:absolute;top:6px;inset-inline-start:6px;font-size:10.5px;background:rgba(0,0,0,.6);padding:2px 7px;border-radius:9px}
+.im .x{position:absolute;bottom:6px;display:flex;gap:4px;inset-inline-end:6px}
+.im .x button{width:26px;height:26px;border-radius:50%;background:rgba(13,13,13,.75);display:grid;place-items:center;font-size:13px}
+.add{aspect-ratio:3/4;border-radius:10px;border:1px dashed var(--line2);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--muted);cursor:pointer;padding:8px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.hint.bad{color:var(--bad)}
+
+/* auth */
+.auth{max-width:380px;margin:12vh auto 0;padding:0 18px;text-align:center}
+.auth img.m{height:46px;margin:0 auto 14px;display:block}
+.auth p{color:var(--muted);font-size:13.5px;margin:6px 0 22px;line-height:1.7}
+.auth .f{grid-template-columns:1fr;text-align:start}
+.auth .btn{width:100%;margin-top:14px}
+.link{font-size:13px;color:var(--muted);text-decoration:underline;margin-top:14px;display:inline-block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:#0d0d0d;padding:10px 18px;border-radius:var(--r);font-size:13px;opacity:0;transition:.3s;z-index:90;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.empty{color:var(--muted);text-align:center;padding:50px 0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rc);padding:12px 14px}
+.stat b{display:block;font-size:20px;font-weight:400;direction:ltr;text-align:start}
+.stat span{font-size:12px;color:var(--muted)}
+@media (max-width:640px){
+  .f{grid-template-columns:1fr}
+  .rh{grid-template-columns:auto 1fr auto;}
+  .rh .amt{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .brand span{display:none}
+  .top{padding:10px}
+  .top .site{display:none}
+  .tabs button{padding:6px 12px;font-size:13px}
+  .pill{padding:0 11px}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+<script>
+const SB_URL='https://oknmwidtmmnsegluvvru.supabase.co', SB_KEY='sb_publishable_08H7h8rrdaif3nJDTA6WCA_-4nKaMpN';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const BUCKET='products', PUB=`${SB_URL}/storage/v1/object/public/${BUCKET}/`;
+const $=id=>document.getElementById(id), root=$('root');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=(()=>{try{return localStorage.getItem('rr_admin_lang')||'ar'}catch(e){return 'ar'}})();
+const T={
+ ar:{admin:'الإدارة',login:'تسجيل الدخول',loginP:'للمدير فقط.',email:'الإيميل',pass:'كلمة المرور',enter:'دخول',signup:'أول مرة؟ أنشئ حساب المدير',signupBtn:'إنشاء الحساب',haveAcc:'عندي حساب — دخول',
+  checkMail:'أرسلنا رابط تأكيد إلى إيميلك. افتحه ثم ارجع وسجّل الدخول.',notAdmin:'هذا الحساب ليس مديراً.',logout:'خروج',orders:'الطلبات',products:'المنتجات',site:'الموقع',
+  all:'الكل',pending:'جديد',paid:'مدفوع',in_tailoring:'قيد التفصيل',shipped:'تم الشحن',delivered:'تم التسليم',cancelled:'ملغي',refunded:'مسترجع',
+  invoice:'الفاتورة',customer:'الزبونة',phone:'الهاتف',city:'المدينة',address:'العنوان',date:'التاريخ',subtotal:'قبل الضريبة',vat:'الضريبة 5%',total:'الإجمالي',status:'الحالة',save:'حفظ',
+  call:'اتصال',wa:'واتساب',measLater:'القياس لاحقاً',noOrders:'لا توجد طلبات بعد',newOrders:'جديدة',revenue:'المبيعات المدفوعة',count:'كل الطلبات',
+  newP:'قطعة جديدة',id:'المعرّف (إنجليزي بدون مسافات)',kind:'النوع',abaya:'عباية',mukhawar:'مخور',group:'المجموعة',black:'أسود',color:'ملوّن',
+  name_ar:'الاسم بالعربي',name_en:'الاسم بالإنجليزي',desc_ar:'الوصف بالعربي',desc_en:'الوصف بالإنجليزي',fabric_ar:'القماش (عربي)',fabric_en:'القماش (إنجليزي)',
+  detail_ar:'التفصيلة (عربي)',detail_en:'التفصيلة (إنجليزي)',color_ar:'اللون (عربي)',color_en:'اللون (إنجليزي)',price:'السعر بالريال (شامل الضريبة)',sort:'الترتيب',
+  hidden:'مخفية عن الموقع',visible:'ظاهرة',hiddenS:'مخفية',images:'الصور',imgHint:'3 صور على الأقل. الأولى هي صورة البطاقة، والثانية تظهر عند المرور.',addImg:'+ إضافة صور',
+  need3:'يلزم 3 صور على الأقل',uploading:'جاري الرفع…',saved:'تم الحفظ',err:'حدث خطأ',soon:'بدون سعر',idBad:'المعرّف: حروف إنجليزية صغيرة وأرقام و - فقط',idTaken:'المعرّف مستخدم',
+  first:'الأولى',del:'حذف',cancel:'إلغاء'},
+ en:{admin:'Admin',login:'Sign in',loginP:'Admin only.',email:'Email',pass:'Password',enter:'Sign in',signup:'First time? Create the admin account',signupBtn:'Create account',haveAcc:'I have an account — sign in',
+  checkMail:'We sent a confirmation link to your email. Open it, then come back and sign in.',notAdmin:'This account is not an admin.',logout:'Sign out',orders:'Orders',products:'Products',site:'Site',
+  all:'All',pending:'New',paid:'Paid',in_tailoring:'Tailoring',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled',refunded:'Refunded',
+  invoice:'Invoice',customer:'Customer',phone:'Phone',city:'City',address:'Address',date:'Date',subtotal:'Excl. VAT',vat:'VAT 5%',total:'Total',status:'Status',save:'Save',
+  call:'Call',wa:'WhatsApp',measLater:'Measure later',noOrders:'No orders yet',newOrders:'New',revenue:'Paid sales',count:'All orders',
+  newP:'New piece',id:'ID (lowercase, no spaces)',kind:'Type',abaya:'Abaya',mukhawar:'Mukhawar',group:'Group',black:'Black',color:'Colour',
+  name_ar:'Name (Arabic)',name_en:'Name (English)',desc_ar:'Description (Arabic)',desc_en:'Description (English)',fabric_ar:'Fabric (Arabic)',fabric_en:'Fabric (English)',
+  detail_ar:'Detail (Arabic)',detail_en:'Detail (English)',color_ar:'Colour (Arabic)',color_en:'Colour (English)',price:'Price OMR (VAT incl.)',sort:'Order',
+  hidden:'Hidden from site',visible:'Visible',hiddenS:'Hidden',images:'Images',imgHint:'At least 3. The first is the card image, the second shows on hover.',addImg:'+ Add images',
+  need3:'At least 3 images required',uploading:'Uploading…',saved:'Saved',err:'Something went wrong',soon:'No price',idBad:'ID: lowercase letters, digits and - only',idTaken:'ID already used',
+  first:'1st',del:'Delete',cancel:'Cancel'}};
+const t=k=>T[L][k]??k;
+const omr=v=>v==null?t('soon'):`${(+v).toFixed(3)} OMR`;
+const SAFE=/^(img\/[\w.-]+|https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/products\/[\w.\/-]+)$/;
+const safe=u=>SAFE.test(u||'')?u:'';
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2000);}
+function setDir(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.title='REALLY RICH — '+t('admin');}
+const chev='<svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+
+/* ═════ auth ═════ */
+let tab='orders', mode='in';
+async function boot(){
+  setDir();
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) return authView();
+  const {data,error}=await sb.from('admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+  if(error||!data){ authView(t('notAdmin')); return; }
+  shell();
+}
+function authView(msg){
+  root.innerHTML=`<div class="auth"><img class="m" src="img/rr-mono.png" alt="RR"><h1 style="justify-content:center">${t(mode==='in'?'login':'signupBtn')}</h1><p>${esc(msg||t('loginP'))}</p>
+   <form class="f" id="af"><label>${t('email')}<input id="ae" type="email" autocomplete="username" dir="ltr" required></label>
+   <label>${t('pass')}<input id="ap" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" dir="ltr" minlength="8" required></label>
+   <button class="btn" type="submit">${t(mode==='in'?'enter':'signupBtn')}</button></form>
+   <a class="link" href="javascript:void 0" id="sw">${t(mode==='in'?'signup':'haveAcc')}</a>
+   <div style="margin-top:22px"><button class="pill" id="lng">${L==='ar'?'English':'العربية'}</button></div></div>`;
+  $('sw').onclick=()=>{mode=mode==='in'?'up':'in';authView();};
+  $('lng').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('rr_admin_lang',L)}catch(e){};setDir();authView();};
+  if(msg&&msg===t('notAdmin')) sb.auth.signOut();
+  $('af').onsubmit=async e=>{
+    e.preventDefault(); const email=$('ae').value.trim(), password=$('ap').value;
+    const btn=e.target.querySelector('button'); btn.disabled=true;
+    const r= mode==='in' ? await sb.auth.signInWithPassword({email,password})
+                         : await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}});
+    btn.disabled=false;
+    if(r.error) return toast(r.error.message);
+    if(mode==='up'&&!r.data.session){ mode='in'; return authView(t('checkMail')); }
+    boot();
+  };
+}
+sb.auth.onAuthStateChange((ev)=>{ if(ev==='SIGNED_OUT') authView(); });
+
+/* ═════ shell ═════ */
+function shell(){
+  root.innerHTML=`<header class="top"><div class="brand"><img src="img/rr-mono.png" alt="RR"><span>${t('admin').toUpperCase()}</span></div>
+    <div class="tabs"><button data-t="orders" class="${tab==='orders'?'on':''}">${t('orders')}</button><button data-t="products" class="${tab==='products'?'on':''}">${t('products')}</button></div>
+    <div style="display:flex;gap:6px"><a class="pill site" href="index.html" target="_blank">${t('site')}</a><button class="pill" id="lng">${L==='ar'?'EN':'ع'}</button><button class="pill" id="out">${t('logout')}</button></div></header><main id="main"></main>`;
+  root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;shell();});
+  $('out').onclick=()=>sb.auth.signOut();
+  $('lng').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('rr_admin_lang',L)}catch(e){};setDir();shell();};
+  tab==='orders'?ordersView():productsView();
+}
+
+/* ═════ orders ═════ */
+const STATUSES=['pending','paid','in_tailoring','shipped','delivered','cancelled','refunded'];
+let oFilter='all', ORD=[], PRODS=[];
+async function ordersView(){
+  const m=$('main'); m.innerHTML=`<div class="empty">…</div>`;
+  const [o,p]=await Promise.all([
+    sb.from('orders').select('*,customers(name,phone,city),order_items(*)').order('created_at',{ascending:false}).limit(300),
+    sb.from('products').select('id,name_ar,name_en,images')]);
+  if(o.error) return m.innerHTML=`<div class="empty">${esc(o.error.message)}</div>`;
+  ORD=o.data; PRODS=p.data||[]; renderOrders();
+}
+function renderOrders(){
+  const m=$('main'), list=ORD.filter(x=>oFilter==='all'||x.status===oFilter);
+  const paid=ORD.filter(x=>['paid','in_tailoring','shipped','delivered'].includes(x.status)).reduce((a,x)=>a+ +x.total_omr,0);
+  m.innerHTML=`<div class="stats"><div class="stat"><b>${ORD.filter(x=>x.status==='pending').length}</b><span>${t('newOrders')}</span></div>
+     <div class="stat"><b>${ORD.length}</b><span>${t('count')}</span></div><div class="stat" style="grid-column:span 2"><b>${paid.toFixed(3)} OMR</b><span>${t('revenue')}</span></div></div>
+    <div class="chips">${['all',...STATUSES].map(s=>`<button class="chip ${s===oFilter?'on':''}" data-f="${s}">${t(s)}${s!=='all'?` · ${ORD.filter(x=>x.status===s).length}`:''}</button>`).join('')}</div>
+    <div class="list">${list.map(orderRow).join('')||`<div class="empty">${t('noOrders')}</div>`}</div>`;
+  m.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{oFilter=b.dataset.f;renderOrders();});
+  m.querySelectorAll('.rh').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+  m.querySelectorAll('[data-save]').forEach(b=>b.onclick=async()=>{
+    const id=+b.dataset.save, status=m.querySelector(`[data-st="${id}"]`).value;
+    const patch={status}; if(status==='paid') patch.paid_at=new Date().toISOString();
+    const {error}=await sb.from('orders').update(patch).eq('id',id);
+    if(error) return toast(error.message);
+    Object.assign(ORD.find(x=>x.id===id),patch); toast(t('saved')); renderOrders();
+  });
+}
+function orderRow(o){
+  const c=o.customers||{}, d=new Date(o.created_at), ph=(c.phone||'').replace(/[^\d]/g,''), wa=ph.length===8?'968'+ph:ph;
+  const prodName=id=>{const p=PRODS.find(x=>x.id===id);return p?(L==='ar'?p.name_ar:p.name_en):id;};
+  const prodImg=id=>{const p=PRODS.find(x=>x.id===id);return safe(p?.images?.[0])||`img/card-${id}.webp`;};
+  return `<div class="row"><button class="rh"><span class="st ${o.status}"><i></i>${t(o.status)}</span>
+     <span><div class="t1">${esc(c.name||'—')}</div><div class="t2" dir="ltr" style="text-align:start">${esc(o.invoice_no)} · ${d.toLocaleDateString(L==='ar'?'ar-OM':'en-GB')}</div></span>
+     <span class="amt">${(+o.total_omr).toFixed(3)} OMR</span>${chev}</button>
+   <div class="rb"><dl class="kv"><dt>${t('phone')}</dt><dd dir="ltr" style="text-align:start">${esc(c.phone||'')}</dd><dt>${t('city')}</dt><dd>${esc(c.city||o.shipping_address?.city||'—')}</dd>
+     <dt>${t('address')}</dt><dd>${esc(o.shipping_address?.address||'—')}</dd><dt>${t('date')}</dt><dd>${d.toLocaleString(L==='ar'?'ar-OM':'en-GB')}</dd>
+     <dt>${t('subtotal')}</dt><dd dir="ltr" style="text-align:start">${(+o.subtotal_omr).toFixed(3)}</dd><dt>${t('vat')}</dt><dd dir="ltr" style="text-align:start">${(+o.vat_omr).toFixed(3)}</dd><dt>${t('total')}</dt><dd dir="ltr" style="text-align:start"><b style="font-weight:500">${(+o.total_omr).toFixed(3)} OMR</b></dd></dl>
+    <div class="items">${(o.order_items||[]).map(it=>`<div class="it"><img src="${esc(prodImg(it.product_id))}" alt=""><div>${esc(prodName(it.product_id))} × ${it.qty}
+       <span dir="ltr" style="text-align:start">${[it.length,it.width,it.sleeve].some(v=>v!=null)?`L ${it.length??'–'} / W ${it.width??'–'} / S ${it.sleeve??'–'} ${it.unit}`:t('measLater')}</span></div><span dir="ltr">${(+it.unit_price_omr).toFixed(3)}</span></div>`).join('')}</div>
+    <div class="acts"><select class="sel" data-st="${o.id}">${STATUSES.map(s=>`<option value="${s}" ${s===o.status?'selected':''}>${t(s)}</option>`).join('')}</select>
+      <button class="btn sm" data-save="${o.id}">${t('save')}</button>
+      ${ph?`<a class="pill" href="tel:${esc(c.phone)}">${t('call')}</a><a class="pill" href="https://wa.me/${wa}" target="_blank" rel="noopener">${t('wa')}</a>`:''}</div></div></div>`;
+}
+
+/* ═════ products ═════ */
+let P=[], drafts={};
+async function productsView(){
+  const m=$('main'); m.innerHTML=`<div class="empty">…</div>`;
+  const {data,error}=await sb.from('products').select('*').order('sort_order');
+  if(error) return m.innerHTML=`<div class="empty">${esc(error.message)}</div>`;
+  P=data; renderProducts();
+}
+function renderProducts(openId){
+  const m=$('main');
+  m.innerHTML=`<h1>${t('products')} <small>${P.length}</small><button class="btn sm" id="newP">${t('newP')}</button></h1><div class="list" id="pl">${P.map(p=>prodRow(p,false)).join('')}</div>`;
+  $('newP').onclick=()=>{
+    if(drafts.__new) return;
+    const p={id:'',kind:'abaya',color_group:'black',name_ar:'',name_en:'',desc_ar:'',desc_en:'',fabric_ar:'',fabric_en:'',detail_ar:'',detail_en:'',color_ar:'',color_en:'',price_omr:null,images:[],run_image:null,sort_order:P.length,hidden:true,__new:true};
+    drafts.__new=p; $('pl').insertAdjacentHTML('afterbegin',prodRow(p,true)); wire($('pl').firstElementChild,p);
+  };
+  m.querySelectorAll('#pl > .row').forEach((r,i)=>wire(r,P[i]));
+  if(openId){const r=m.querySelector(`[data-pid="${openId}"]`); r&&r.classList.add('open');}
+}
+function prodRow(p,open){
+  const th=safe(p.images?.[0]);
+  return `<div class="row ${open?'open':''}" data-pid="${esc(p.id||'__new')}"><button class="rh">${th?`<img class="th" src="${esc(th)}" alt="">`:`<span class="th"></span>`}
+    <span><div class="t1">${esc((L==='ar'?p.name_ar:p.name_en)||t('newP'))}</div><div class="t2">${t(p.kind)} · ${t(p.color_group)}</div></span>
+    <span class="amt">${p.hidden?`<span class="st hidden"><i></i>${t('hiddenS')}</span>`:omr(p.price_omr)}</span>${chev}</button>
+   <div class="rb"><form class="f">
+    ${p.__new?`<label class="full">${t('id')}<input name="id" dir="ltr" placeholder="e.g. pearl-crepe" required></label>`:''}
+    <label>${t('name_ar')}<input name="name_ar" value="${esc(p.name_ar)}" required></label><label>${t('name_en')}<input name="name_en" dir="ltr" value="${esc(p.name_en)}" required></label>
+    <label>${t('kind')}<select name="kind"><option value="abaya" ${p.kind==='abaya'?'selected':''}>${t('abaya')}</option><option value="mukhawar" ${p.kind==='mukhawar'?'selected':''}>${t('mukhawar')}</option></select></label>
+    <label>${t('group')}<select name="color_group"><option value="black" ${p.color_group==='black'?'selected':''}>${t('black')}</option><option value="color" ${p.color_group==='color'?'selected':''}>${t('color')}</option></select></label>
+    <label>${t('price')}<input name="price_omr" inputmode="decimal" dir="ltr" value="${p.price_omr??''}" placeholder="0.000"></label>
+    <label>${t('sort')}<input name="sort_order" inputmode="numeric" dir="ltr" value="${p.sort_order??0}"></label>
+    <label class="full">${t('desc_ar')}<textarea name="desc_ar">${esc(p.desc_ar)}</textarea></label>
+    <label class="full">${t('desc_en')}<textarea name="desc_en" dir="ltr">${esc(p.desc_en)}</textarea></label>
+    <label>${t('fabric_ar')}<input name="fabric_ar" value="${esc(p.fabric_ar)}"></label><label>${t('fabric_en')}<input name="fabric_en" dir="ltr" value="${esc(p.fabric_en)}"></label>
+    <label>${t('detail_ar')}<input name="detail_ar" value="${esc(p.detail_ar)}"></label><label>${t('detail_en')}<input name="detail_en" dir="ltr" value="${esc(p.detail_en)}"></label>
+    <label>${t('color_ar')}<input name="color_ar" value="${esc(p.color_ar)}"></label><label>${t('color_en')}<input name="color_en" dir="ltr" value="${esc(p.color_en)}"></label>
+    <div class="full"><label>${t('images')}</label><div class="imgs" data-imgs></div><p class="hint" data-ih>${t('imgHint')}</p></div>
+    <div class="full sw"><button type="button" class="tg ${p.hidden?'on':''}" data-hid></button><span>${t('hidden')}</span></div>
+    <div class="full acts"><button class="btn" type="submit">${t('save')}</button>${p.__new?`<button class="btn ghost" type="button" data-cancel>${t('cancel')}</button>`:''}</div>
+   </form></div></div>`;
+}
+function wire(row,p){
+  const st={images:[...(p.images||[])].filter(safe),hidden:!!p.hidden};
+  const box=row.querySelector('[data-imgs]'), form=row.querySelector('form');
+  row.querySelector('.rh').onclick=()=>row.classList.toggle('open');
+  const drawImgs=()=>{
+    box.innerHTML=st.images.map((u,i)=>`<div class="im"><img src="${esc(u)}" alt=""><span class="n">${i+1}</span><div class="x">
+      ${i?`<button type="button" data-first="${i}" title="${t('first')}">↑</button>`:''}<button type="button" data-rm="${i}" title="${t('del')}">✕</button></div></div>`).join('')
+      +`<label class="add">${t('addImg')}<input type="file" accept="image/*" multiple hidden></label>`;
+    box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{st.images.splice(+b.dataset.rm,1);drawImgs();});
+    box.querySelectorAll('[data-first]').forEach(b=>b.onclick=()=>{const [u]=st.images.splice(+b.dataset.first,1);st.images.unshift(u);drawImgs();});
+    box.querySelector('input[type=file]').onchange=async e=>{
+      const pid=(p.__new?form.querySelector('[name=id]').value.trim():p.id)||'new'; const files=[...e.target.files]; if(!files.length) return;
+      const ih=row.querySelector('[data-ih]'); ih.textContent=t('uploading'); ih.classList.remove('bad');
+      for(const f of files){
+        try{
+          const blob=await toWebp(f);
+          const path=`${pid.replace(/[^a-z0-9-]/g,'')||'new'}/${Date.now()}-${Math.random().toString(36).slice(2,7)}.webp`;
+          const {error}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/webp',cacheControl:'31536000',upsert:false});
+          if(error) throw error; st.images.push(PUB+path); drawImgs();
+        }catch(err){toast(err.message||t('err'));}
+      }
+      ih.textContent=t('imgHint');
+    };
+  };
+  drawImgs();
+  row.querySelector('[data-hid]').onclick=e=>{st.hidden=!st.hidden;e.currentTarget.classList.toggle('on',st.hidden);};
+  const cancel=row.querySelector('[data-cancel]'); if(cancel) cancel.onclick=()=>{delete drafts.__new;row.remove();};
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const fd=Object.fromEntries(new FormData(form));
+    if(st.images.length<3){const ih=row.querySelector('[data-ih]');ih.textContent=t('need3');ih.classList.add('bad');return;}
+    const rec={name_ar:fd.name_ar.trim(),name_en:fd.name_en.trim(),kind:fd.kind,color_group:fd.color_group,desc_ar:fd.desc_ar.trim(),desc_en:fd.desc_en.trim(),
+      fabric_ar:fd.fabric_ar.trim(),fabric_en:fd.fabric_en.trim(),detail_ar:fd.detail_ar.trim(),detail_en:fd.detail_en.trim(),color_ar:fd.color_ar.trim(),color_en:fd.color_en.trim(),
+      price_omr:fd.price_omr.trim()===''?null:Math.round(parseFloat(fd.price_omr)*1000)/1000,sort_order:parseInt(fd.sort_order)||0,hidden:st.hidden,images:st.images};
+    if(rec.price_omr!=null&&!(rec.price_omr>=0)) return toast(t('err'));
+    const btn=form.querySelector('[type=submit]'); btn.disabled=true;
+    let r;
+    if(p.__new){
+      const id=(fd.id||'').trim();
+      if(!/^[a-z0-9][a-z0-9-]{1,40}$/.test(id)){btn.disabled=false;return toast(t('idBad'));}
+      if(P.some(x=>x.id===id)){btn.disabled=false;return toast(t('idTaken'));}
+      r=await sb.from('products').insert({id,...rec}).select().single();
+      if(!r.error){delete drafts.__new; P.push(r.data); P.sort((a,b)=>a.sort_order-b.sort_order);}
+    }else{
+      r=await sb.from('products').update(rec).eq('id',p.id).select().single();
+      if(!r.error) Object.assign(p,r.data);
+    }
+    btn.disabled=false;
+    if(r.error) return toast(r.error.message);
+    toast(t('saved')); renderProducts(r.data.id);
+  };
+}
+/* resize + convert to webp in the browser (max 1600px) */
+function toWebp(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{const s=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(b=>b?res(b):rej(new Error('encode')),'image/webp',.86);};
+    img.onerror=()=>rej(new Error('image')); img.src=url;
+  });
+}
+boot();
+</script>
+</body>
+</html>
