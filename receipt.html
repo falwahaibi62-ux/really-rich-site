@@ -88,7 +88,7 @@ html[lang=en] .ft .ty{font-family:Cardo,serif;font-style:italic;font-size:22px}
 </style>
 </head>
 <body>
-<div id="app"><div class="ld"><img src="img/rr-mono-light.png" alt=""></div></div>
+<div id="app"><div class="ld"><img src="img/rr-mono-graphite.png" alt=""></div></div>
 <script>
 const SB_URL='https://oknmwidtmmnsegluvvru.supabase.co', SB_KEY='sb_publishable_08H7h8rrdaif3nJDTA6WCA_-4nKaMpN';
 const q=new URLSearchParams(location.search);
@@ -122,7 +122,7 @@ const ic={pdf:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/
 function setLang(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';}
 function render(){
   setLang();
-  if(!R){app.innerHTML=`<div class="msg"><img src="img/rr-mono-light.png" alt=""><h1>${t('nf')}</h1><p>${t('nfP')}</p><a class="pill main" href="index.html">${t('store')}</a></div>`;return;}
+  if(!R){app.innerHTML=`<div class="msg"><img src="img/rr-mono-graphite.png" alt=""><h1>${t('nf')}</h1><p>${t('nfP')}</p><a class="pill main" href="index.html">${t('store')}</a></div>`;return;}
   const st=R.status, cx=['cancelled','refunded'].includes(st), full=['paid','in_tailoring','shipped','delivered'].includes(st)||(R.deposit_omr>0&&R.deposit_omr>=R.total_omr), dep=R.deposit_omr>0;
   const type=cx?t('tCx'):full?t('tPaid'):dep?t('tDep'):t('tSum');
   const issued=full?(R.paid_at||R.deposit_at||R.created_at):dep?(R.deposit_at||R.created_at):R.created_at;
@@ -136,7 +136,7 @@ function render(){
       <td class="n hm">${it.qty}</td><td class="n">${money(it.unit_price_omr*it.qty)}</td></tr>`;}).join('');
   const wa=(CT.whatsapp||'').replace(/[^\d]/g,'');
   document.title=`Really-Rich-${R.invoice_no}`;
-  app.innerHTML=`<div class="bar"><a class="home" href="index.html"><img src="img/rr-mono-light.png" alt="Really Rich"></a>
+  app.innerHTML=`<div class="bar"><a class="home" href="index.html"><img src="img/rr-mono-graphite.png" alt="Really Rich"></a>
     <div class="acts"><button class="pill" id="lg">${t('lang')}</button>${navigator.share?`<button class="pill" id="sh">${ic.share}${t('share')}</button>`:''}<button class="pill main" id="pdf">${ic.pdf}${t('pdf')}</button></div></div>
    <article class="paper">
     ${cx?`<div class="stamp cx">${t('stampCx')}</div>`:full?`<div class="stamp">${t('stampPaid')}</div>`:dep?`<div class="stamp">${t('stampDep')}</div>`:''}
