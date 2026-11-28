@@ -47,6 +47,11 @@ h1 small{font-size:13px;color:var(--muted)}
 .rh .t2{font-size:12px;color:var(--muted);margin-top:3px}
 .rh .amt{font-size:13.5px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .rh .chev{transition:transform .3s;color:var(--muted)}
+.prh{grid-template-columns:auto 1fr auto!important;cursor:default!important}
+.prh .pinfo,.prh .th{cursor:pointer}
+.pacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill.danger{color:#e3a59d;border-color:#5a3531}
+.pill[disabled]{opacity:.4}
 .row.open .chev{transform:rotate(180deg)}
 .rb{display:none;padding:4px 14px 16px;border-top:1px solid var(--line)}
 .row.open .rb{display:block}
@@ -108,6 +113,9 @@ html[dir=rtl] .tg.on::after{transform:translateX(-18px)}
   .rh .amt{display:none}
   .stats{grid-template-columns:1fr 1fr}
   #tf .f{grid-template-columns:1fr!important}
+  .prh{grid-template-columns:auto 1fr!important}
+  .prh .pacts{grid-column:1/-1;justify-content:stretch}
+  .prh .pacts .pill{flex:1;justify-content:center}
   .row .rh span[style*='display:flex']{flex-wrap:wrap}
   .brand span{display:none}
   .top{padding:10px}
@@ -141,7 +149,7 @@ const T={
   detail_ar:'التفصيلة (عربي)',detail_en:'التفصيلة (إنجليزي)',color_ar:'اللون (عربي)',color_en:'اللون (إنجليزي)',price:'السعر بالريال',sort:'الترتيب',
   hidden:'مخفية عن الموقع',visible:'ظاهرة',hiddenS:'مخفية',images:'الصور',imgHint:'3 صور على الأقل. الأولى هي صورة البطاقة، والثانية تظهر عند المرور.',addImg:'+ إضافة صور',
   need3:'يلزم 3 صور على الأقل',uploading:'جاري الرفع…',saved:'تم الحفظ',err:'حدث خطأ',soon:'بدون سعر',idBad:'المعرّف: حروف إنجليزية صغيرة وأرقام و - فقط',idTaken:'المعرّف مستخدم',
-  first:'الأولى',del:'حذف',cancel:'إلغاء',showTab:'إلهام',teamTab:'الفريق',roleL:'الصلاحية',teamT:'فريق العمل',teamP:'أضف إيميل الموظف واختر صلاحيته. بعدها الموظف يفتح صفحة الإدارة، يضغط «أول مرة؟ أنشئ حساب المدير»، ويسجّل بنفس الإيميل وكلمة مرور يختارها — يدخل مباشرة بدون رسالة تأكيد.',roleAdmin:'مدير — كل شيء',roleStaff:'موظف — الطلبات فقط',addMember:'إضافة',active:'فعّال',waiting:'بانتظار التسجيل',you:'أنت',remove:'إزالة',confirmRemove:'إزالة صلاحية هذا الشخص؟',emailPh:'employee@gmail.com',lastIn:'آخر دخول',never:'—',badEmail:'الإيميل غير صحيح',copyMsg:'نسخ رسالة للموظف',copied:'تم النسخ',invite:'هلا، أضفتك في لوحة إدارة Really Rich. افتح الرابط واضغط «أول مرة؟ أنشئ حساب المدير» وسجّل بإيميلك: ',showT:'فيديوهات إلهام',vidN:'فيديو',addVid:'+ إضافة فيديو',moveUp:'تقديم',showP:'تشتغل في صفحة إلهام بملء الشاشة واحد بعد الثاني بالترتيب، وتعيد من البداية. بدون صوت في البداية مع زر لتشغيل الصوت. إذا ما فيه فيديو تظهر المنصة المتحركة.',noVid:'لا توجد فيديوهات حالياً — الصفحة تعرض المنصة المتحركة.',upVid:'رفع فيديو',replVid:'استبدال الفيديو',rmVid:'إزالة الفيديو',vidHint:'MP4 أو WebM، الحد الأقصى 50 ميغابايت. الأفضل عمودي للجوال أو أفقي 16:9.',tooBig:'الملف أكبر من 50 ميغابايت',badType:'الصيغة غير مدعومة — استخدم MP4 أو WebM',view:'عرض الصفحة',removed:'تمت الإزالة',confirmRm:'حذف هذا الفيديو من صفحة إلهام؟'},
+  first:'الأولى',del:'حذف',edit:'تعديل',hide:'إخفاء',show:'إظهار',hiddenDone:'تم إخفاء القطعة من الموقع',shownDone:'القطعة ظاهرة في الموقع',confirmDelP:'حذف «{n}» نهائياً؟ لا يمكن التراجع.',deletedP:'تم حذف القطعة',hasOrders:'لا يمكن حذف هذه القطعة لأن عليها طلبات سابقة. استخدم «إخفاء» بدلاً من الحذف.',cancel:'إلغاء',showTab:'إلهام',teamTab:'الفريق',roleL:'الصلاحية',teamT:'فريق العمل',teamP:'أضف إيميل الموظف واختر صلاحيته. بعدها الموظف يفتح صفحة الإدارة، يضغط «أول مرة؟ أنشئ حساب المدير»، ويسجّل بنفس الإيميل وكلمة مرور يختارها — يدخل مباشرة بدون رسالة تأكيد.',roleAdmin:'مدير — كل شيء',roleStaff:'موظف — الطلبات فقط',addMember:'إضافة',active:'فعّال',waiting:'بانتظار التسجيل',you:'أنت',remove:'إزالة',confirmRemove:'إزالة صلاحية هذا الشخص؟',emailPh:'employee@gmail.com',lastIn:'آخر دخول',never:'—',badEmail:'الإيميل غير صحيح',copyMsg:'نسخ رسالة للموظف',copied:'تم النسخ',invite:'هلا، أضفتك في لوحة إدارة Really Rich. افتح الرابط واضغط «أول مرة؟ أنشئ حساب المدير» وسجّل بإيميلك: ',showT:'فيديوهات إلهام',vidN:'فيديو',addVid:'+ إضافة فيديو',moveUp:'تقديم',showP:'تشتغل في صفحة إلهام بملء الشاشة واحد بعد الثاني بالترتيب، وتعيد من البداية. بدون صوت في البداية مع زر لتشغيل الصوت. إذا ما فيه فيديو تظهر المنصة المتحركة.',noVid:'لا توجد فيديوهات حالياً — الصفحة تعرض المنصة المتحركة.',upVid:'رفع فيديو',replVid:'استبدال الفيديو',rmVid:'إزالة الفيديو',vidHint:'MP4 أو WebM، الحد الأقصى 50 ميغابايت. الأفضل عمودي للجوال أو أفقي 16:9.',tooBig:'الملف أكبر من 50 ميغابايت',badType:'الصيغة غير مدعومة — استخدم MP4 أو WebM',view:'عرض الصفحة',removed:'تمت الإزالة',confirmRm:'حذف هذا الفيديو من صفحة إلهام؟'},
  en:{admin:'Admin',login:'Sign in',loginP:'Admin only.',email:'Email',pass:'Password',enter:'Sign in',signup:'First time? Create the admin account',signupBtn:'Create account',haveAcc:'I have an account — sign in',
   checkMail:'We sent a confirmation link to your email. Open it, then come back and sign in.',badLogin:'Wrong email or password. First time? Tap “Create the admin account” below.',notConfirmed:'Account exists but is not confirmed. Open the link in your email (check Spam).',already:'This email is already registered — sign in.',shortPass:'Password must be at least 8 characters.',notAdmin:'This account is not an admin.',logout:'Sign out',orders:'Orders',products:'Products',site:'Site',
   all:'All',pending:'New',paid:'Paid',in_tailoring:'Tailoring',shipped:'Shipped',delivered:'Delivered',cancelled:'Cancelled',refunded:'Refunded',
@@ -152,7 +160,7 @@ const T={
   detail_ar:'Detail (Arabic)',detail_en:'Detail (English)',color_ar:'Colour (Arabic)',color_en:'Colour (English)',price:'Price (OMR)',sort:'Order',
   hidden:'Hidden from site',visible:'Visible',hiddenS:'Hidden',images:'Images',imgHint:'At least 3. The first is the card image, the second shows on hover.',addImg:'+ Add images',
   need3:'At least 3 images required',uploading:'Uploading…',saved:'Saved',err:'Something went wrong',soon:'No price',idBad:'ID: lowercase letters, digits and - only',idTaken:'ID already used',
-  first:'1st',del:'Delete',cancel:'Cancel',showTab:'Inspire',teamTab:'Team',roleL:'Role',teamT:'Team',teamP:'Add the employee’s email and choose a role. They then open the admin page, tap “Create the admin account” and sign up with that same email and a password they choose — they get in straight away, no confirmation email.',roleAdmin:'Admin — everything',roleStaff:'Staff — orders only',addMember:'Add',active:'Active',waiting:'Waiting to sign up',you:'You',remove:'Remove',confirmRemove:'Remove this person’s access?',emailPh:'employee@gmail.com',lastIn:'Last sign-in',never:'—',badEmail:'Invalid email',copyMsg:'Copy message for employee',copied:'Copied',invite:'Hi, I added you to the Really Rich admin. Open the link, tap “Create the admin account” and sign up with your email: ',showT:'Inspire videos',vidN:'Video',addVid:'+ Add video',moveUp:'Move up',showP:'Play full screen on the Inspire page one after another, in order, then loop. Muted at first with a sound button. With no video, the animated runway is shown.',noVid:'No video yet — the page shows the animated runway.',upVid:'Upload video',replVid:'Replace video',rmVid:'Remove video',vidHint:'MP4 or WebM, up to 50 MB. Vertical for phones or 16:9 landscape.',tooBig:'File is larger than 50 MB',badType:'Unsupported format — use MP4 or WebM',view:'View page',removed:'Removed',confirmRm:'Delete this video from the Inspire page?'}};
+  first:'1st',del:'Delete',edit:'Edit',hide:'Hide',show:'Show',hiddenDone:'Piece hidden from the site',shownDone:'Piece is visible on the site',confirmDelP:'Delete “{n}” permanently? This cannot be undone.',deletedP:'Piece deleted',hasOrders:'This piece has past orders, so it can’t be deleted. Use “Hide” instead.',cancel:'Cancel',showTab:'Inspire',teamTab:'Team',roleL:'Role',teamT:'Team',teamP:'Add the employee’s email and choose a role. They then open the admin page, tap “Create the admin account” and sign up with that same email and a password they choose — they get in straight away, no confirmation email.',roleAdmin:'Admin — everything',roleStaff:'Staff — orders only',addMember:'Add',active:'Active',waiting:'Waiting to sign up',you:'You',remove:'Remove',confirmRemove:'Remove this person’s access?',emailPh:'employee@gmail.com',lastIn:'Last sign-in',never:'—',badEmail:'Invalid email',copyMsg:'Copy message for employee',copied:'Copied',invite:'Hi, I added you to the Really Rich admin. Open the link, tap “Create the admin account” and sign up with your email: ',showT:'Inspire videos',vidN:'Video',addVid:'+ Add video',moveUp:'Move up',showP:'Play full screen on the Inspire page one after another, in order, then loop. Muted at first with a sound button. With no video, the animated runway is shown.',noVid:'No video yet — the page shows the animated runway.',upVid:'Upload video',replVid:'Replace video',rmVid:'Remove video',vidHint:'MP4 or WebM, up to 50 MB. Vertical for phones or 16:9 landscape.',tooBig:'File is larger than 50 MB',badType:'Unsupported format — use MP4 or WebM',view:'View page',removed:'Removed',confirmRm:'Delete this video from the Inspire page?'}};
 const t=k=>T[L][k]??k;
 const omr=v=>v==null?t('soon'):`${(+v).toFixed(3)} OMR`;
 const SAFE=/^(img\/[\w.-]+|https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/products\/[\w.\/-]+)$/;
@@ -272,7 +280,7 @@ async function productsView(){
 }
 function renderProducts(openId){
   const m=$('main');
-  m.innerHTML=`<h1>${t('products')} <small>${P.length}</small><button class="btn sm" id="newP">${t('newP')}</button></h1><div class="list" id="pl">${P.map(p=>prodRow(p,false)).join('')}</div>`;
+  m.innerHTML=`<h1>${t('products')} <small>${P.length}</small><button class="btn sm" id="newP">+ ${t('newP')}</button></h1><div class="list" id="pl">${P.map(p=>prodRow(p,false)).join('')}</div>`;
   $('newP').onclick=()=>{
     if(drafts.__new) return;
     const p={id:'',kind:'abaya',color_group:'black',name_ar:'',name_en:'',desc_ar:'',desc_en:'',fabric_ar:'',fabric_en:'',detail_ar:'',detail_en:'',color_ar:'',color_en:'',price_omr:null,images:[],run_image:null,sort_order:P.length,hidden:true,__new:true};
@@ -283,9 +291,13 @@ function renderProducts(openId){
 }
 function prodRow(p,open){
   const th=safe(p.images?.[0]);
-  return `<div class="row ${open?'open':''}" data-pid="${esc(p.id||'__new')}"><button class="rh">${th?`<img class="th" src="${esc(th)}" alt="">`:`<span class="th"></span>`}
-    <span><div class="t1">${esc((L==='ar'?p.name_ar:p.name_en)||t('newP'))}</div><div class="t2">${t(p.kind)} · ${t(p.color_group)}</div></span>
-    <span class="amt">${p.hidden?`<span class="st hidden"><i></i>${t('hiddenS')}</span>`:omr(p.price_omr)}</span>${chev}</button>
+  return `<div class="row ${open?'open':''}" data-pid="${esc(p.id||'__new')}"><div class="rh prh">${th?`<img class="th" src="${esc(th)}" alt="">`:`<span class="th"></span>`}
+    <span class="pinfo"><div class="t1">${esc((L==='ar'?p.name_ar:p.name_en)||t('newP'))}</div><div class="t2">${t(p.kind)} · ${t(p.color_group)} · ${omr(p.price_omr)}</div>
+      ${p.hidden?`<span class="st hidden" style="margin-top:6px"><i></i>${t('hiddenS')}</span>`:`<span class="st paid" style="margin-top:6px"><i></i>${t('visible')}</span>`}</span>
+    ${p.__new?'':`<span class="pacts">
+      <button type="button" class="pill" data-act="edit">✎ ${t('edit')}</button>
+      <button type="button" class="pill" data-act="hide">${p.hidden?'👁 '+t('show'):'⊘ '+t('hide')}</button>
+      <button type="button" class="pill danger" data-act="del">🗑 ${t('del')}</button></span>`}</div>
    <div class="rb"><form class="f">
     ${p.__new?`<label class="full">${t('id')}<input name="id" dir="ltr" placeholder="e.g. pearl-crepe" required></label>`:''}
     <label>${t('name_ar')}<input name="name_ar" value="${esc(p.name_ar)}" required></label><label>${t('name_en')}<input name="name_en" dir="ltr" value="${esc(p.name_en)}" required></label>
@@ -306,7 +318,20 @@ function prodRow(p,open){
 function wire(row,p){
   const st={images:[...(p.images||[])].filter(safe),hidden:!!p.hidden};
   const box=row.querySelector('[data-imgs]'), form=row.querySelector('form');
-  row.querySelector('.rh').onclick=()=>row.classList.toggle('open');
+  row.querySelector('.pinfo').onclick=()=>row.classList.toggle('open');
+  row.querySelector('.th')?.addEventListener('click',()=>row.classList.toggle('open'));
+  const ed=row.querySelector('[data-act=edit]'); if(ed) ed.onclick=()=>{row.classList.toggle('open'); if(row.classList.contains('open')) row.scrollIntoView({behavior:'smooth',block:'start'});};
+  const hb=row.querySelector('[data-act=hide]'); if(hb) hb.onclick=async()=>{
+    hb.disabled=true; const r=await sb.from('products').update({hidden:!p.hidden}).eq('id',p.id).select().single(); hb.disabled=false;
+    if(r.error) return toast(r.error.message); Object.assign(p,r.data); toast(p.hidden?t('hiddenDone'):t('shownDone')); renderProducts();
+  };
+  const db=row.querySelector('[data-act=del]'); if(db) db.onclick=async()=>{
+    if(!confirm(t('confirmDelP').replace('{n}',L==='ar'?p.name_ar:p.name_en))) return;
+    const r=await sb.from('products').delete().eq('id',p.id);
+    if(r.error){ return alert(r.error.code==='23503'||/foreign key/i.test(r.error.message)?t('hasOrders'):r.error.message); }
+    const own=(p.images||[]).filter(u=>u.startsWith(PUB)).map(u=>u.slice(PUB.length)); if(own.length) await sb.storage.from(BUCKET).remove(own);
+    P=P.filter(x=>x.id!==p.id); toast(t('deletedP')); renderProducts();
+  };
   const drawImgs=()=>{
     box.innerHTML=st.images.map((u,i)=>`<div class="im"><img src="${esc(u)}" alt=""><span class="n">${i+1}</span><div class="x">
       ${i?`<button type="button" data-first="${i}" title="${t('first')}">↑</button>`:''}<button type="button" data-rm="${i}" title="${t('del')}">✕</button></div></div>`).join('')
