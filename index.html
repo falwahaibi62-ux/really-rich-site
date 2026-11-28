@@ -164,8 +164,9 @@ html[lang=ar] .lst-top h1{font-family:'Tajawal';font-weight:300}
 .pthumbs img{width:100%;height:100%;object-fit:cover}
 .pstage{position:sticky;top:calc(var(--hdr) + 16px);height:min(calc(100vh - var(--hdr) - 48px),880px);min-height:520px;border-radius:10px;overflow:hidden;background:linear-gradient(#cdbdb0,#b9a698)}
 .pstage .track{display:flex;height:100%;transition:transform .7s var(--ease)}
-.pstage .slide{flex:0 0 100%;height:100%;display:grid;place-items:center;cursor:zoom-in}
-.pstage .slide img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
+.pstage .slide{flex:0 0 100%;height:100%;display:grid;place-items:center;cursor:zoom-in;position:relative;overflow:hidden}
+.pstage .slide .bgb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(38px) saturate(.95);transform:scale(1.25);opacity:.95}
+.pstage .slide img.fg{position:relative;max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain}
 .pstage .nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(13,13,13,.55);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
 .pstage:hover .nav{opacity:1}
 .pstage .nav.prev{inset-inline-start:14px}.pstage .nav.next{inset-inline-end:14px}
@@ -500,7 +501,7 @@ function vProduct(id){
   const priced=p.price_omr!=null;
   app.innerHTML=`<div class="wrap"><div class="pdp">
     <div class="pthumbs">${im.map((u,i)=>`<button data-go="${i}" class="${i?'':'on'}" aria-label="${i+1}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>
-    <div class="pstage" id="stage"><div class="track" id="track">${im.map((u,i)=>`<div class="slide" data-zoom="${esc(u)}"><img src="${esc(u)}" alt="${esc(loc(p,'name'))} — ${i+1}" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('')}</div>
+    <div class="pstage" id="stage"><div class="track" id="track">${im.map((u,i)=>`<div class="slide" data-zoom="${esc(u)}"><img class="bgb" src="${esc(u)}" alt="" aria-hidden="true" ${i?'loading="lazy"':''}><img class="fg" src="${esc(u)}" alt="${esc(loc(p,'name'))} — ${i+1}" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('')}</div>
       ${n>1?`<button class="nav prev" data-step="-1" aria-label="prev"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="nav next" data-step="1" aria-label="next">${arrow}</button>`:''}
       <div class="count" id="cnt">01 / ${String(n).padStart(2,'0')}</div><div class="dots" id="dots">${im.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>
     <div class="pinfo fade">
