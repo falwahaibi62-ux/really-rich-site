@@ -309,6 +309,26 @@ html[dir=ltr] .tot dd{text-align:right}
 .modal td,.modal th{border-bottom:1px solid var(--line);padding:10px 4px;text-align:start;font-weight:300}
 .modal th{color:var(--muted)}
 
+
+.opt .blk-h a{font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line2);padding-bottom:2px}
+.opt .blk-h small{font-size:11px;color:var(--muted);font-family:Jost,sans-serif}
+.ochips{display:flex;flex-wrap:wrap;gap:8px}
+.ochips button{border:1px solid var(--line2);border-radius:var(--r);padding:9px 16px;font-size:13px;color:var(--soft);transition:.2s}
+.ochips button:hover{border-color:var(--pearl)}
+.ochips button.on{background:var(--ink);border-color:var(--ink);color:#0d0d0d}
+.ochips.two{display:grid;grid-template-columns:1fr 1fr}
+.ochips.two button{height:46px;border-radius:12px}
+.obtn{display:flex;align-items:center;justify-content:space-between;margin-top:10px;border:1px solid var(--line2);border-radius:12px;padding:8px 8px 8px 14px;font-size:13px;color:var(--soft)}
+html[dir=rtl] .obtn{padding:8px 14px 8px 8px}
+.obtn[hidden]{display:none}
+.obtn .qty{display:flex;align-items:center;gap:4px}
+.obtn .qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);color:var(--ink);font-size:16px}
+.obtn .qty i{font-style:normal;min-width:28px;text-align:center;font-size:16px;color:var(--ink)}
+.onote{width:100%;border:1px solid var(--line2);border-radius:12px;background:none;color:var(--ink);padding:12px 14px;font:inherit;font-size:14px;line-height:1.7;resize:vertical;outline:0;transition:border-color .25s}
+.onote:focus{border-color:var(--pearl)}
+.onote::placeholder{color:#5d5a56}
+.ci .cn{color:var(--muted);font-style:italic}
+
 /* static pages */
 .page{max-width:760px;margin:0 auto;padding:30px 0 80px}
 .page h1{font-family:Cardo,serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);margin-bottom:24px}
@@ -470,13 +490,13 @@ ar:{ann:'كل قطعة تُفصَّل على مقاسك — مسقط',soonTag:'�
  h1:'المجموعة الأولى',h1s:'الجودة تميّزنا',h2:'عبايات',h2s:'من الكريب الناعم إلى الكتان الخفيف',h3:'المخور العُماني',h3s:'تطريز يدوي ذهبي على أسود وعنّابي',discover:'اكتشفي',
  featured:'مختارات',viewAll:'عرض الكل',story1:'مفصّلة على مقاسك',story1p:'لا مقاسات جاهزة. نأخذ الطول والعرض والكم لكل قطعة، ونفصّلها لك وحدك. أدخلي قياساتك عند الطلب أو نتواصل معك لأخذها.',
  pieces:'قطعة',grid:'العرض',home:'الرئيسية',sku:'رمز القطعة',soon:'السعر قريباً',colour:'اللون',
- meas:'المقاسات',guide:'دليل المقاسات',len:'الطول',wid:'العرض',slv:'الكم',measNote:'اتركي الخانات فارغة إذا تفضّلين أن نتواصل معك لأخذ القياس.',
+ meas:'المقاسات',guide:'دليل المقاسات',len:'الطول',wid:'العرض',slv:'الكم',measNote:'اتركي الخانات فارغة إذا تفضّلين أن نتواصل معك لأخذ القياس.',notePh:'مثال: أفضّل الأكمام أوسع قليلاً',
  add:'أضيفي إلى الحقيبة',desc:'الوصف',details:'التفاصيل',care:'العناية',delivery:'التوصيل والدفع',fabric:'القماش',detail:'التفصيلة',
  careTxt:'تنظيف جاف أو غسيل يدوي بماء بارد. كيّ على حرارة منخفضة من الداخل. تُعلّق على شمّاعة عريضة.',
  delTxt:'نؤكد طلبك عبر الهاتف خلال يوم عمل، ثم يبدأ التفصيل.',
  more:'قد يعجبك أيضاً',perk1:'مفصّلة على مقاسك',perk2:'تغليف Really Rich الفاخر',perk3:'نتصل بك لتأكيد القياس',wish:'المفضلة',wishEmpty:'لم تضيفي قطعاً إلى المفضلة بعد',emptyBag:'حقيبتك فارغة',total:'الإجمالي',
  checkout:'إتمام الطلب',name:'الاسم الكامل',phone:'رقم الهاتف',city:'الولاية / المدينة',addr:'العنوان وملاحظات التوصيل',place:'تأكيد الطلب',back:'رجوع',remove:'إزالة',
- added:'أُضيفت إلى الحقيبة',faved:'أُضيفت إلى المفضلة',unfaved:'أُزيلت من المفضلة',measLater:'القياس لاحقاً',bad:'المقاس خارج النطاق',
+ added:'أُضيفت إلى الحقيبة',faved:'أُضيفت إلى المفضلة',unfaved:'أُزيلت من المفضلة',measLater:'القياس لاحقاً',oCut:'القصّة',oHelp:'أي قصّة تناسبني؟',oClose:'الإغلاق',oNum:'عدد الأزرار',oNote:'ملاحظاتك',cl_open:'مفتوحة',cl_btn:'بأزرار',c_photo:'كما في الصورة',c_flare:'كلوش',c_dflare:'دبل كلوش',c_aline:'إيه لاين',c_straight:'مستقيمة',c_blazer:'بليزر',c_bisht:'بشت',bad:'المقاس خارج النطاق',
  done:'تم استلام طلبك',doneSub:'احتفظي برقم الفاتورة. سنتواصل معك لتأكيد الدفع والتوصيل.',noPrice:'بعض القطع بدون سعر بعد — لا يمكن إتمام الطلب الآن.',req:'الرجاء إدخال الاسم ورقم الهاتف',err:'تعذّر إرسال الطلب، حاولي مرة أخرى',
  search:'ابحثي عن عباية أو مخور…',noRes:'لا نتائج',
  help:'المساعدة',company:'الدار',legal:'قانوني',about:'عن Really Rich',deliveryP:'التوصيل والدفع',returns:'الاستبدال والإرجاع',sizeP:'دليل المقاسات',privacy:'سياسة الخصوصية',terms:'الشروط والأحكام',
@@ -487,13 +507,13 @@ en:{ann:'Every piece tailored to your measurements — Muscat',soonTag:'Coming s
  h1:'The First Collection',h1s:'Quality sets us apart',h2:'Abayas',h2s:'From soft crepe to breathable linen',h3:'The Omani Mukhawar',h3s:'Gold hand embroidery on black and burgundy',discover:'Discover',
  featured:'Selected pieces',viewAll:'View all',story1:'Tailored to you',story1p:'No ready sizes. We take length, width and sleeve for every piece and make it for you alone. Add your measurements at checkout, or we will contact you to take them.',
  pieces:'pieces',grid:'View',home:'Home',sku:'Ref.',soon:'Price coming soon',colour:'Colour',
- meas:'Measurements',guide:'Size guide',len:'Length',wid:'Width',slv:'Sleeve',measNote:'Leave blank if you prefer us to contact you for measuring.',
+ meas:'Measurements',guide:'Size guide',len:'Length',wid:'Width',slv:'Sleeve',measNote:'Leave blank if you prefer us to contact you for measuring.',notePh:'e.g. slightly wider sleeves, please',
  add:'Add to bag',desc:'Description',details:'Details',care:'Care',delivery:'Delivery & payment',fabric:'Fabric',detail:'Detail',
  careTxt:'Dry clean or hand wash cold. Iron on low heat, inside out. Hang on a wide hanger.',
  delTxt:'We confirm your order by phone within one working day, then tailoring begins.',
  more:'You may also like',perk1:'Tailored to your measurements',perk2:'Really Rich gift packaging',perk3:'We call to confirm your fit',wish:'Wishlist',wishEmpty:'Your wishlist is empty',emptyBag:'Your bag is empty',total:'Total',
  checkout:'Checkout',name:'Full name',phone:'Phone',city:'Wilayat / city',addr:'Address & delivery notes',place:'Place order',back:'Back',remove:'Remove',
- added:'Added to bag',faved:'Added to wishlist',unfaved:'Removed from wishlist',measLater:'Measure later',bad:'Measurement out of range',
+ added:'Added to bag',faved:'Added to wishlist',unfaved:'Removed from wishlist',measLater:'Measure later',oCut:'Cut',oHelp:'Which cut suits me?',oClose:'Closure',oNum:'Number of buttons',oNote:'Your notes',cl_open:'Open',cl_btn:'Buttons',c_photo:'As pictured',c_flare:'Flare',c_dflare:'Double flare',c_aline:'A-line',c_straight:'Straight',c_blazer:'Blazer',c_bisht:'Bisht',bad:'Measurement out of range',
  done:'Order received',doneSub:'Keep your invoice number. We will contact you to confirm payment and delivery.',noPrice:'Some pieces have no price yet — checkout is unavailable.',req:'Please enter your name and phone',err:'Could not send the order, please try again',
  search:'Search abayas or mukhawar…',noRes:'No results',
  help:'Assistance',company:'The House',legal:'Legal',about:'About Really Rich',deliveryP:'Delivery & payment',returns:'Exchanges & returns',sizeP:'Size guide',privacy:'Privacy policy',terms:'Terms & conditions',
@@ -533,6 +553,7 @@ async function load(){
     if(!r.ok) throw 0; const d=await r.json(); if(!Array.isArray(d)||!d.length) throw 0; ALL=d;
   }catch(e){ALL=FALLBACK;}
 }
+const OCUTS=['photo','flare','dflare','aline','straight','blazer','bisht'];
 const byId=id=>ALL.find(p=>p.id===id);
 const match=(p,f)=>f==='new'||f==='all'||(f==='abaya'||f==='mukhawar'?p.kind===f:p.color_group===f);
 
@@ -601,8 +622,15 @@ function vProduct(id){
       <p class="plead">${esc(loc(p,'desc'))}</p>
       <div class="blk"><div class="blk-h" style="margin:0"><span>${t('colour')} &nbsp;<b>${esc(loc(p,'color'))}</b></span><span class="swatch"><i style="background:${SWATCH[p.id]||'#111'}"></i></span></div></div>
       <div class="blk"><div class="blk-h"><span><b>${t('meas')}</b></span><div style="display:flex;gap:14px;align-items:center"><a id="gBtn">${t('guide')}</a><div class="unit">${['in','cm'].map(u=>`<button data-u="${u}" class="${u===unit?'on':''}">${u==='in'?'inch':'cm'}</button>`).join('')}</div></div></div>
-        <div class="meas">${[['L','len'],['W','wid'],['S','slv']].map(([k,nn])=>`<label data-l="${k}">${t(nn)}<input inputmode="decimal" data-m="${k}" placeholder="${RANGE[unit][k].join('–')}"></label>`).join('')}</div>
+        <div class="meas">${[['L','len'],['W','wid'],['S','slv']].map(([k,nn])=>`<label data-l="${k}">${t(nn)}<input inputmode="decimal" data-m="${k}" autocomplete="off"></label>`).join('')}</div>
         <p class="note">${t('measNote')}</p></div>
+      <div class="blk opt"><div class="blk-h"><span><b>${t('oCut')}</b></span><a href="#/info">${t('oHelp')}</a></div>
+        <div class="ochips" id="oCut">${OCUTS.map(c=>`<button data-c="${c}" class="${c==='photo'?'on':''}">${t('c_'+c)}</button>`).join('')}</div></div>
+      <div class="blk opt"><div class="blk-h"><span><b>${t('oClose')}</b></span></div>
+        <div class="ochips two" id="oClose"><button data-cl="open" class="on">${t('cl_open')}</button><button data-cl="buttons">${t('cl_btn')}</button></div>
+        <div class="obtn" id="oBtns" hidden><span>${t('oNum')}</span><div class="qty"><button data-b="-1" aria-label="-">−</button><i id="oBn">3</i><button data-b="1" aria-label="+">+</button></div></div></div>
+      <div class="blk opt"><div class="blk-h"><span><b>${t('oNote')}</b></span><small id="oCnt">0/300</small></div>
+        <textarea class="onote" id="oNote" maxlength="300" rows="3" placeholder="${t('notePh')}"></textarea></div>
       <div class="buy" id="buy"><button class="btn full" id="addBtn">${t('add')}</button><button class="favbig ${wish.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="${t('wish')}">${ico.heart}</button></div>
       <div class="perks"><div>${ic.tailor}${t('perk1')}</div><div>${ic.gift}${t('perk2')}</div><div>${ic.phone}${t('perk3')}</div></div>
       <div class="acc">
@@ -629,15 +657,20 @@ function vProduct(id){
   // measurements
   const meas={L:'',W:'',S:''};
   app.querySelectorAll('[data-m]').forEach(i=>i.oninput=()=>{meas[i.dataset.m]=i.value.replace(/[^\d.]/g,''); i.parentElement.classList.remove('bad');});
-  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{unit=b.dataset.u;st.set('rr_unit',unit);app.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',x===b));
-    app.querySelectorAll('[data-m]').forEach(i=>{i.placeholder=RANGE[unit][i.dataset.m].join('–');});});
+  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{unit=b.dataset.u;st.set('rr_unit',unit);app.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',x===b));});
   $('gBtn').onclick=sizeGuide;
+  const opt={cut:'photo',closure:'open',buttons:3,note:''};
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{opt.cut=b.dataset.c;app.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));});
+  app.querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{opt.closure=b.dataset.cl;app.querySelectorAll('[data-cl]').forEach(x=>x.classList.toggle('on',x===b));$('oBtns').hidden=opt.closure!=='buttons';});
+  app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{opt.buttons=Math.max(1,Math.min(12,opt.buttons+(+b.dataset.b)));$('oBn').textContent=opt.buttons;});
+  $('oNote').oninput=e=>{opt.note=e.target.value.slice(0,300);$('oCnt').textContent=opt.note.length+'/300';};
   const add=()=>{
-    let ok=true;
-    for(const k of ['L','W','S']){ if(meas[k]==='')continue; const v=+meas[k],[a,b]=RANGE[unit][k]; if(!(v>=a&&v<=b)){ok=false;app.querySelector(`[data-l="${k}"]`).classList.add('bad');} }
-    if(!ok){ $('buy').scrollIntoView({behavior:'smooth',block:'center'}); return toast(t('bad')); }
-    const key=[p.id,unit,meas.L,meas.W,meas.S].join('|'), ex=bag.find(c=>c.key===key);
-    if(ex) ex.qty=Math.min(9,ex.qty+1); else bag.push({key,id:p.id,qty:1,unit,length:meas.L||null,width:meas.W||null,sleeve:meas.S||null});
+    let ok=true,bad='';
+    for(const k of ['L','W','S']){ if(meas[k]==='')continue; const v=+meas[k],[a,b]=RANGE[unit][k]; if(!(v>=a&&v<=b)){ok=false;bad=`${t({L:'len',W:'wid',S:'slv'}[k])}: ${a}–${b} ${unit}`;app.querySelector(`[data-l="${k}"]`).classList.add('bad');} }
+    if(!ok){ app.querySelector('.meas').scrollIntoView({behavior:'smooth',block:'center'}); return toast(`${t('bad')} — ${bad}`); }
+    const o={cut:opt.cut,closure:opt.closure,buttons:opt.closure==='buttons'?opt.buttons:null,note:opt.note.trim()};
+    const key=[p.id,unit,meas.L,meas.W,meas.S,o.cut,o.closure,o.buttons,o.note].join('|'), ex=bag.find(c=>c.key===key);
+    if(ex) ex.qty=Math.min(9,ex.qty+1); else bag.push({key,id:p.id,qty:1,unit,length:meas.L||null,width:meas.W||null,sleeve:meas.S||null,options:o});
     st.set('rr_bag',bag); badges(); toast(t('added')); openBag();
   };
   $('addBtn').onclick=add; $('addBtn2').onclick=add;
@@ -813,7 +846,8 @@ function renderBag(){
   if(!bag.length){$('bagB').innerHTML=`<div class="empty">${t('emptyBag')}</div>`;$('bagF').innerHTML='';return;}
   const tt=totals();
   $('bagB').innerHTML=bag.map((c,i)=>{const p=byId(c.id);const m=[c.length,c.width,c.sleeve].some(Boolean)?`${[c.length||'–',c.width||'–',c.sleeve||'–'].join(' / ')} ${c.unit}`:t('measLater');
-    return `<div class="ci"><img src="${esc(imgs(p)[0])}" alt=""><div><b>${esc(loc(p,'name'))}</b><span>${esc(m)}</span><span>${esc(money(p.price_omr))}</span>
+    const o=c.options; const ol=o?[t('c_'+o.cut),o.closure==='buttons'?`${t('cl_btn')} · ${o.buttons}`:t('cl_open')].join(' · '):'';
+    return `<div class="ci"><img src="${esc(imgs(p)[0])}" alt=""><div><b>${esc(loc(p,'name'))}</b><span>${esc(m)}</span>${ol?`<span>${esc(ol)}</span>`:''}${o&&o.note?`<span class="cn">${esc(o.note)}</span>`:''}<span>${esc(money(p.price_omr))}</span>
     <div class="qty"><button data-q="${i}" data-d="-1">−</button><i>${c.qty}</i><button data-q="${i}" data-d="1">+</button></div></div><button class="rm" data-rm="${i}">${t('remove')}</button></div>`;}).join('')
     +(step2?`<div class="form"><input id="fN" placeholder="${t('name')}" autocomplete="name"><input id="fP" placeholder="${t('phone')}" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:${L==='ar'?'right':'left'}"><input id="fC" placeholder="${t('city')}"><textarea id="fA" placeholder="${t('addr')}"></textarea></div>`:'');
   $('bagB').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const c=bag[+b.dataset.q];c.qty=Math.max(1,Math.min(9,c.qty+ +b.dataset.d));st.set('rr_bag',bag);badges();renderBag();});
@@ -831,7 +865,7 @@ async function placeOrder(){
   const go=$('go'); go.disabled=true;
   try{
     const r=await fetch(`${SB_URL}/functions/v1/checkout`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`},
-      body:JSON.stringify({lang:L,customer:{name,phone,city:$('fC').value.trim(),address:$('fA').value.trim()},items:bag.map(c=>({id:c.id,qty:c.qty,unit:c.unit,length:c.length,width:c.width,sleeve:c.sleeve}))})});
+      body:JSON.stringify({lang:L,customer:{name,phone,city:$('fC').value.trim(),address:$('fA').value.trim()},items:bag.map(c=>({id:c.id,qty:c.qty,unit:c.unit,length:c.length,width:c.width,sleeve:c.sleeve,options:c.options||null}))})});
     const d=await r.json(); if(!r.ok||!d.invoice_no) throw 0;
     bag=[]; st.set('rr_bag',bag); badges(); step2=false;
     $('bagB').innerHTML=`<div class="ok"><div class="cap">${t('done')}</div><div class="num">${esc(d.invoice_no)}</div><p class="note">${t('doneSub')}</p><p style="margin-top:14px">${esc(money(d.total_omr))}</p></div>`; $('bagF').innerHTML='';
