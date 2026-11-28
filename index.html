@@ -90,7 +90,10 @@ html[lang=ar] .hero h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
 .hero p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.85)}
 .hero p.motto{margin:0;font-family:Cardo,serif;font-size:clamp(28px,3.6vw,50px);letter-spacing:.06em;color:#fff}
 html[lang=ar] .hero p.motto{font-family:'Tajawal',serif;font-weight:300;letter-spacing:0}
-.hero .go{display:inline-block;margin-top:20px;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.8)}
+.hero .hero-hit{position:absolute;inset:0;z-index:1}
+.hero .links{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:20px}
+@media (min-width:901px){.hero .links{align-items:center}}
+.hero .go{display:inline-block;margin-top:0;padding-bottom:4px;border-bottom:1px solid rgba(255,255,255,.8)}
 .hero img{transform:scale(1.04);transition:transform 2.4s var(--ease)}
 .hero.in img{transform:none}
 
@@ -333,7 +336,7 @@ const SWATCH={classic:'#111',embroidered:'#111',goldtrim:'#111',kimono:'#111',sa
 /* ═════ i18n ═════ */
 const T={
 ar:{ann:'كل قطعة تُفصَّل على مقاسك — مسقط',soonTag:'قريباً',soonH:'المخورات',soonP:'نحضّر مجموعة المخاوير بعناية؛ تطريز يدوي وخامات مختارة قطعةً قطعة. تُطلق قريباً.',soonBtn:'تصفّحي العبايات',soonS:'قريباً',menu:'القائمة',bag:'حقيبة التسوق',new:'الجديد',all:'الكل',abaya:'عبايات',mukhawar:'مخاوير',black:'أسود',color:'ملوّن',
- show:'Inspire',showSub:'شاهدي المجموعة تمشي على المنصة',watch:'Inspire',
+ show:'إلهام',showSub:'شاهدي المجموعة تمشي على المنصة',watch:'إلهام',
  h1:'المجموعة الأولى',h1s:'الجودة تميّزنا',h2:'عبايات',h2s:'من الكريب الناعم إلى الكتان الخفيف',h3:'المخور العُماني',h3s:'تطريز يدوي ذهبي على أسود وعنّابي',discover:'اكتشفي',
  featured:'مختارات',viewAll:'عرض الكل',story1:'مفصّلة على مقاسك',story1p:'لا مقاسات جاهزة. نأخذ الطول والعرض والكم لكل قطعة، ونفصّلها لك وحدك. أدخلي قياساتك عند الطلب أو نتواصل معك لأخذها.',
  pieces:'قطعة',grid:'العرض',home:'الرئيسية',sku:'رمز القطعة',soon:'السعر قريباً',colour:'اللون',
@@ -423,8 +426,8 @@ const app=$('app');
 function vHome(){
   document.body.classList.add('over');
   const heroes=[['hero-1','','h1s','#/c/all']];
-  app.innerHTML=heroes.map(([img,h,s,href],i)=>`<a class="hero" href="${href}"><img class="hi" src="https://oknmwidtmmnsegluvvru.supabase.co/storage/v1/object/public/media/site/hero-inspire-2.jpg" alt="Really Rich" fetchpriority="high">
-     <div class="txt">${h?`<h2>${t(h)}</h2>`:''}<p class="motto">${t(s)}</p><span class="go cap">${t('discover')}</span></div></a>`).join('')
+  app.innerHTML=heroes.map(([img,h,s,href],i)=>`<div class="hero"><a class="hero-hit" href="${href}" aria-label="${t('discover')}"></a><img class="hi" src="https://oknmwidtmmnsegluvvru.supabase.co/storage/v1/object/public/media/site/hero-inspire-2.jpg" alt="Really Rich" fetchpriority="high">
+     <div class="txt">${h?`<h2>${t(h)}</h2>`:''}<p class="motto">${t(s)}</p><div class="links"><a class="go cap" href="${href}">${t('discover')}</a><a class="go cap" href="show.html">${t('show')}</a></div></div></div>`).join('')
    +`<section class="sec wrap"><div class="sec-h"><h3>${t('featured')}</h3><a class="link cap" href="#/c/all">${t('viewAll')}</a></div><div class="rowscroll">${ALL.map(card).join('')}</div></section>
      <section class="story"><div class="ph"><img loading="lazy" src="img/hang-embroidered.webp" alt=""></div><div class="tx"><span class="cap" style="color:var(--muted)">Really Rich</span><h4>${t('story1')}</h4><p>${t('story1p')}</p><a class="btn ghost" style="align-self:flex-start" href="#/c/all">${t('discover')}</a></div></section>
      <section class="showcta"><h4>${t('show')}</h4><a class="btn" href="show.html">${t('watch')}</a></section>`;

@@ -365,7 +365,7 @@ function renderNav(){
 function setLang(l){
   L=l; store.set('rr_lang',l);
   document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
-  document.title=l==='ar'?'REALLY RICH — Inspire':'REALLY RICH — Inspire';
+  document.title=l==='ar'?'REALLY RICH — إلهام':'REALLY RICH — Inspire';
   $('lang').textContent=l==='ar'?'EN':'ع';
   renderNav(); if(ALL.length) build(); renderCartBadge();
   if(cur&&$('pSheet').classList.contains('on')) openProduct(cur);
