@@ -168,7 +168,6 @@ html[lang=ar] .lst-top h1{font-family:'Tajawal';font-weight:300}
 .sp-in{display:flex;flex-direction:column;align-items:center;gap:14px}
 .sp-m{height:clamp(64px,9vw,96px);opacity:0;transform:translateY(6px);animation:spIn 1s var(--ease) .1s forwards;
   -webkit-mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.55) 50%,#000 60%);-webkit-mask-size:300% 100%;mask-image:linear-gradient(100deg,#000 40%,rgba(0,0,0,.55) 50%,#000 60%);mask-size:300% 100%}
-.sp-m{filter:brightness(1.25)}
 .sp-w{height:clamp(10px,1.3vw,14px);opacity:0;animation:spIn 1s var(--ease) .45s forwards}
 .sp-line{width:0;height:1px;background:linear-gradient(90deg,transparent,#a8a6a2,transparent);animation:spLine 1.1s var(--ease) .7s forwards}
 .sp-t{font-family:'Jost','Tajawal',sans-serif;font-size:10.5px;letter-spacing:.42em;color:#8d8a85;opacity:0;animation:spIn .9s var(--ease) .95s forwards}
@@ -397,6 +396,10 @@ html[lang=ar] .inf-hd h1{font-family:'Tajawal';font-weight:300}
 @media (max-width:1000px){.cuts{grid-template-columns:repeat(2,1fr)}.bodies{grid-template-columns:repeat(3,1fr)}.fabs,.care{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}}
 @media (max-width:560px){.cuts{grid-template-columns:1fr 1fr;gap:10px}.cut{padding:12px 10px 14px}.cut h3{font-size:15px;margin-top:12px}.cut .en{font-size:9px;letter-spacing:.2em}.cut p{font-size:12px;min-height:0}.cut .for small{font-size:10.5px}.chips span{font-size:10.5px;padding:3px 8px}.bodies{grid-template-columns:1fr 1fr}.body:last-child{grid-column:1/-1}.inf-sec{padding-top:54px}}
 
+
+/* unified brand logo — original theme (gloss silver RR + silver wordmark) */
+img[src$="rr-mono.png"],img[src$="rr-word.png"]{filter:brightness(1.25) contrast(1.05)}
+body.over .hdr:not(.solid) .logo img{filter:brightness(1.25) contrast(1.05) drop-shadow(0 1px 10px rgba(0,0,0,.55))}
 /* footer */
 .ft{border-top:1px solid var(--line);margin-top:20px;padding-top:54px;padding-bottom:30px;color:var(--soft)}
 .ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
