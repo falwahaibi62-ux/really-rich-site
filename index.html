@@ -7,6 +7,7 @@
 <meta name="description" content="Really Rich — abayas & mukhawar tailored to measure, Muscat. عبايات ومخاوير مفصّلة على مقاسك، مسقط.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="icon" href="img/favicon.png">
+<link rel="preload" as="image" href="https://oknmwidtmmnsegluvvru.supabase.co/storage/v1/object/public/media/site/hero-inspire-2.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -69,7 +70,8 @@ html[dir=rtl] .drawer.end{transform:translateX(-100%)}
 .menu h6{margin:26px 0 6px;color:var(--muted)}
 
 /* hero panels */
-.hero{position:relative;height:calc(100vh - 34px);min-height:520px;overflow:hidden;display:block}
+.hero{position:relative;height:calc(100vh - 34px);min-height:520px;overflow:hidden;display:block;background:linear-gradient(90deg,#e6d6c2,#cdb9a3)}
+.hero img.hi{color:transparent}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 22%,transparent 58%,rgba(0,0,0,.55) 100%)}
 @media (min-width:901px){.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.32) 0,transparent 16%)}}
@@ -155,6 +157,12 @@ html[lang=ar] .lst-top h1{font-family:'Tajawal';font-weight:300}
 .card .dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--line2)}
 .empty{padding:80px 0;text-align:center;color:var(--muted)}
 
+
+/* first paint: brand screen until the first view is ready (no footer flash) */
+body.booting .ft,body.booting .ann{visibility:hidden}
+.boot{height:calc(100vh - var(--hdr));display:grid;place-items:center}
+.boot img{height:46px;opacity:.55;animation:bootp 1.4s ease-in-out infinite}
+@keyframes bootp{50%{opacity:.18}}
 /* product — editorial PDP */
 .pdp{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(340px,440px);gap:clamp(16px,2.6vw,48px);padding:8px 0 20px;align-items:start}
 .pthumbs{display:flex;flex-direction:column;gap:10px;position:sticky;top:calc(var(--hdr) + 16px)}
@@ -333,7 +341,7 @@ html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body class="booting">
 <div class="ann" id="ann"></div>
 <header class="hdr" id="hdr">
   <div class="side">
@@ -348,7 +356,7 @@ html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
   </div>
 </header>
 
-<main id="app"></main>
+<main id="app"><div class="boot"><img src="img/rr-mono.png" alt="Really Rich"></div></main>
 
 <footer class="ft wrap" id="ft"></footer>
 
@@ -666,7 +674,8 @@ function renderChrome(){
 $('langBtn').onclick=()=>{L=L==='ar'?'en':'ar';st.set('rr_lang',L);renderChrome();route();};
 
 
-(async()=>{renderChrome();await load();route();})();
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+(async()=>{renderChrome();await load();route();document.body.classList.remove('booting');})();
 </script>
 </body>
 </html>
