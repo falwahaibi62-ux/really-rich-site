@@ -114,6 +114,7 @@ html[lang=ar] .story h4{font-family:'Tajawal';font-weight:300}
 .showcta h4{font-family:Cardo,serif;font-weight:400;font-size:clamp(28px,4vw,52px);letter-spacing:.06em}
 html[lang=ar] .showcta h4{font-family:'Tajawal';font-weight:300;letter-spacing:0}
 .showcta p{color:var(--muted);margin:12px 0 26px}
+.showcta .btn{margin-top:26px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 30px;border-radius:var(--r);background:var(--ink);color:#0d0d0d;font-weight:400;transition:opacity .25s,transform .2s}
@@ -338,7 +339,7 @@ const SWATCH={classic:'#111',embroidered:'#111',goldtrim:'#111',kimono:'#111',sa
 /* ═════ i18n ═════ */
 const T={
 ar:{ann:'كل قطعة تُفصَّل على مقاسك — مسقط',soonTag:'قريباً',soonH:'المخورات',soonP:'نحضّر مجموعة المخاوير بعناية؛ تطريز يدوي وخامات مختارة قطعةً قطعة. تُطلق قريباً.',soonBtn:'تصفّحي العبايات',soonS:'قريباً',menu:'القائمة',bag:'حقيبة التسوق',new:'الجديد',all:'الكل',abaya:'عبايات',mukhawar:'مخاوير',black:'أسود',color:'ملوّن',
- show:'Inspire',showSub:'شاهدي المجموعة تمشي على المنصة',watch:'ادخلي Inspire',
+ show:'Inspire',showSub:'شاهدي المجموعة تمشي على المنصة',watch:'Inspire',
  h1:'المجموعة الأولى',h1s:'الجودة تميّزنا',h2:'عبايات',h2s:'من الكريب الناعم إلى الكتان الخفيف',h3:'المخور العُماني',h3s:'تطريز يدوي ذهبي على أسود وعنّابي',discover:'اكتشفي',
  featured:'مختارات',viewAll:'عرض الكل',story1:'مفصّلة على مقاسك',story1p:'لا مقاسات جاهزة. نأخذ الطول والعرض والكم لكل قطعة، ونفصّلها لك وحدك. أدخلي قياساتك عند الطلب أو نتواصل معك لأخذها.',
  pieces:'قطعة',grid:'العرض',home:'الرئيسية',sku:'رمز القطعة',soon:'السعر قريباً',colour:'اللون',
@@ -355,7 +356,7 @@ ar:{ann:'كل قطعة تُفصَّل على مقاسك — مسقط',soonTag:'�
  brandP:'عبايات ومخاوير من مسقط. فخامة هادئة، وجودة قبل كل شيء.',rights:'جميع الحقوق محفوظة',omr:'ر.ع.',
  gTitle:'دليل المقاسات',gIntro:'قيسي على عباية تناسبك من قبل، والقطعة مفرودة على سطح مستوٍ.',gL:'من أعلى الكتف إلى الحافة السفلية',gW:'عرض الصدر من إبط إلى إبط × 2',gS:'من حافة الكتف إلى نهاية الكم',range:'النطاق'},
 en:{ann:'Every piece tailored to your measurements — Muscat',soonTag:'Coming soon',soonH:'Mukhawar',soonP:'Our mukhawar collection is being prepared with care: hand embroidery and fabrics chosen piece by piece. Launching soon.',soonBtn:'Browse abayas',soonS:'Soon',menu:'Menu',bag:'Shopping bag',new:'New',all:'All',abaya:'Abayas',mukhawar:'Mukhawar',black:'Black',color:'Colour',
- show:'Inspire',showSub:'Watch the collection walk the runway',watch:'Enter Inspire',
+ show:'Inspire',showSub:'Watch the collection walk the runway',watch:'Inspire',
  h1:'The First Collection',h1s:'Quality sets us apart',h2:'Abayas',h2s:'From soft crepe to breathable linen',h3:'The Omani Mukhawar',h3s:'Gold hand embroidery on black and burgundy',discover:'Discover',
  featured:'Selected pieces',viewAll:'View all',story1:'Tailored to you',story1p:'No ready sizes. We take length, width and sleeve for every piece and make it for you alone. Add your measurements at checkout, or we will contact you to take them.',
  pieces:'pieces',grid:'View',home:'Home',sku:'Ref.',soon:'Price coming soon',colour:'Colour',
@@ -432,7 +433,7 @@ function vHome(){
      <div class="txt">${h?`<h2>${t(h)}</h2>`:''}<p class="motto">${t(s)}</p><span class="go cap">${t('discover')}</span></div></a>`).join('')
    +`<section class="sec wrap"><div class="sec-h"><h3>${t('featured')}</h3><a class="link cap" href="#/c/all">${t('viewAll')}</a></div><div class="rowscroll">${ALL.map(card).join('')}</div></section>
      <section class="story"><div class="ph"><img loading="lazy" src="img/hang-embroidered.webp" alt=""></div><div class="tx"><span class="cap" style="color:var(--muted)">Really Rich</span><h4>${t('story1')}</h4><p>${t('story1p')}</p><a class="btn ghost" style="align-self:flex-start" href="#/c/all">${t('discover')}</a></div></section>
-     <section class="showcta"><h4>${t('show')}</h4><p>${t('showSub')}</p><a class="btn" href="show.html">${t('watch')}</a></section>`;
+     <section class="showcta"><h4>${t('show')}</h4><a class="btn" href="show.html">${t('watch')}</a></section>`;
   const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.2});
   app.querySelectorAll('.hero').forEach(h=>io.observe(h));
 }
