@@ -202,9 +202,19 @@ html[lang=ar] .lst-top h1{font-family:'Tajawal';font-weight:300}
 .sp-t{font-family:'Jost','Tajawal',sans-serif;font-size:10.5px;letter-spacing:.42em;color:#8d8a85;opacity:0;animation:spIn .45s var(--ease) .45s forwards}
 @keyframes spIn{to{opacity:1;transform:none}}
 @keyframes spLine{to{width:120px}}
-.sp-m{animation:spIn .5s var(--ease) .05s forwards,spSheen 1.3s ease-in-out .1s forwards}
-@keyframes spSheen{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
-@media (prefers-reduced-motion:reduce){.sp-m,.sp-w,.sp-t{opacity:1;animation:none}.sp-line{width:120px;animation:none}}
+.sp-m{-webkit-mask-image:none;mask-image:none}
+/* splash shine: one soft silver light crosses the graphite logo */
+.sp-g{position:relative;display:block;line-height:0}
+.sp-g::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.1) 43%,rgba(255,255,255,.75) 50%,rgba(255,255,255,.1) 57%,transparent 64%);
+  background-size:300% 100%;background-repeat:no-repeat;background-position:120% 0;
+  -webkit-mask:var(--sg) center/100% 100% no-repeat;mask:var(--sg) center/100% 100% no-repeat;
+  animation:spShine 1.15s cubic-bezier(.37,0,.63,1) .3s forwards}
+.sp-gm{--sg:url(img/rr-mono-graphite.png)}
+.sp-gw{--sg:url(img/rr-word-graphite.png)}
+.sp-gw::after{animation-delay:.5s}
+@keyframes spShine{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.sp-g::after{display:none}.sp-m,.sp-w,.sp-t{opacity:1;animation:none}.sp-line{width:120px;animation:none}}
 
 /* first paint: brand screen until the first view is ready (no footer flash) */
 body.booting .ft,body.booting .ann{visibility:hidden}
@@ -638,7 +648,7 @@ html[lang=ar] .soon h2{font-family:'Tajawal',serif;font-weight:300;letter-spacin
 </style>
 </head>
 <body class="booting">
-<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><img class="sp-m" src="img/rr-mono-graphite.png" alt=""><img class="sp-w" src="img/rr-word-graphite.png" alt=""><span class="sp-line"></span><span class="sp-t">Muscat · مسقط</span></div></div>
+<div class="splash" id="splash" aria-hidden="true"><div class="sp-in"><span class="sp-g sp-gm"><img class="sp-m" src="img/rr-mono-graphite.png" alt=""></span><span class="sp-g sp-gw"><img class="sp-w" src="img/rr-word-graphite.png" alt=""></span><span class="sp-line"></span><span class="sp-t">Muscat · مسقط</span></div></div>
 <div class="ann" id="ann"></div>
 <header class="hdr solid" id="hdr">
   <div class="side">
