@@ -484,11 +484,13 @@ function renderProducts(openId){
   const m=$('main');
   m.innerHTML=`<h1>${t('products')} <small>${P.length}</small><button class="btn sm" id="newP">+ ${t('newP')}</button></h1><div class="list" id="pl">${P.map(p=>prodRow(p,false)).join('')}</div>`;
   $('newP').onclick=()=>{
-    if(drafts.__new) return;
+    const ex=$('pl').querySelector('[data-pid="__new"]');
+    if(ex){ex.classList.add('open');ex.scrollIntoView({behavior:'smooth',block:'start'});ex.querySelector('input,textarea')?.focus();return;}
     const p={id:'',kind:'abaya',color_group:'black',name_ar:'',name_en:'',desc_ar:'',desc_en:'',fabric_ar:'',fabric_en:'',detail_ar:'',detail_en:'',color_ar:'',color_en:'',price_omr:null,images:[],run_image:null,sort_order:P.length,hidden:true,__new:true};
     drafts.__new=p; $('pl').insertAdjacentHTML('afterbegin',prodRow(p,true)); wire($('pl').firstElementChild,p);
   };
   m.querySelectorAll('#pl > .row').forEach((r,i)=>wire(r,P[i]));
+  if(drafts.__new){const d=drafts.__new; $('pl').insertAdjacentHTML('afterbegin',prodRow(d,true)); wire($('pl').firstElementChild,d);}
   if(openId){const r=m.querySelector(`[data-pid="${openId}"]`); r&&r.classList.add('open');}
 }
 function prodRow(p,open){
