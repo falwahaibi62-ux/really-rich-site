@@ -777,7 +777,7 @@ function vHome(){
   app.innerHTML=heroes.map(([img,h,s,href],i)=>`<div class="hero"><a class="hero-hit" href="${href}" aria-label="${t('discover')}"></a><picture><source media="(min-width:901px)" srcset="img/hero-gold-wide.jpg"><img class="hi" src="img/hero-gold-src.jpg" alt="Really Rich — gold sculpture blazer abaya" fetchpriority="high" onload="this.closest('.hero').classList.add('ld')"></picture>
      <div class="txt">${h?`<h2>${t(h)}</h2>`:''}<span class="ey">REALLY RICH · MUSCAT</span><p class="motto">${L==='ar'?'الجودة تميّزنا':'Quality sets us apart'}</p><span class="orn"><i></i>◆<i></i></span><span class="sub ${L==='ar'?'en':'ar'}">${L==='ar'?'Quality sets us apart':'الجودة تميّزنا'}</span><div class="links"><a class="go cap" href="${href}">${t('discover')}</a><a class="go cap" href="show.html">${t('show')}</a></div></div></div>`).join('')
    +`<section class="sec wrap"><div class="sec-h"><h3>${t('featured')}</h3><a class="link cap" href="#/c/all">${t('viewAll')}</a></div><div class="rowscroll">${ALL.map(card).join('')}</div></section>
-     <section class="story"><div class="ph"><img loading="lazy" src="img/hang-embroidered.webp" alt=""></div><div class="tx"><span class="cap" style="color:var(--muted)">Really Rich</span><h4>${t('story1')}</h4><p>${t('story1p')}</p><a class="btn ghost" style="align-self:flex-start" href="#/c/all">${t('discover')}</a></div></section>
+     <section class="story"><div class="ph"><img id="storyImg" loading="lazy" src="${esc(storyImg())}" alt=""></div><div class="tx"><span class="cap" style="color:var(--muted)">Really Rich</span><h4>${t('story1')}</h4><p>${t('story1p')}</p><a class="btn ghost" style="align-self:flex-start" href="#/c/all">${t('discover')}</a></div></section>
      ${colSection()}${revSection(REVS.slice(0,10))}
      <section class="showcta"><h4>${t('show')}</h4><a class="btn" href="show.html">${t('watch')}</a></section>`;
   const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.2});
@@ -1065,17 +1065,19 @@ function vInfo(){
 }
 
 /* ═════ collections · reviews · about ═════ */
-let COLS=[], REVS=[], ABOUT=null, POL=null, CONTACT={};
+let COLS=[], REVS=[], ABOUT=null, POL=null, CONTACT={}, HOME={};
+const storyImg=()=>MEDIA_ANY.test(HOME.story_img||'')?HOME.story_img:'img/hang-embroidered.webp';
 const TT=(ar,en)=>L==='ar'?ar:en;
 const MEDIA_ANY=/^https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/media\/[\w.\/-]+$/;
 async function loadExtra(){
   const h={headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}};
   const g=async u=>{try{const r=await fetch(`${SB_URL}/rest/v1/${u}`,h);return r.ok?await r.json():[];}catch(e){return [];}};
   const sj=async()=>{try{const r=await fetch('policies.json');return r.ok?await r.json():null;}catch(e){return null;}};
-  const [c,r,a,ss,def]=await Promise.all([g('collections?select=*&hidden=eq.false&order=sort_order'),g('reviews?select=*&published=eq.true&order=sort_order,created_at.desc&limit=30'),g('site_settings?select=value&key=eq.about'),g('site_settings?select=key,value&key=in.(policies,contact)'),sj()]);
+  const [c,r,a,ss,def]=await Promise.all([g('collections?select=*&hidden=eq.false&order=sort_order'),g('reviews?select=*&published=eq.true&order=sort_order,created_at.desc&limit=30'),g('site_settings?select=value&key=eq.about'),g('site_settings?select=key,value&key=in.(policies,contact,home)'),sj()]);
   COLS=Array.isArray(c)?c:[]; REVS=Array.isArray(r)?r:[]; ABOUT=a?.[0]?.value||null;
   const S=Object.fromEntries((Array.isArray(ss)?ss:[]).map(x=>[x.key,x.value]));
-  POL=S.policies&&S.policies.privacy?S.policies:def; CONTACT=S.contact||{};
+  POL=S.policies&&S.policies.privacy?S.policies:def; CONTACT=S.contact||{}; HOME=S.home||{};
+  {const si=document.getElementById('storyImg'); if(si&&si.getAttribute('src')!==storyImg()) si.src=storyImg();}
   if(location.hash.startsWith('#/page/')&&typeof route==='function') route();
   if(typeof renderChrome==='function'&&document.getElementById('ft')) renderChrome();
   renderFab(); if(location.hash==='#/contact') vContact();
