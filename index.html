@@ -232,8 +232,13 @@ body.booting .ft,body.booting .ann{visibility:hidden}
 .pstage .track{display:flex;height:100%;transition:transform .7s var(--ease)}
 .pstage .slide{flex:0 0 100%;height:100%;display:grid;place-items:center;cursor:zoom-in;position:relative;overflow:hidden}
 .pstage .slide .bgb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(38px) saturate(.95);transform:scale(1.25);opacity:.95}
-.pstage .slide img.fg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.pstage .slide img.fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .pstage .slide .bgb{display:none}
+/* Smart Fit: the space around a photo takes the photo's own edge colour */
+.pstage .slide{background:var(--mat,#141414);transition:background-color .6s}
+.pstage .slide::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.10) 100%)}
+.pthumbs button{background:var(--mat,#1b1b1b)}
+.pthumbs img{object-fit:contain}
 .pstage .nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(13,13,13,.55);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);opacity:0;transition:opacity .3s}
 .pstage:hover .nav{opacity:1}
 .pstage .nav.prev{inset-inline-start:14px}.pstage .nav.next{inset-inline-end:14px}
@@ -864,6 +869,16 @@ function vProduct(id){
   app.querySelectorAll('[data-step]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(cur+(+b.dataset.step)*(document.dir==='rtl'?-1:1));});
   track.addEventListener('scroll',()=>{ if(!mob())return; const k=Math.round(Math.abs(track.scrollLeft)/track.clientWidth); if(k!==cur){cur=k;sync();} },{passive:true});
   app.querySelectorAll('[data-zoom]').forEach(i=>i.onclick=()=>openModal(`<img src="${i.dataset.zoom}" alt="">`,true));
+  // Smart Fit: sample each photo's outer edge and use it as the matte colour
+  const edge=img=>{try{const c=document.createElement('canvas'),W=40,H=50;c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,W,H);
+      const d=x.getImageData(0,0,W,H).data;let r=0,g=0,b=0,k=0;
+      for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){if(xx>2&&xx<W-3&&y>2&&y<H-3)continue;const o=(y*W+xx)*4;r+=d[o];g+=d[o+1];b+=d[o+2];k++;}
+      const f=.82;return `rgb(${Math.round(r/k*f)},${Math.round(g/k*f)},${Math.round(b/k*f)})`;}catch(e){return null;}};
+  const thumbs=[...app.querySelectorAll('.pthumbs button')];
+  app.querySelectorAll('.pstage .slide img.fg').forEach((img,i)=>{
+    const apply=()=>{const probe=new Image();probe.crossOrigin='anonymous';probe.onload=()=>{const m=edge(probe);if(!m)return;img.parentElement.style.setProperty('--mat',m);thumbs[i]&&thumbs[i].style.setProperty('--mat',m);};probe.src=img.currentSrc||img.src;};
+    img.complete?apply():img.addEventListener('load',apply,{once:true});
+  });
   // measurements
   const meas={L:'',W:'',S:''};
   app.querySelectorAll('[data-m]').forEach(i=>i.oninput=()=>{meas[i.dataset.m]=i.value.replace(/[^\d.]/g,''); i.parentElement.classList.remove('bad');});
