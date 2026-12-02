@@ -797,6 +797,7 @@ let L=st.get('rr_lang','ar');
 const t=k=>T[L][k]??k, $=id=>document.getElementById(id);
 const loc=(p,f)=>p[f+'_'+L]||p[f+'_'+(L==='ar'?'en':'ar')]||'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(()=>{const f=window.fetch.bind(window);window.fetch=(u,o={})=>{if(typeof u==='string'&&u.startsWith(SB_URL)&&!o.signal&&!o.keepalive&&window.AbortSignal&&AbortSignal.timeout){o={...o,signal:AbortSignal.timeout(7000)};}return f(u,o);};})();
 const BTN_FEE=2; /* buttons closure surcharge (OMR) — keep in sync with the checkout function */
 const unitPrice=(p,o)=>p.price_omr==null?null:+p.price_omr+(o&&o.closure==='buttons'?BTN_FEE:0);
 const money=v=>v==null?t('soon'):(L==='ar'?`${(+v).toFixed(3)} ${t('omr')}`:`${t('omr')} ${(+v).toFixed(3)}`);
@@ -1388,16 +1389,22 @@ $('langBtn').onclick=()=>{L=L==='ar'?'en':'ar';st.set('rr_lang',L);renderChrome(
 
 
 if('scrollRestoration' in history) history.scrollRestoration='manual';
+/* never let a slow or failed network keep the splash on screen */
+const hideSplash=()=>{const sp=$('splash'); if(!sp||sp.classList.contains('out')) return; sp.classList.add('out'); document.body.classList.remove('booting'); setTimeout(()=>sp.remove(),600);};
+setTimeout(hideSplash,6000);
 (async()=>{
   const t0=performance.now();
-  renderChrome(); await load(); route(); document.body.classList.remove('booting');
+  try{ renderChrome(); }catch(e){ console.error(e); }
+  try{ await load(); }catch(e){ console.error(e); ALL=ALL&&ALL.length?ALL:FALLBACK; }
+  try{ route(); }catch(e){ console.error(e); }
+  document.body.classList.remove('booting');
   // keep the brand splash on screen for at least 1.5 s, and let the hero image arrive behind it
   const hi=document.querySelector('.hero img');
   const ready=hi&&!hi.complete?new Promise(r=>{hi.addEventListener('load',r);hi.addEventListener('error',r);setTimeout(r,2500);}):Promise.resolve();
   if(hi&&hi.complete&&hi.naturalWidth) hi.closest('.hero').classList.add('ld');
   await Promise.all([ready,new Promise(r=>setTimeout(r,Math.max(0,1500-(performance.now()-t0))))]);
-  const sp=$('splash'); sp.classList.add('out'); setTimeout(()=>sp.remove(),600);
-})();
+  hideSplash();
+})().catch(e=>{console.error(e);hideSplash();});
 </script>
 </body>
 </html>
