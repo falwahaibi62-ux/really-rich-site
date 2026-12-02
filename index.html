@@ -912,7 +912,6 @@ function vProduct(id){
       <div class="blk opt"><div class="blk-h"><span><b>${t('oNote')}</b></span><small id="oCnt">0/300</small></div>
         <textarea class="onote" id="oNote" maxlength="300" rows="3" placeholder="${t('notePh')}"></textarea></div>
       <div class="buy" id="buy"><button class="btn full" id="addBtn" ${p.sold_out?'disabled':''}>${p.sold_out?TT('نفدت الكمية','Sold out'):t('add')}</button><button class="favbig ${wish.includes(p.id)?'on':''}" data-fav="${p.id}" aria-label="${t('wish')}">${ico.heart}</button></div>
-      <div class="perks"><div>${ic.tailor}${t('perk1')}</div><div>${ic.gift}${t('perk2')}</div><div>${ic.phone}${t('perk3')}</div></div>
       <div class="acc">
         <details open><summary>${t('details')}</summary><div class="ac"><dl><dt>${t('fabric')}</dt><dd>${esc(loc(p,'fabric'))}</dd><dt>${t('detail')}</dt><dd>${esc(loc(p,'detail'))}</dd><dt>${t('colour')}</dt><dd>${esc(loc(p,'color'))}</dd></dl></div></details>
         <details><summary>${t('delivery')}</summary><div class="ac">${t('delTxt')} <a class="link" href="#/page/delivery">${t('deliveryP')}</a></div></details>
