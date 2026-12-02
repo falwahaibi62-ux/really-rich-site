@@ -302,6 +302,22 @@ html[lang=ar] .more-h h3{font-family:'Tajawal';font-weight:300}
 .sbar .nm span{font-size:12px;color:var(--muted)}
 .sbar .btn{height:46px;padding:0 22px;font-size:13px}
 @media (max-width:1100px){.pdp{grid-template-columns:minmax(0,1fr) minmax(320px,400px)}.pthumbs{display:none}}
+/* ═ PDP: white details panel next to the photo ═ */
+@media (min-width:901px){
+  .pdp{grid-template-columns:64px auto minmax(360px,460px);justify-content:center}
+  .pstage{justify-self:stretch}
+}
+.pinfo{--ink:#141414;--soft:#46423d;--muted:#7d776f;--line:#e7e2da;--line2:#d9d3c9;--pearl:#8c7d62;--bg:#faf8f4;
+  background:#faf8f4;color:#141414;border-radius:18px;padding:26px clamp(20px,2vw,30px) 30px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.pinfo .btn{color:#faf8f4}
+.pinfo .btn.ghost{color:#141414}
+.pinfo .ochips button.on,.pinfo .unit button.on{color:#faf8f4}
+.pinfo .meas input::placeholder,.pinfo .onote::placeholder{color:#a39d94}
+.pinfo .favbig.on svg{fill:#141414}
+.pinfo .swatch i{box-shadow:0 0 0 1px #cfc8bd,0 0 0 4px #faf8f4,0 0 0 5px #8c7d62}
+.pinfo .so-note{color:#7d3b33}
+@media (max-width:900px){.pinfo{border-radius:18px 18px 0 0;margin:0 calc(-1*clamp(16px,3vw,40px));padding:22px clamp(16px,3vw,40px) 30px;box-shadow:none}}
+
 @media (max-width:900px){
   .pdp{grid-template-columns:1fr;gap:0}
   .pstage{position:relative;top:0;height:auto;min-height:0;aspect-ratio:4/5;justify-self:stretch;max-width:none;border-radius:0;margin:0 calc(-1*clamp(16px,3vw,40px))}
