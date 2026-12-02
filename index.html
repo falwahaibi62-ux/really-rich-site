@@ -656,6 +656,50 @@ html[dir=rtl] .fab-i{padding:0 14px 0 18px}
 .fab-i:hover{border-color:#5a5856}
 body.booting .fab-ct{display:none}
 @media (max-width:900px){body:has(.sbar.on) .fab-ct{bottom:86px}.fab-b{width:52px;height:52px}}
+
+/* complaints & reports */
+.spg{max-width:860px;margin:0 auto;padding:34px 0 90px}
+.sp-hd{text-align:center}
+.sp-hd .mono{height:46px;width:auto;margin:0 auto 16px}
+.sp-hd .cap{color:var(--muted)}
+.sp-hd h1{font-weight:300;font-size:clamp(30px,4vw,48px);margin:8px 0 10px}
+.sp-hd p{color:var(--soft);line-height:1.9;max-width:56ch;margin:0 auto}
+.sp-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0 22px;padding:0}
+.sp-steps li{border:1px solid var(--line);border-radius:var(--rc);padding:16px 18px;display:grid;gap:4px;background:linear-gradient(180deg,#151515,#101010)}
+.sp-steps span{font-family:Jost,sans-serif;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.sp-steps b{font-weight:400;font-size:16px}
+.sp-steps small{color:var(--muted);font-size:12.5px;line-height:1.7}
+.sp-card{--ink:#141414;--soft:#46423d;--muted:#7d776f;--line:#e7e2da;--line2:#d9d3c9;background:#faf8f4;color:#141414;border-radius:22px;padding:clamp(22px,3.4vw,40px);box-shadow:0 30px 80px rgba(0,0,0,.35);display:grid;gap:14px}
+.sp-card .btn{color:#faf8f4;height:54px;margin-top:6px}
+.sp-card .btn.ghost{color:#141414}
+.sp-note{display:flex;gap:12px;align-items:flex-start;background:#f1ebe0;border:1px solid #e2d6bf;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.8;color:#4b4235}
+.sp-note b{display:block;font-weight:500;color:#141414;margin-bottom:2px}
+.sp-note svg{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:#8c7d62;stroke-width:1.5;margin-top:3px}
+.sp-l{display:flex;gap:4px;align-items:center;font-size:12.5px;color:var(--soft);margin-bottom:8px}
+.sp-l i{font-style:normal;color:#a5574f}
+.sp-l small{margin-inline-start:auto;color:var(--muted);font-family:Jost,sans-serif;font-size:11px}
+.sp-kinds{display:flex;gap:8px;flex-wrap:wrap;margin-top:-4px}
+.sp-kinds button{border:1px solid var(--line2);border-radius:999px;padding:9px 20px;font-size:13.5px;color:var(--soft);transition:.2s}
+.sp-kinds button.on{background:#141414;border-color:#141414;color:#faf8f4}
+.sp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sp-f{display:block}
+.sp-f input,.sp-f textarea{width:100%;border:1px solid var(--line2);border-radius:14px;background:#fff;color:#141414;font:inherit;font-size:15px;padding:13px 14px;outline:0;transition:border-color .25s}
+.sp-f textarea{resize:vertical;line-height:1.8;min-height:150px}
+.sp-f input:focus,.sp-f textarea:focus{border-color:#8c7d62}
+.sp-f input::placeholder,.sp-f textarea::placeholder{color:#aaa49a}
+.sp-ph{display:flex;align-items:center;border:1px solid var(--line2);border-radius:14px;background:#fff;overflow:hidden;direction:ltr}
+.sp-ph:focus-within{border-color:#8c7d62}
+.sp-ph em{font-style:normal;padding:0 12px;color:var(--muted);font-family:Jost,sans-serif;font-size:14px;border-inline-end:1px solid var(--line);align-self:stretch;display:grid;place-items:center}
+.sp-ph input{border:0!important;border-radius:0}
+.sp-err{color:#a5574f;font-size:13px;min-height:18px;text-align:center}
+.sp-alt{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+.sp-alt a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.sp-ok{text-align:center;justify-items:center;padding:44px 24px}
+.sp-ok svg{width:56px;height:56px;fill:none;stroke:#8c7d62;stroke-width:1.2}
+.sp-ok h2{font-weight:400;font-size:24px}
+.sp-ref{font-family:Jost,sans-serif;letter-spacing:.18em;font-size:20px;border:1px solid var(--line2);border-radius:999px;padding:8px 22px}
+.sp-ok p{color:var(--soft);line-height:1.9}
+@media (max-width:700px){.sp-steps{gap:8px;margin:24px 0 16px}.sp-steps li{padding:12px 10px;text-align:center}.sp-steps small{display:none}.sp-steps b{font-size:14px}.sp-row{grid-template-columns:1fr}.spg{padding-top:18px}}
 .ctpg{max-width:760px;margin:0 auto;text-align:center;padding:40px 0 90px}
 .ctpg .mono{height:50px;width:auto;margin:0 auto 18px}
 .ctpg .cap{color:var(--muted)}
@@ -1009,6 +1053,53 @@ function vContact(){
       :`<p style="color:var(--muted);margin-top:20px">${TT('سيتم إضافة وسائل التواصل قريباً.','Contact options coming soon.')}</p>`}
     <p class="motto">${TT('الجودة تميّزنا','Quality sets us apart')}</p></div></div>`;
 }
+
+/* ═════ complaints & reports ═════ */
+function vSupport(){
+  const S={kind:'complaint'};
+  const kinds=[['complaint',TT('شكوى','Complaint')],['report',TT('بلاغ','Report')],['suggestion',TT('اقتراح','Suggestion')]];
+  const steps=[[TT('نستلم','We receive'),TT('يصلك رقم مرجعي فور الإرسال.','You get a reference number right away.')],
+               [TT('نراجع','We review'),TT('نربطها بطلبك من رقم الواتساب.','We match it to your order by WhatsApp number.')],
+               [TT('نتواصل','We reply'),TT('يتواصل معك فريق خدمة العملاء عبر الواتساب.','Customer service contacts you on WhatsApp.')]];
+  const draw=()=>{app.innerHTML=`<div class="wrap"><div class="spg fade">
+    <header class="sp-hd"><img class="mono" src="img/rr-mono-graphite.png" alt=""><span class="cap">Really Rich</span><h1>${TT('الشكاوى والبلاغات','Complaints & reports')}</h1>
+      <p>${TT('رضاك أولويتنا. اكتبي لنا ملاحظتك، وسيتابعها فريق خدمة العملاء بعناية.','Your satisfaction comes first. Tell us what happened and our customer service team will follow up with care.')}</p></header>
+    <ol class="sp-steps">${steps.map(([h,p],i)=>`<li><span>0${i+1}</span><b>${h}</b><small>${p}</small></li>`).join('')}</ol>
+    <form class="sp-card" id="spF" novalidate>
+      <div class="sp-note"><svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.6-4.4A8.4 8.4 0 1 1 20.5 11.6z"/></svg>
+        <span><b>${TT('ملاحظة مهمة','Important')}</b>${TT('يرجى إرسال الشكاوى والبلاغات من نفس رقم الواتساب الذي تم الطلب منه، حتى نصل إلى طلبك بسرعة.','Please send complaints and reports from the same WhatsApp number you ordered with, so we can find your order quickly.')}</span></div>
+      <span class="sp-l">${TT('نوع الرسالة','Type')}</span>
+      <div class="sp-kinds">${kinds.map(([k,l])=>`<button type="button" data-k="${k}" class="${S.kind===k?'on':''}">${l}</button>`).join('')}</div>
+      <div class="sp-row">
+        <label class="sp-f"><span class="sp-l">${TT('رقم الواتساب','WhatsApp number')} <i>*</i></span><div class="sp-ph"><em dir="ltr">+968</em><input id="spP" inputmode="tel" dir="ltr" placeholder="9XXX XXXX" maxlength="15" autocomplete="tel"></div></label>
+        <label class="sp-f"><span class="sp-l">${TT('رقم الطلب (اختياري)','Order number (optional)')}</span><input id="spI" dir="ltr" placeholder="RR-2026-000001" maxlength="30"></label>
+      </div>
+      <label class="sp-f"><span class="sp-l">${TT('التفاصيل','Details')} <i>*</i><small id="spC">0/1500</small></span><textarea id="spM" rows="6" maxlength="1500" placeholder="${TT('اكتبي ما حدث بالتفصيل…','Describe what happened…')}"></textarea></label>
+      <button class="btn full" id="spGo" type="submit">${TT('إرسال','Send')}</button>
+      <p class="sp-err" id="spE"></p>
+    </form>
+    <p class="sp-alt">${TT('للأسئلة العامة عن القطع والمقاسات:','For general questions about pieces and sizing:')} <a href="#/contact">${TT('تواصلي معنا','Contact us')}</a></p>
+  </div></div>`;
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.kind=b.dataset.k;app.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('on',x===b));});
+  $('spM').oninput=e=>$('spC').textContent=e.target.value.length+'/1500';
+  $('spF').onsubmit=async e=>{e.preventDefault();
+    const raw=$('spP').value.replace(/[^\d+]/g,''), msg=$('spM').value.trim(), inv=$('spI').value.trim(), er=$('spE');
+    const d=raw.replace(/\D/g,''); er.textContent='';
+    if(d.length<8){er.textContent=TT('اكتبي رقم الواتساب الصحيح (8 أرقام).','Enter a valid WhatsApp number (8 digits).');return $('spP').focus();}
+    if(msg.length<5){er.textContent=TT('اكتبي التفاصيل.','Please write the details.');return $('spM').focus();}
+    const phone=raw.startsWith('+')?raw:(d.length===8?'+968'+d:'+'+d);
+    const go=$('spGo'); go.disabled=true; go.textContent=TT('جارٍ الإرسال…','Sending…');
+    try{const r=await fetch(`${SB_URL}/rest/v1/rpc/submit_complaint`,{method:'POST',headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`,'Content-Type':'application/json'},body:JSON.stringify({p_phone:phone,p_kind:S.kind,p_invoice:inv,p_message:msg})});
+      const j=await r.json(); if(!r.ok||!j.ok){ if(j&&j.reason==='limit') throw new Error(TT('وصلنا عدد كبير من الرسائل من هذا الرقم اليوم. سنتواصل معك قريباً.','We received several messages from this number today. We will contact you soon.')); throw 0; }
+      app.querySelector('.sp-card').outerHTML=`<div class="sp-card sp-ok"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><path d="M15 24.5l6 6 12-13"/></svg>
+        <h2>${TT('تم استلام رسالتك','We received your message')}</h2><div class="sp-ref" dir="ltr">${esc(j.ref)}</div>
+        <p>${TT('سوف يقوم فريق خدمة العملاء بالتواصل معك عبر الواتساب.','Our customer service team will contact you on WhatsApp.')}</p>
+        <a class="btn ghost" href="#/">${TT('العودة للرئيسية','Back to home')}</a></div>`;
+      app.querySelector('.sp-ok').scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(x){go.disabled=false;go.textContent=TT('إرسال','Send');er.textContent=x&&x.message?x.message:TT('تعذّر الإرسال، حاولي مرة أخرى.','Could not send, please try again.');}
+  };};
+  draw();
+}
 function polMd(src){
   const lines=String(src||'').replace(/\r/g,'').split('\n'); let html='', ul=false, para=[];
   const flush=()=>{if(para.length){html+=`<p>${para.join(' ')}</p>`;para=[];} if(ul){html+='</ul>';ul=false;}};
@@ -1270,6 +1361,7 @@ function route(){
   else if(h[0]==='info') vInfo();
   else if(h[0]==='orders') vOrders();
   else if(h[0]==='contact') vContact();
+  else if(h[0]==='support') vSupport();
   else vHome();
   if(h[0]==='page'&&h[1]==='size') {}
   scrollTo({top:0,behavior:'instant'}); onScroll();
@@ -1307,7 +1399,7 @@ function renderSearch(){
 function renderMenu(){
   $('menuT').textContent=t('menu');
   $('menuB').innerHTML=['new','abaya','mukhawar','black','color'].map(f=>`<a href="#/c/${f}">${t(f)}<small>${(n=>f==='mukhawar'&&!n?t('soonS'):n)(ALL.filter(p=>match(p,f)).length)}</small></a>`).join('')
-   +(COLS.length?`<a href="#/collections">${TT('المجموعات','Collections')}<small>${COLS.length}</small></a>`:'')+`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}<small>✦</small></a><a href="#/contact">${TT('تواصلي معنا','Contact us')}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>${st.get('rr_orders',[]).length?`<a href="#/orders">${TT('طلباتي','My orders')}<small>${st.get('rr_orders',[]).length}</small></a>`:''}
+   +(COLS.length?`<a href="#/collections">${TT('المجموعات','Collections')}<small>${COLS.length}</small></a>`:'')+`<a href="show.html">${t('show')}<small>✦</small></a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}<small>✦</small></a><a href="#/contact">${TT('تواصلي معنا','Contact us')}<small>✦</small></a><a href="#/support">${TT('الشكاوى والبلاغات','Complaints & reports')}<small>✦</small></a><a href="#/wish">${t('wish')}<small>${wish.length}</small></a>${st.get('rr_orders',[]).length?`<a href="#/orders">${TT('طلباتي','My orders')}<small>${st.get('rr_orders',[]).length}</small></a>`:''}
      <h6 class="cap">${t('help')}</h6><div class="sub"><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/tailoring">${TT('التفصيل والمقاسات','Tailoring & measurements')}</a><a href="#/page/returns">${t('returns')}</a><a id="mGuide">${t('sizeP')}</a></div>
      <h6 class="cap">${t('company')}</h6><div class="sub"><a href="#/about">${t('about')}</a><a href="#/collections">${TT('المجموعات','Collections')}</a></div>`;
   $('mGuide').onclick=()=>{closeAll();sizeGuide();};
@@ -1398,7 +1490,7 @@ function renderChrome(){
   $('langBtn').textContent=L==='ar'?'EN':'ع'; $('ann').textContent=t('ann'); $('q').placeholder=t('search');
   $('ft').innerHTML=`<div class="cols">
     <div class="brand"><img src="img/rr-mono-graphite.png" alt="RR"><img class="w" src="img/rr-word-graphite.png" alt="REALLY RICH"><p>${t('brandP')}</p>${channels().length?`<div class="fsoc">${channels().map(x=>`<a href="${esc(x.href)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}">${CH_IC[x.k]}</a>`).join('')}</div>`:''}</div>
-    <div><h6 class="cap">${t('help')}</h6><a href="#/contact">${TT('تواصلي معنا','Contact us')}</a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}</a><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/tailoring">${TT('التفصيل والمقاسات','Tailoring & measurements')}</a><a href="#/page/returns">${t('returns')}</a><a href="javascript:void 0" onclick="sizeGuide()">${t('sizeP')}</a></div>
+    <div><h6 class="cap">${t('help')}</h6><a href="#/contact">${TT('تواصلي معنا','Contact us')}</a><a href="#/support">${TT('الشكاوى والبلاغات','Complaints & reports')}</a><a href="#/info">${L==='ar'?'معلومات تهمك':'Good to know'}</a><a href="#/page/delivery">${t('deliveryP')}</a><a href="#/page/tailoring">${TT('التفصيل والمقاسات','Tailoring & measurements')}</a><a href="#/page/returns">${t('returns')}</a><a href="javascript:void 0" onclick="sizeGuide()">${t('sizeP')}</a></div>
     <div><h6 class="cap">${t('company')}</h6><a href="#/page/about">${t('about')}</a><a href="show.html">${t('show')}</a><a href="#/c/all">${t('all')}</a></div>
     <div><h6 class="cap">${t('legal')}</h6><a href="#/page/privacy">${t('privacy')}</a><a href="#/page/terms">${t('terms')}</a><a href="admin.html">${L==='ar'?'الإدارة':'Admin'}</a></div></div>
     <div class="bot"><span>© ${new Date().getFullYear()} Really Rich — ${t('rights')}</span><span>Muscat · Sultanate of Oman</span></div>`;
