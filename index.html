@@ -1098,12 +1098,12 @@ en:{t:'Good to know',eb:'The Really Rich guide',intro:'Everything you need to ch
  s5:['Caring for your abaya','Simple care keeps the colour and the cut for years.'],
  care:[['wash','Gentle wash','Cold water, by hand or on a delicate cycle.'],['iron','Low iron','Low heat, on the reverse side.'],['hang','Hang it','On a wide hanger, away from the sun.'],['store','Storing','In a breathable fabric bag.']],
  endH:'Ready to choose your abaya?',endP:'With every order, we call you to confirm your measurements.',endB:'Browse abayas'}};
-let FABS=null, CARE=null;
+let FABS=null, CARE=null, FAB_SHOW=false;
 const MEDIA_RX=/^https:\/\/oknmwidtmmnsegluvvru\.supabase\.co\/storage\/v1\/object\/public\/media\/fabrics\/[\w.-]+$/;
 async function loadFabs(){
   if(FABS) return FABS;
   try{const r=await fetch(`${SB_URL}/rest/v1/site_settings?select=value&key=eq.fabrics`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});
-    const d=await r.json(); const it=d?.[0]?.value?.items; FABS=Array.isArray(it)&&it.length?it:[];}catch(e){FABS=[];}
+    const d=await r.json(); const it=d?.[0]?.value?.items; FAB_SHOW=d?.[0]?.value?.show===true; FABS=Array.isArray(it)&&it.length?it:[];}catch(e){FABS=[];}
   try{const r=await fetch(`${SB_URL}/rest/v1/site_settings?select=value&key=eq.care`,{headers:{apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`}});
     const d=await r.json(); const it=d?.[0]?.value?.items; CARE=Array.isArray(it)&&it.length?it:[];}catch(e){CARE=[];}
   return FABS;
@@ -1119,11 +1119,11 @@ function careHTML(){
   return list.map(([k,h,p])=>`<div>${ART.care[k]}<b>${esc(h)}</b><span>${esc(p)}</span></div>`).join('');
 }
 function vInfo(){
-  const I=INFO[L], B=I.bodies, ids=['cuts','shape','measure','fabrics','care'];
+  const I=INFO[L], B=I.bodies, ids0=['cuts','shape','measure','fabrics','care'], ids=ids0.filter(k=>k!=='fabrics'||FAB_SHOW), nav=I.nav.filter((n,i)=>ids0[i]!=='fabrics'||FAB_SHOW);
   const head=(i,[h,p])=>`<div class="inf-sh"><span class="n">0${i}</span><h2>${h}</h2><p>${p}</p><span class="rule"></span></div>`;
   app.innerHTML=`<div class="wrap"><div class="inf fade">
    <header class="inf-hd"><img class="mono" src="img/rr-mono-graphite.png" alt=""><span class="cap eb">${I.eb}</span><h1>${I.t}</h1><p>${I.intro}</p>
-    <nav class="inf-nav">${I.nav.map((n,i)=>`<a href="javascript:void 0" data-go="${ids[i]}">${n}</a>`).join('')}</nav></header>
+    <nav class="inf-nav">${nav.map((n,i)=>`<a href="javascript:void 0" data-go="${ids[i]}">${n}</a>`).join('')}</nav></header>
    <section class="dua" aria-label="${TT('دعاء لبس الثوب الجديد','Supplication for wearing new clothes')}">
     <div class="dt">دعاء لبس الثوب الجديد</div>
     <div class="orn"><i></i>◆<i></i></div>
@@ -1135,11 +1135,11 @@ function vInfo(){
    <section class="inf-sec" id="i-cuts">${head(1,I.s1)}<div class="cuts">${I.cuts.map(([k,ar,en,d,fs])=>`<article class="cut"><div class="fig">${ART.cut[k]}</div><h3>${L==='ar'?ar:en}</h3><span class="en">${L==='ar'?en:ar}</span><p>${d}</p><div class="for"><small>${I.for}</small><div class="chips">${fs.map(f=>`<span>${ART.fig(f)}${B[f][0]}</span>`).join('')}</div></div></article>`).join('')}</div></section>
    <section class="inf-sec" id="i-shape">${head(2,I.s2)}<div class="bodies">${Object.entries(B).map(([k,[h,p]])=>`<div class="body">${ART.fig(k)}<h4>${h}</h4><p>${p}</p></div>`).join('')}</div></section>
    <section class="inf-sec" id="i-measure">${head(3,I.s3)}<div class="steps">${I.steps.map(([k,h,p])=>`<div class="step">${ART.measure(k)}<div><b>${h}</b><span>${p}</span></div></div>`).join('')}</div><div class="inf-mid"><button class="btn ghost" onclick="sizeGuide()">${I.guide}</button></div></section>
-   <section class="inf-sec" id="i-fabrics">${head(4,I.s4)}<div class="fabs" id="fabs">${fabsHTML()}</div></section>
-   <section class="inf-sec" id="i-care">${head(5,I.s5)}<div class="care" id="careG">${careHTML()}</div></section>
+   ${FAB_SHOW?`<section class="inf-sec" id="i-fabrics">${head(4,I.s4)}<div class="fabs" id="fabs">${fabsHTML()}</div></section>`:''}
+   <section class="inf-sec" id="i-care">${head(FAB_SHOW?5:4,I.s5)}<div class="care" id="careG">${careHTML()}</div></section>
    <div class="inf-end"><h3>${I.endH}</h3><p>${I.endP}</p><a class="btn" href="#/c/abaya">${I.endB}</a></div>
   </div></div>`;
-  if(!FABS) loadFabs().then(()=>{const g=$('fabs'); if(g&&FABS.length) g.innerHTML=fabsHTML(); const c=$('careG'); if(c&&CARE.length) c.innerHTML=careHTML();});
+  if(!FABS) loadFabs().then(()=>{ if(FAB_SHOW&&location.hash.startsWith('#/info')){const y=scrollY;vInfo();scrollTo(0,y);return;} const c=$('careG'); if(c&&CARE.length) c.innerHTML=careHTML();});
   app.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>$('i-'+a.dataset.go).scrollIntoView({behavior:'smooth'}));
 }
 
