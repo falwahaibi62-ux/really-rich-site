@@ -1379,10 +1379,15 @@ async function placeOrder(){
     const r=await fetch(`${SB_URL}/functions/v1/checkout`,{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:`Bearer ${SB_KEY}`},
       body:JSON.stringify({lang:L,customer:{name,phone,city:$('fC').value.trim(),address:$('fA').value.trim()},items:bag.map(c=>({id:c.id,qty:c.qty,unit:c.unit,length:c.length,width:c.width,sleeve:c.sleeve,options:c.options||null}))})});
     const d=await r.json(); if(!r.ok||!d.invoice_no) throw 0;
+    const picked=[...new Set(bag.map(c=>c.id))].map(byId).filter(Boolean);
+    const kindW=p=>p.kind==='mukhawar'?TT('مخورة','mukhawar'):TT('عباية','abaya');
+    const thanks=picked.length?(L==='ar'
+      ?`يسعدنا اختيارك ${picked.map(p=>`${kindW(p)} «${esc(p.name_ar)}»`).join(' و')}. ${t('doneSub')}`
+      :`We're delighted you chose the ${picked.map(p=>`“${esc(p.name_en||p.name_ar)}” ${kindW(p)}`).join(' and ')}. ${t('doneSub')}`):t('doneSub');
     bag=[]; st.set('rr_bag',bag); badges(); step2=false;
     const rl=d.token?`receipt.html?i=${encodeURIComponent(d.invoice_no)}&k=${encodeURIComponent(d.token)}`:'';
     if(rl){const mo=st.get('rr_orders',[]); mo.unshift({i:d.invoice_no,k:d.token,at:new Date().toISOString(),total:d.total_omr}); st.set('rr_orders',mo.slice(0,20));}
-    $('bagB').innerHTML=`<div class="ok"><div class="cap">${t('done')}</div><div class="num">${esc(d.invoice_no)}</div><p class="note">${t('doneSub')}</p><p style="margin-top:14px">${esc(money(d.total_omr))}</p>
+    $('bagB').innerHTML=`<div class="ok"><div class="cap">${t('done')}</div><div class="num">${esc(d.invoice_no)}</div><p class="note">${thanks}</p><p style="margin-top:14px">${esc(money(d.total_omr))}</p>
       ${rl?`<a class="btn" style="margin-top:22px" href="${rl}">${TT('عرض طلبي','View my order')}</a><p class="note" style="margin-top:10px">${TT('ستجدين طلبك دائماً في «طلباتي» من القائمة، وسنقوم بإرسال الإيصال بعد الدفع.','Your order is always in “My orders” in the menu; we will send you the receipt after payment.')}</p>`:''}</div>`; $('bagF').innerHTML='';
   }catch(e){toast(t('err')); go.disabled=false;}
 }
